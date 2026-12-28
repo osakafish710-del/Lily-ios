@@ -11,12 +11,9 @@ app=$derived/Build/Products/Release-iphoneos/Lily.app
 
 # The last build's app goes too, or files this one no longer has would stay in it
 rm -rf "$out/Payload" "$out/Lily.ipa" "$app" "${app:h}/LilyWidget.appex"
-# CI passes the Last.fm keys, a local build keeps its own file
-if [[ -n ${CI:-} ]]; then
-  if [[ -z ${LASTFM_API_KEY:-} || -z ${LASTFM_API_SECRET:-} ]]; then
-    print "::error::The LASTFM_API_KEY and LASTFM_API_SECRET secrets are missing."
-    exit 1
-  fi
+# CI passes the Last.fm keys, a local build keeps its own file.
+# The keys are optional: without them the app builds with Last.fm unavailable.
+if [[ -n ${CI:-} && -n ${LASTFM_API_KEY:-} && -n ${LASTFM_API_SECRET:-} ]]; then
   # Never left on the runner for a later job to read
   trap 'rm -f "$root/Config/Secrets.xcconfig"' EXIT
   # A cancelled job's signal otherwise skips the trap above
