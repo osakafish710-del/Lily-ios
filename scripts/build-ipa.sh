@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Hibiki fork: same Release IPA build as upstream Lily, built by CI on push.
+# Hibiki fork: same Release IPA build as upstream Lily, built by CI on push to main.
 # Builds a Release .ipa for SideStore, AltStore or Feather, which sign it on
 # install; it is signed ad hoc only to carry its entitlements. Releases are built by .github/workflows/release.yml.
 #
