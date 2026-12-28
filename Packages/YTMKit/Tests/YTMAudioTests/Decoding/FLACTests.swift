@@ -109,10 +109,6 @@ struct FLACTests {
         #expect(throws: AudioFailure.unsupported) {
             try Fixtures.parse(FLACWriter.stream([], blockSizes: 64...64, total: 0, bits: 8), piece: 7)
         }
-        // An ID3v2 tag before MP3
-        #expect(throws: AudioFailure.unsupported) {
-            try Fixtures.parse(Data(Array("ID3".utf8) + [4, 0, 0, 0, 0, 0, 0, 0xFF, 0xFB, 0x90, 0x00]), piece: 3)
-        }
         // A STREAMINFO a byte short
         #expect(throws: AudioFailure.damaged) {
             try Fixtures.parse(Data(Array("fLaC".utf8) + [0x80, 0, 0, 33] + [UInt8](repeating: 0, count: 33)), piece: 5)

@@ -4,7 +4,18 @@ import Synchronization
 
 /// After the mixer, as Windows runs them in the device callback, so a change is heard at once rather than after
 /// the few seconds already scheduled. In-process, so offline renders in tests run it too.
-final class SoundUnit: AUAudioUnit {
+package final class SoundUnit: AUAudioUnit {
+    /// Bit-perfect bypass, set from Settings by the player, which has no path to the unit itself through
+    /// the graph. While on, the render block passes the pulled sound through untouched, so the equaliser,
+    /// stereo, pause and level fades and the limiter are all out of the path. Static, so a graph rebuilt
+    /// for a new output keeps it, and read on the render thread, hence the atomic.
+    private static let bypassFlag = Atomic<Bool>(false)
+
+    package static var bitPerfect: Bool {
+        get { bypassFlag.load(ordering: .relaxed) }
+        set { bypassFlag.store(newValue, ordering: .relaxed) }
+    }
+
     /// Registered once, before the first unit is made.
     static let component: AudioComponentDescription = {
         // 'lsnd' by 'Lily'.
@@ -75,6 +86,10 @@ final class SoundUnit: AUAudioUnit {
     private struct Render {
         var rate = 0.0
         var resets: UInt64 = 0
+        /// The last controls taken, so leaving bypass can put their targets back on cleared filters
+        var wanted = Pending()
+        /// As last read from `bitPerfect`, so a change clears the filters once, on the render thread
+        var bypass = false
         var equaliser = Equaliser()
         var stereo = Stereo()
         var fade = PauseFade()
@@ -88,6 +103,7 @@ final class SoundUnit: AUAudioUnit {
         let pulled = AudioBufferList.allocate(maximumBuffers: 2)
 
         mutating func take(_ wanted: Pending) {
+            self.wanted = wanted
             quiet = false
             equaliser.target = wanted.equaliser
             (stereo.crossfeed, stereo.widen, stereo.mono, stereo.balance) = (wanted.crossfeed, wanted.widen, wanted.mono, wanted.balance)
@@ -105,6 +121,20 @@ final class SoundUnit: AUAudioUnit {
                 // So a seek or load while fading out stays silent.
                 if wanted.paused { fade.value = 0 }
             }
+        }
+
+        /// Entering or leaving bypass, the filters' held sound is dropped rather than frozen, so neither
+        /// direction replays a stale tail or the limiter's held frames, and the fade lands where it's
+        /// headed instead of swelling or cutting as processing resumes.
+        mutating func setBypass(_ bypass: Bool) {
+            self.bypass = bypass
+            quiet = false
+            equaliser = Equaliser()
+            equaliser.target = wanted.equaliser
+            stereo.reset()
+            fade.value = fade.target
+            settled = true
+            if rate > 0 { limiter.prepare(rate: rate) }
         }
 
         mutating func process(_ left: UnsafeMutableBufferPointer<Float>, _ right: UnsafeMutableBufferPointer<Float>, silent: Bool) {
@@ -195,6 +225,17 @@ final class SoundUnit: AUAudioUnit {
             out[0] = leftBuffer
             out[1] = rightBuffer
             if let wanted = controls.take() { render.pointee.take(wanted) }
+            let bypass = SoundUnit.bitPerfect
+            if bypass != render.pointee.bypass { render.pointee.setBypass(bypass) }
+            if bypass {
+                // Untouched, fades and limiter included; silence is still silence
+                if silent {
+                    actions.pointee.insert(.unitRenderAction_OutputIsSilence)
+                } else {
+                    actions.pointee.remove(.unitRenderAction_OutputIsSilence)
+                }
+                return noErr
+            }
             if silent, render.pointee.quiet {
                 actions.pointee.insert(.unitRenderAction_OutputIsSilence)
                 return noErr

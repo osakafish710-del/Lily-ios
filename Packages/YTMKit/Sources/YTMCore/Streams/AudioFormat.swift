@@ -2,6 +2,8 @@ import Foundation
 
 struct PlayerResponse: Sendable {
     let formats: [Format]
+    /// The picture-only formats, for the music video shown over the song's own audio.
+    let videoFormats: [VideoFormat]
     /// The player-wide loudness, for formats that carry none of their own.
     let loudnessDb: Double?
     let loudnessShift: Double
@@ -22,7 +24,9 @@ struct PlayerResponse: Sendable {
             let lasting = Self.lasting(status, [reason, detail].compactMap { $0 }.joined(separator: " "))
             throw YTMError(lasting ? .unavailable : .unplayable, reason ?? String(localized: "YouTube won't play this (\(status))."))
         }
-        formats = json["streamingData", "adaptiveFormats"].elements.compactMap(Format.init(json:))
+        let adaptive = json["streamingData", "adaptiveFormats"].elements
+        formats = adaptive.compactMap(Format.init(json:))
+        videoFormats = adaptive.compactMap(VideoFormat.init(json:))
         let audio = json["playerConfig", "audioConfig"]
         loudnessDb = audio["loudnessDb"].double
         loudnessShift = Self.shift(in: audio)
@@ -37,8 +41,9 @@ struct PlayerResponse: Sendable {
 
     private static let playabilityMask =
         "playabilityStatus(status,reason,errorScreen.playerErrorMessageRenderer.subreason\(FieldMasks.textPlain))"
+    // The video fields ride along so one player answer can also resolve the music video's picture.
     private static let plainFormatFields =
-        "itag,url,bitrate,mimeType,contentLength,approxDurationMs,loudnessDb,isDrc,audioChannels,audioTrack(audioIsDefault,id),xtags"
+        "itag,url,bitrate,averageBitrate,mimeType,contentLength,approxDurationMs,loudnessDb,isDrc,audioChannels,audioTrack(audioIsDefault,id),xtags,width,height,fps"
     private static let audioConfigFields = "audioConfig(loudnessDb,loudnessTargetLkfs)"
 
     /// Loudness alone, without streaming formats
@@ -205,7 +210,7 @@ func bestAudio(_ formats: [Format], maxKbps: Int?, overSABR: Bool = false, keep:
             if opusWithin == nil && opusLowest == nil {
                 consider(index, bitrate: bitrate, itag: itag, within: &aacWithin, lowest: &aacLowest)
             }
-        case .flac, .alac:
+        case .flac, .alac, .mp3:
             break
         }
     }

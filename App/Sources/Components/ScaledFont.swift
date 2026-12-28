@@ -1,7 +1,9 @@
 import SwiftUI
+import YTMCore
 
 extension View {
-    /// The system font at `size` points at the default text size, scaled with the reader's choice.
+    /// The system font at `size` points at the default text size, scaled with the reader's choice, in the design
+    /// Settings picks.
     func scaledFont(_ size: CGFloat, weight: Font.Weight = .regular) -> some View {
         modifier(ScaledFont(size: size, weight: weight))
     }
@@ -23,7 +25,20 @@ extension View {
     }
 }
 
+extension AppFontDesign {
+    /// As SwiftUI names it, for the few places that size a font themselves rather than through `scaledFont`.
+    var systemDesign: Font.Design {
+        switch self {
+        case .standard: .default
+        case .rounded: .rounded
+        case .serif: .serif
+        }
+    }
+}
+
 private struct ScaledFont: ViewModifier {
+    /// Optional, as the odd card in a window of its own has no app model over it and keeps the standard design.
+    @Environment(AppModel.self) private var app: AppModel?
     @ScaledMetric private var size: CGFloat
     let weight: Font.Weight
 
@@ -33,7 +48,7 @@ private struct ScaledFont: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.font(.system(size: size, weight: weight))
+        content.font(.system(size: size, weight: weight, design: app?.fontDesign.systemDesign ?? .default))
     }
 
     /// The system style of about `size`, so titles grow more gently than body text, as Apple's do.

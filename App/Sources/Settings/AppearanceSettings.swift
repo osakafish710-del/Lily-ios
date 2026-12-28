@@ -3,9 +3,11 @@ import YTMCore
 
 struct AppearanceSettings: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.theme) private var theme
 
     var body: some View {
         @Bindable var settings = app.settings
+        let videoTiming = LyricsOptions.timing(Double(settings.value.musicVideoOffsetTenths) / 10)
         let accent = settings.value.accent
         let accentDetail: LocalizedStringResource = accent == .artwork ? "Follows the artwork of the song playing." : "\(accent.name)"
         let regionTitle: LocalizedStringResource = settings.value.contentRegion.map { "\(RegionScreen.name(for: $0))" } ?? "Automatic"
@@ -29,6 +31,53 @@ struct AppearanceSettings: View {
             ChoicePills(choices: Self.animatedArtChoices, selection: $settings.value.animatedArt)
         }
         SpotifyRow()
+        SettingSection(title: "Hibiki") {
+            SettingRow(
+                label: "Font",
+                detail: "The typeface used across the app.",
+                stacked: true,
+                keywords: "typeface text rounded serif"
+            ) {
+                ChoicePills(choices: Self.fontChoices, selection: $settings.value.fontDesign)
+            }
+            ToggleRow(
+                label: "Study mode",
+                detail: "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open.",
+                keywords: "clock focus dark screen",
+                isOn: $settings.value.studyMode
+            )
+            ToggleRow(
+                label: "Keep music video on",
+                detail: "The next song shows its music video too, where it has one. Off, the video ends with the song.",
+                isOn: $settings.value.musicVideoKeepsOn
+            )
+            SettingRow(
+                label: "Prefetch music videos",
+                detail: "Finds each song's music video ahead of the button, so it starts sooner. The button works either way.",
+                stacked: true
+            ) {
+                ChoicePills(choices: Self.musicVideoPrefetchChoices, selection: $settings.value.musicVideoPrefetch)
+            }
+            SettingRow(
+                label: "Music video timing",
+                detail: "Moves the picture earlier or later against the song, if the two drift apart.",
+                keywords: "offset sync delay"
+            ) {
+                HStack(spacing: 12) {
+                    Text(plain: videoTiming)
+                        .scaledFont(15)
+                        .monospacedDigit()
+                        .foregroundStyle(theme.text)
+                        // The stepper reads it out
+                        .accessibilityHidden(true)
+                    Stepper(value: $settings.value.musicVideoOffsetTenths, in: -50...50) {
+                        Text("Music video timing")
+                    }
+                    .labelsHidden()
+                    .accessibilityValue(Text(plain: videoTiming))
+                }
+            }
+        }
         SettingSection(title: "Player") {
             SettingRow(label: "Player buttons", detail: "Which actions sit on the player as buttons.") {
                 PillLink(title: "Choose", page: .playerButtons)
@@ -116,6 +165,8 @@ struct AppearanceSettings: View {
     }
 
     private static let lookChoices = SettingChoices<Look>([(.dark, "Dark"), (.light, "Light"), (.black, "Black"), (.system, "System")])
+    private static let fontChoices = SettingChoices<AppFontDesign>([(.standard, "Standard"), (.rounded, "Rounded"), (.serif, "Serif")])
+    private static let musicVideoPrefetchChoices = SettingChoices<MusicVideoPrefetch>([(.wifi, "Wi-Fi only"), (.always, "Always"), (.never, "Never")])
     private static let animatedArtChoices = SettingChoices<AnimatedArt>([(.on, "On"), (.wifi, "Wi-Fi only"), (.off, "Off")])
     private static let keepAwakeChoices = SettingChoices<KeepAwake>([(.never, "Never"), (.player, "Player"), (.lyrics, "Lyrics"), (.both, "Both")])
     private static let startTabChoices = SettingChoices<StartTab>(StartTab.allCases.map { ($0, AppTab($0).title) })

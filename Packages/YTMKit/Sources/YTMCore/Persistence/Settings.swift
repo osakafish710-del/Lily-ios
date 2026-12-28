@@ -76,6 +76,16 @@ public struct Settings: Codable, Equatable, Sendable {
     public var reverb: Reverb = .off
     /// How much of the reverb's space is heard, 0 to 1, with 0.5 its own level
     public var reverbMix: Float = 0.5
+    /// The sample rate the output is asked for; bit-perfect overrides it with each track's own rate
+    public var upsampling: Upsampling = .khz192
+    /// Each track at its own rate, with normalisation, the equaliser, stereo effects, reverb, crossfade and
+    /// Automix off and the speed at 1x, for a wired DAC; the built-in speaker and Bluetooth can't hold it
+    public var bitPerfect = false
+    /// Crossfade, Automix and speed as they were before bit-perfect forced them off, restored as it goes
+    /// off; nil while nothing is stashed
+    package var crossfadeBeforeBitPerfect: Bool?
+    package var automixBeforeBitPerfect: Bool?
+    package var speedBeforeBitPerfect: Double?
     /// Report songs played to the signed-in account's YouTube history.
     public var youtubeHistory = true
     /// Neither history records plays, scrobbling carries on
@@ -91,9 +101,11 @@ public struct Settings: Codable, Equatable, Sendable {
     public var showsTimeRemaining = false
     /// Disliked songs are left out of what plays unless picked by hand
     public var skipDisliked = true
-    public var playerButtons: Set<PlayerAction> = [.sleepTimer, .airPlay, .lyrics, .upNext]
+    public var playerButtons: Set<PlayerAction> = [.sleepTimer, .airPlay, .lyrics, .musicVideo, .upNext]
     public var look: Look = .black
     public var accent: Accent = .lily
+    /// The system font's design, everywhere the app draws its own text
+    public var fontDesign: AppFontDesign = .standard
     /// Off metered networks, as downloads, since each clip is several MB.
     public var animatedArt: AnimatedArt = .wifi
     /// Each lyric line's translation, beneath it or in its place
@@ -120,6 +132,14 @@ public struct Settings: Codable, Equatable, Sendable {
     public var foldToScrub = false
     public var startTab = StartTab.home
     public var keepScreenOn = KeepAwake.never
+    /// Now Playing hides behind a dark screen with the time and artwork, for studying
+    public var studyMode = false
+    /// The music video stays on as songs change, each new song's video taking the last one's place
+    public var musicVideoKeepsOn = true
+    /// When the next music video is resolved ahead of the MV button, Wi-Fi only until chosen otherwise
+    public var musicVideoPrefetch: MusicVideoPrefetch = .wifi
+    /// The music video moved later against the song, earlier below zero, in tenths of a second
+    public var musicVideoOffsetTenths = 0
     /// The signed-in account as last loaded, its name and picture shown at once on the next start.
     public var account: Account?
     /// Songs, albums, playlists and artists pinned to the top of Library, first pinned first.
@@ -246,6 +266,11 @@ public struct Settings: Codable, Equatable, Sendable {
         file.read(&reverb, .reverb)
         file.read(&reverbMix, .reverbMix)
         reverbMix = min(max(reverbMix, 0), 1)
+        file.read(&upsampling, .upsampling)
+        file.read(&bitPerfect, .bitPerfect)
+        file.read(&crossfadeBeforeBitPerfect, .crossfadeBeforeBitPerfect)
+        file.read(&automixBeforeBitPerfect, .automixBeforeBitPerfect)
+        file.read(&speedBeforeBitPerfect, .speedBeforeBitPerfect) { $0.map(Self.speeds.contains) == true }
         file.read(&youtubeHistory, .youtubeHistory)
         file.read(&historyPaused, .historyPaused)
         file.read(&playCountsAfter, .playCountsAfter) { Self.playCountDelays.contains($0) }
@@ -260,6 +285,7 @@ public struct Settings: Codable, Equatable, Sendable {
         }
         file.read(&look, .look)
         file.read(&accent, .accent)
+        file.read(&fontDesign, .fontDesign)
         file.read(&animatedArt, .animatedArt)
         // Older versions kept it as on or off, on being under each line
         if !file.read(&lyricsTranslation, .lyricsTranslation), let on = try? file.decodeIfPresent(Bool.self, forKey: .lyricsTranslation) {
@@ -278,6 +304,10 @@ public struct Settings: Codable, Equatable, Sendable {
         file.read(&foldToScrub, .foldToScrub)
         file.read(&startTab, .startTab)
         file.read(&keepScreenOn, .keepScreenOn)
+        file.read(&studyMode, .studyMode)
+        file.read(&musicVideoKeepsOn, .musicVideoKeepsOn)
+        file.read(&musicVideoPrefetch, .musicVideoPrefetch)
+        file.read(&musicVideoOffsetTenths, .musicVideoOffsetTenths) { (-50...50).contains($0) }
         file.read(&account, .account)
         if let pins: [Card] = file.readEach(.pinned) { pinned = pins }
         if let read: [PlaylistFolder] = file.readEach(.folders) { folders = read }

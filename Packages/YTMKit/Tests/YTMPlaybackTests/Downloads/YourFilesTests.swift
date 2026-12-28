@@ -83,7 +83,7 @@ struct YourFilesTests {
         #expect(rig.player.current?.id == "a" && rig.player.currentTime == 30)
     }
 
-    @Test(arguments: [(kAudioFormatMPEG4AAC, YTMCore.AudioCodec.aac, "AAC"), (kAudioFormatAppleLossless, .alac, "ALAC")])
+    @Test(arguments: [(kAudioFormatMPEG4AAC, YTMCore.AudioCodec.aac, "AAC"), (kAudioFormatAppleLossless, .alac, "ALAC"), (kAudioFormatMPEGLayer3, .mp3, "MP3")])
     func anM4AFileBadgesAsItsCodecAndIsNeverKeptInTheSession(format: AudioFormatID, codec: YTMCore.AudioCodec, badge: String) async throws {
         let rig = await started()
         try await addFile("a", to: rig, format: format)

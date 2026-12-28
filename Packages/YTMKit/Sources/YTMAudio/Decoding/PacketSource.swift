@@ -9,7 +9,7 @@ protocol PacketSource: AnyObject {
     /// Codec frames of padding after the music, known once the last packet is read.
     var trailingFrames: Int64 { get }
     /// Where a seek can start listing packets without the bytes before, from the index before the first packet,
-    /// WebM's Cues, MP4's sidx or FLAC's SEEKTABLE
+    /// WebM's Cues, MP4's sidx, FLAC's SEEKTABLE or MP3 frames listed so far
     var seekPoints: [SeekPoint] { get }
     /// Reads the next bytes of the file in order
     func parse(_ bytes: UnsafeRawBufferPointer) throws
@@ -244,13 +244,19 @@ enum PacketSources {
         if head.prefix(4).elementsEqual([0x1A, 0x45, 0xDF, 0xA3]) {
             return WebMDemuxer()
         }
-        // Of what plays, only FLAC may lead with an ID3v2 tag
-        if head.prefix(4).elementsEqual("fLaC".utf8) || head.prefix(3).elementsEqual("ID3".utf8) {
+        if head.prefix(4).elementsEqual("fLaC".utf8) {
             return FLACDemuxer()
+        }
+        // FLAC and MP3 both may lead with an ID3v2 tag, so what follows it decides
+        if head.prefix(3).elementsEqual("ID3".utf8) {
+            return ID3Demuxer()
         }
         let box = head[4..<8]
         if box.elementsEqual("ftyp".utf8) || box.elementsEqual("styp".utf8) || box.elementsEqual("moov".utf8) {
             return MP4Demuxer()
+        }
+        if case .frame = MP3.header(head) {
+            return MP3Demuxer()
         }
         throw .unsupported
     }

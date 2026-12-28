@@ -1,6 +1,7 @@
 import AVFoundation
 import os
 import Synchronization
+import YTMCore
 #if os(iOS)
 import UIKit
 #endif
@@ -107,6 +108,8 @@ import UIKit
                     self.volume = VolumeReading(level: session.outputVolume, route: outputs.map(\.uid))
                 }
                 player.outputChanged(to: Self.output(from: outputs))
+                // The new output is asked for the rate afresh, as it may cap lower than the last, or higher
+                self.applyPreferredRate(player)
                 // Apple's reason for headphones unplugged or Bluetooth, AirPlay, CarPlay or USB going away
                 let unplugged = reason == .oldDeviceUnavailable
                 // Whatever the setting, a dropped song never carries on through the speaker
@@ -125,7 +128,11 @@ import UIKit
             forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main
         ) { [weak self, weak player] _ in
             guard let self, let player else { return }
-            MainActor.assumeIsolated { self.rereadOutput(player) }
+            MainActor.assumeIsolated {
+                self.rereadOutput(player)
+                // A route change while suspended may have gone unreported, rate included
+                self.applyPreferredRate(player)
+            }
         }
         rereadOutput(player)
     }
@@ -150,6 +157,8 @@ import UIKit
     func activate(player: PlayerController) -> Task<Bool, Never>? {
         loseListening()
         if isActive {
+            // Asked again, as Settings may have changed the rate since, or the track its own
+            applyPreferredRate(player)
             if needsRouteRefresh { rereadOutput(player) }
             return nil
         }
@@ -159,6 +168,9 @@ import UIKit
         let route = routeGeneration
         let volGen = volumeGeneration
         let wantVolume = volumeObservation != nil
+        // Nil while bit-perfect wants the track's own rate, which is only known once it's playing;
+        // no preference is asked for until then, rather than the upsampling rate it overrides
+        let preferredRate = Self.preferredRate(of: player.settings.value)
         let task = Task<Bool, Never> { [weak self, weak player] in
             let outcome = await withCheckedContinuation { (continuation: CheckedContinuation<(active: Bool, output: OutputDevice?, volume: VolumeReading?)?, Never>) in
                 Self.queue.async { [weak self] in
@@ -166,7 +178,7 @@ import UIKit
                         continuation.resume(returning: nil)
                         return
                     }
-                    let active = Self.activateSession()
+                    let active = Self.activateSession(preferredRate: preferredRate ?? 0)
                     let session = AVAudioSession.sharedInstance()
                     let outputs = session.currentRoute.outputs
                     let output = Self.output(from: outputs)
@@ -184,10 +196,45 @@ import UIKit
                 }
             }
             if routeGeneration == route { player?.outputChanged(to: outcome.output) }
+            // Bit-perfect's rate, asked for now the session is up and the track may be readable
+            if outcome.active, preferredRate == nil, let player { applyPreferredRate(player) }
             return outcome.active
         }
         activating = task
         return task
+    }
+
+    /// The rate Settings asks the output for, nil while bit-perfect wants the playing track's own rate
+    /// instead, which `applyPreferredRate` reads from the engine. Off asks for no particular rate, as 0.
+    private nonisolated static func preferredRate(of settings: Settings) -> Double? {
+        settings.bitPerfect ? nil : settings.upsampling.hertz ?? 0
+    }
+
+    /// Asks the output for Settings' rate, or bit-perfect's track's own, without activating the session.
+    /// The hardware may settle lower, as the built-in speaker and Bluetooth do; Settings shows the
+    /// session's actual rate, so a capped request is never taken for the rate in use.
+    private func applyPreferredRate(_ player: PlayerController) {
+        // The microphone has the session, and its rate is not playback's to choose
+        guard onListeningLost == nil else { return }
+        guard player.settings.value.bitPerfect else {
+            let rate = player.settings.value.upsampling.hertz ?? 0
+            Self.queue.async { Self.setPreferredRate(rate) }
+            return
+        }
+        Task { [weak player] in
+            guard let player, player.settings.value.bitPerfect else { return }
+            let native = await player.playingDetails()?.format.sampleRate
+            // Settings may have moved on while the engine answered
+            guard player.settings.value.bitPerfect else { return }
+            // No track readable yet leaves no preference, rather than the upsampling rate
+            let rate = native.flatMap { (8_000...384_000).contains($0) ? $0 : nil } ?? 0
+            Self.queue.async { Self.setPreferredRate(rate) }
+        }
+    }
+
+    /// On the session queue. 0 asks for no particular rate, leaving the choice to the system.
+    private nonisolated static func setPreferredRate(_ rate: Double) {
+        try? AVAudioSession.sharedInstance().setPreferredSampleRate(rate)
     }
 
     func beginListening(lost: @escaping @MainActor () -> Void) async -> Bool {
@@ -270,25 +317,30 @@ import UIKit
         needsRouteRefresh = true
     }
 
-    private nonisolated static func activateSession() -> Bool {
+    private nonisolated static func activateSession(preferredRate: Double) -> Bool {
         let session = AVAudioSession.sharedInstance()
         do {
             // Long-form audio routes as Music does, so AirPods can take the sound over from the car.
             try session.setCategory(.playback, mode: .default, policy: .longFormAudio)
+            // Before activating, as Apple asks, so the hardware comes up at the rate Settings wants
+            setPreferredRate(preferredRate)
             try session.setActive(true)
             return true
         } catch {
             Logger.playback.error("The audio session couldn't start: \(error.localizedDescription, privacy: .private)")
-            if backgroundRefusals.contains(where: { $0.rawValue == (error as NSError).code }) { return activateMixing() }
+            if backgroundRefusals.contains(where: { $0.rawValue == (error as NSError).code }) {
+                return activateMixing(preferredRate: preferredRate)
+            }
             return false
         }
     }
 
     /// iOS admits a mixing session where it refuses a silencing one, which then takes over
-    private nonisolated static func activateMixing() -> Bool {
+    private nonisolated static func activateMixing(preferredRate: Double) -> Bool {
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playback, options: .mixWithOthers)
+            setPreferredRate(preferredRate)
             try session.setActive(true)
             try session.setCategory(.playback, mode: .default, policy: .longFormAudio)
             // Only now, so a session left mixing is asked for again by the next play

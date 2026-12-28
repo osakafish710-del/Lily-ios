@@ -64,7 +64,7 @@ public struct CastItem: Sendable {
         switch stream.codec {
         case .opus: contentType = "audio/webm"
         case .aac: contentType = "audio/mp4"
-        case .flac, .alac: return nil
+        case .flac, .alac, .mp3: return nil
         }
         url = stream.url
         title = track.title

@@ -46,7 +46,7 @@ struct NowPlayingScreen: View {
                     NowPlayingTopBar(track: track, open: select)
                     sideBySide(track)
                 } else {
-                    NowPlayingTopBar(track: track, overClip: tallMotionShown, open: show)
+                    NowPlayingTopBar(track: track, overClip: tallMotionShown || musicVideoBackdropShown, open: show)
                     pager(track)
                 }
             } else if app.player.isLoadingJamSong {
@@ -72,9 +72,13 @@ struct NowPlayingScreen: View {
             if $1 == .stand { tab = .upNext }
         }
         // The clip is dark or bright whatever the look, so the bar and status bar over it are light, as in Apple Music.
-        .modifier(NowPlayingScheme(overClip: tallMotionShown))
+        .modifier(NowPlayingScheme(overClip: tallMotionShown || musicVideoBackdropShown))
         .background {
             NowPlayingBackground()
+            if musicVideoBackdropShown {
+                MusicVideoBackdrop()
+                    .transition(.opacity)
+            }
             ZStack {
                 if let tallClip {
                     // By source, so another's crossfades in place rather than through the still.
@@ -92,8 +96,12 @@ struct NowPlayingScreen: View {
         .onChange(of: app.player.jam == nil && app.player.current == nil) { _, empty in
             if empty, app.sheet == .nowPlaying { app.sheet = nil }
         }
-        .onAppear { app.nowPlayingShown = true }
+        .onAppear {
+            app.nowPlayingShown = true
+            MusicVideoController.shared.resume(app: app)
+        }
         .onDisappear {
+            MusicVideoController.shared.suspend()
             app.nowPlayingShown = false
             app.lyricsShown = false
             app.player.showsLyrics = false
@@ -104,7 +112,26 @@ struct NowPlayingScreen: View {
         // Here, as folding swaps lyrics views in no set order, off once locked as the screen stays up
         .onChange(of: (lyricsShown || peekShown) && !isBackgrounded, initial: true) { app.player.showsLyrics = $1 }
         .onChange(of: lyricsShown, initial: true) { app.lyricsShown = $1 }
+        // The music video follows the song, ends with it, or is resolved ahead of its button, as set
+        .onChange(of: app.player.current?.id, initial: true) {
+            MusicVideoController.shared.trackChanged(to: app.player.current, app: app)
+        }
+        .onChange(of: isBackgrounded) {
+            if $1 {
+                MusicVideoController.shared.suspend()
+            } else {
+                MusicVideoController.shared.resume(app: app)
+            }
+        }
         .modifier(FoldToScrub(isSideBySide: layout == .sideBySide))
+        // Hibiki's study mode covers the whole screen; sheets opened from under it still present over it.
+        .overlay {
+            if app.studyMode, let track = app.player.current {
+                StudyModeView(track: track)
+                    .transition(.opacity)
+            }
+        }
+        .animation(Theme.normal, value: app.studyMode)
     }
 
     private var layout: Layout {
@@ -122,11 +149,19 @@ struct NowPlayingScreen: View {
 
     /// Only once measured on a regular width, or the pager guessed at first would start it only to fade it out
     private var tallClip: MotionClip? {
-        showsTallMotion ? app.player.motionClip : nil
+        // The music video takes the moving art's place while its mode is on
+        showsTallMotion && !MusicVideoController.shared.isOn ? app.player.motionClip : nil
     }
 
     private var tallMotionShown: Bool {
         tallClip != nil && page == .artwork && !pagerScroll.paging
+    }
+
+    /// Landscape in the pager, the music video fills the background and the controls sit over it. Study mode
+    /// draws its own picture, so the backdrop rests while it is up.
+    private var musicVideoBackdropShown: Bool {
+        layout == .pager && shape.isWide && page == .artwork && !app.studyMode
+            && app.player.current.map { MusicVideoController.shared.showsVideo(for: $0) } == true
     }
 
     private var lyricsShown: Bool {
@@ -147,7 +182,9 @@ struct NowPlayingScreen: View {
         ScrollView {
             VStack(spacing: 0) {
                 // Each page hidden from VoiceOver while off screen, so it reads one set of controls.
-                ArtworkPageView(track: track, moves: false, stillHidden: tallMotionShown, peeks: peeks, open: show)
+                ArtworkPageView(
+                    track: track, moves: false, stillHidden: tallMotionShown, peeks: peeks, wide: shape.isWide, open: show
+                )
                     .equatable()
                     .containerRelativeFrame(.vertical)
                     .accessibilityHidden(page != .artwork)

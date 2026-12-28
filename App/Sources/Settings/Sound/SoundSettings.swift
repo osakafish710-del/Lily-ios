@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import YTMCore
 
@@ -42,6 +43,22 @@ struct SoundSettings: View {
             }
             ToggleRow(label: "Mono", detail: "Both sides in each ear, for listening with one earbud.", isOn: $settings.value.mono)
         }
+        SettingSection(title: "Hibiki") {
+            SettingRow(
+                label: "Upsampling",
+                detail: "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate.",
+                stacked: true, keywords: "sample rate kHz DAC hi-res"
+            ) {
+                ChoicePills(choices: Self.upsamplingChoices, selection: $settings.value.upsampling)
+            }
+            ToggleRow(
+                label: "Bit-perfect",
+                detail: "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC.",
+                keywords: "bit perfect DAC sample rate",
+                isOn: $settings.value.bitPerfect
+            )
+            ActualOutputRateRow()
+        }
     }
 
     static func balanceDetail(_ balance: Float) -> String {
@@ -57,6 +74,7 @@ struct SoundSettings: View {
     }
 
     private static let normaliseChoices = SettingChoices<Normalise>([(.off, "Off"), (.quiet, "Quiet"), (.normal, "Normal")])
+    private static let upsamplingChoices = SettingChoices<Upsampling>([(.off, "Off"), (.khz48, "48 kHz"), (.khz96, "96 kHz"), (.khz192, "192 kHz")])
     private static let reverbChoices: [(value: Reverb, title: LocalizedStringResource)] = Reverb.allCases.map { ($0, "\($0.name)") }
     private static let crossfeedChoices: [(value: Crossfeed, title: LocalizedStringResource)] = Crossfeed.allCases.map { ($0, "\($0.name)") }
 
@@ -86,6 +104,31 @@ private struct HeadphoneCorrectionRow: View {
         ) {
             PillLink(title: "Choose", page: .headphones)
         }
+    }
+}
+
+/// The session's actual rate, read back rather than the rate asked for, as the hardware may cap it
+/// lower, over the built-in speaker and Bluetooth especially. Read afresh while the row is on screen,
+/// so changing the rate above, or the output, is seen to land or not.
+private struct ActualOutputRateRow: View {
+    @State private var rate = AVAudioSession.sharedInstance().sampleRate
+
+    var body: some View {
+        SettingRow(label: "Actual output rate", detail: "\(Self.detail(rate))", keywords: "sample rate output kHz DAC") {
+            EmptyView()
+        }
+        .task {
+            while !Task.isCancelled {
+                let actual = AVAudioSession.sharedInstance().sampleRate
+                if actual != rate { rate = actual }
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+        }
+    }
+
+    private static func detail(_ rate: Double) -> String {
+        guard rate > 0 else { return "—" }
+        return String(localized: "\((rate / 1_000).formatted(.number.precision(.fractionLength(0...1)))) kHz")
     }
 }
 

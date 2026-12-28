@@ -302,6 +302,75 @@ struct StreamResolver: Sendable {
     }
 
     static let noAudio = YTMError(.unplayable, String(localized: "YouTube offered no audio the app can play."))
+    static let noVideo = YTMError(.unplayable, String(localized: "YouTube offered no video the app can play."))
+
+    /// The music video's picture from the plain-URL clients, in the order audio asks them, cut-off ones last.
+    /// Unlike audio there is no token or SABR path behind this: if no client hands out a plain video URL, that is
+    /// the answer, logged client by client so a real device can say which step refused.
+    func resolveVideo(videoId: String, maxHeight: Int) async throws -> ResolvedVideo {
+        let visitor = try await innerTube.visitorData()
+        do {
+            return try await resolveVideo(videoId: videoId, maxHeight: maxHeight, visitorData: visitor)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch where !Self.freshVisitorMayHelp(error) {
+            throw error
+        } catch {
+            let fresh = try await innerTube.candidateVisitorData(replacing: visitor)
+            let video = try await resolveVideo(videoId: videoId, maxHeight: maxHeight, visitorData: fresh)
+            await innerTube.adoptVisitorData(fresh, replacing: visitor)
+            return video
+        }
+    }
+
+    private func resolveVideo(videoId: String, maxHeight: Int, visitorData: String) async throws -> ResolvedVideo {
+        let snapshot = Self.state.withLock { $0 }
+        let clients = Self.clients(cut: snapshot.cutOffClients, failed: snapshot.failedClients)
+        var errors: [any Error] = []
+        for client in clients {
+            try Task.checkCancellation()
+            do {
+                let json = try await player(videoId: videoId, as: client, visitorData: visitorData)
+                let video = try Self.video(in: json, from: client, maxHeight: maxHeight)
+                Logger.streams.info(
+                    "Music video \(videoId, privacy: .private) via \(client.name, privacy: .public): itag \(video.itag) \(video.width)x\(video.height)"
+                )
+                return video
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                Logger.streams.warning(
+                    "Music video via \(client.name, privacy: .public) failed: \(Self.reason(error), privacy: .public)"
+                )
+                errors.append(error)
+            }
+        }
+        throw Self.failure(Self.aboutTheSong(errors))
+    }
+
+    /// The best plain-URL picture in one answer. A client that answers with scrambled URLs only has none.
+    static func video(in json: JSON, from client: ClientProfile, maxHeight: Int) throws -> ResolvedVideo {
+        let response = try PlayerResponse(json: json)
+        guard let format = bestVideo(response.videoFormats, maxHeight: maxHeight),
+              let url = format.url.flatMap(URL.init(string:)), HTTP.isStream(url)
+        else {
+            Logger.streams.warning(
+                "Music video answer from \(client.name, privacy: .public) held \(response.videoFormats.count) playable pictures, none with a plain URL"
+            )
+            throw noVideo
+        }
+        return ResolvedVideo(
+            url: url,
+            headers: ["User-Agent": client.userAgent],
+            itag: format.itag,
+            width: format.width,
+            height: format.height,
+            fps: format.fps,
+            bitrate: format.bitrate,
+            duration: format.durationSeconds,
+            client: client.name
+        )
+    }
 }
 
 extension Logger {
@@ -314,5 +383,12 @@ extension YTMusic {
     @concurrent
     package func loudness(videoId: String) async throws -> Double? {
         try await StreamResolver(innerTube: innerTube, store: store).loudness(videoId: videoId)
+    }
+
+    /// The music video's picture at or under `maxHeight`, muted over the song's own audio. Throws when no plain
+    /// client offers a video URL the app can play, which the caller shows rather than swallowing.
+    @concurrent
+    public func videoStream(videoId: String, maxHeight: Int) async throws -> ResolvedVideo {
+        try await StreamResolver(innerTube: innerTube, store: store).resolveVideo(videoId: videoId, maxHeight: maxHeight)
     }
 }

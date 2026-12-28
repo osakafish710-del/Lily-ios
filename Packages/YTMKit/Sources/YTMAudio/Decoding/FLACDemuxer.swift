@@ -39,6 +39,14 @@ final class FLACDemuxer: PacketSource {
     /// A tag follows the last frame, so nothing after is read
     private var trailed = false
 
+    init() {}
+
+    /// Past an ID3v2 tag `ID3Demuxer` has stepped over, where the marker lies at `offset`
+    init(markerAt offset: Int64) {
+        walker = ElementWalker(startingAt: offset)
+        position = offset
+    }
+
     var trailingFrames: Int64 {
         guard let total = stream?.totalSamples, total > 0 else { return 0 }
         // Bytes held back show a header cut short only with a sync code

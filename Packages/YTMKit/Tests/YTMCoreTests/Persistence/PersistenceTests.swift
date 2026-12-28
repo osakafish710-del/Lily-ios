@@ -384,7 +384,7 @@ import Testing
     }
 
     @Test func readsThePlayerButtons() throws {
-        let today: Set<PlayerAction> = [.sleepTimer, .airPlay, .lyrics, .upNext]
+        let today: Set<PlayerAction> = [.sleepTimer, .airPlay, .lyrics, .musicVideo, .upNext]
         #expect(Settings().playerButtons == today)
         #expect(try settings("{}").playerButtons == today, "a file from before them")
         #expect(try settings(#"{"playerButtons": "lyrics"}"#).playerButtons == today, "one that won't read")
@@ -394,19 +394,19 @@ import Testing
         #expect(try roundTripped(none).playerButtons.isEmpty)
         #expect(try settings(#"{"playerButtons": ["pin", "bogus", 3, "lyrics", "pin"]}"#).playerButtons == [.lyrics, .pin])
         let all = PlayerAction.allCases.reversed().map { "\"\($0.rawValue)\"" }.joined(separator: ", ")
-        #expect(try settings(#"{"playerButtons": [\#(all)]}"#).playerButtons == [.sleepTimer, .airPlay, .cast, .lyrics, .upNext], "the first five in order shown")
+        #expect(try settings(#"{"playerButtons": [\#(all)]}"#).playerButtons == [.sleepTimer, .airPlay, .cast, .lyrics, .musicVideo], "the first five in order shown")
     }
 
     @Test func keepsThePlayerButtonsWithinTheRow() {
         var settings = Settings()
         settings.togglePlayerButton(.pin)
-        #expect(settings.playerButtons == [.sleepTimer, .airPlay, .lyrics, .upNext, .pin])
-        settings.togglePlayerButton(.saveToPlaylist)
-        #expect(!settings.playerButtons.contains(.saveToPlaylist), "refused once full")
+        #expect(!settings.playerButtons.contains(.pin), "refused once full, the default row already filling it")
         settings.togglePlayerButton(.airPlay)
         #expect(!settings.playerButtons.contains(.airPlay), "moved to the menu")
+        settings.togglePlayerButton(.pin)
+        #expect(settings.playerButtons == [.sleepTimer, .lyrics, .musicVideo, .upNext, .pin])
         settings.togglePlayerButton(.saveToPlaylist)
-        #expect(settings.playerButtons == [.sleepTimer, .lyrics, .upNext, .saveToPlaylist, .pin])
+        #expect(!settings.playerButtons.contains(.saveToPlaylist), "refused once full")
     }
 
     @Test func defaultsToLilysOrchidOnBlack() {

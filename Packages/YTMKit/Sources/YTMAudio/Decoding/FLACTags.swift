@@ -1,8 +1,8 @@
 import AudioToolbox
 import Foundation
 
-/// A `.flac` file's STREAMINFO and Vorbis comments, read from the metadata at its head alone, or an `.m4a` file's
-/// movie, its tags under FLAC's names
+/// A `.flac` file's STREAMINFO and Vorbis comments, read from the metadata at its head alone, an `.m4a` file's
+/// movie or an `.mp3` file's ID3 tag, its tags under FLAC's names
 public struct FileTags: Sendable, Equatable {
     /// TITLE, else the file's name
     public let title: String
@@ -15,7 +15,7 @@ public struct FileTags: Sendable, Equatable {
     public let bytes: Int64
     /// REPLAYGAIN_TRACK_GAIN in dB
     public let gain: Double?
-    /// The codec, FLAC, ALAC or AAC
+    /// The codec, FLAC, ALAC, AAC or MP3
     public let format: AudioFormatID
 
     /// What a file's own reader gives, the comments under FLAC's names
@@ -100,7 +100,12 @@ public struct FileTags: Sendable, Equatable {
     }
 
     private static func read(_ file: TagFile, url: URL) throws -> FileTags {
-        let found = try file.isMP4 ? readMP4(file) : readFLAC(file, wanted)
+        let found: Read
+        switch file.kind {
+        case .flac: found = try readFLAC(file, wanted)
+        case .mp4: found = try readMP4(file)
+        case .mp3: found = try readMP3(file)
+        }
         let (title, fallbackArtist): (String, String?) = found.fields["TITLE"]?.first.map { ($0, nil) }
             ?? named(url.deletingPathExtension().lastPathComponent)
         return FileTags(
@@ -184,7 +189,44 @@ public struct FileTags: Sendable, Equatable {
             self.head = head
         }
 
-        var isMP4: Bool { head[4..<8].elementsEqual("ftyp".utf8) }
+        enum Kind {
+            case flac, mp4, mp3
+        }
+
+        /// FLAC and MP3 both may lead with an ID3v2 tag, so what follows it decides. Anything else is
+        /// left to the FLAC reader, which refuses it as unsupported.
+        var kind: Kind {
+            if head[4..<8].elementsEqual("ftyp".utf8) { return .mp4 }
+            if head.starts(with: Array("fLaC".utf8)) { return .flac }
+            if head.starts(with: Array("ID3".utf8)) {
+                var offset: Int64 = 0
+                // Tags may be stacked
+                for _ in 0..<4 {
+                    guard let read = try? read(at: offset, count: 10) else { break }
+                    let tag = Array(read)
+                    guard tag.starts(with: Array("ID3".utf8)) else { break }
+                    let size = tag[6..<10].reduce(Int64(0)) { $0 << 7 | Int64($1 & 0x7F) }
+                    offset += 10 + size + (tag[5] & 0x10 == 0 ? 0 : 10)
+                }
+                let next = (try? read(at: offset, count: 4)).map { Array($0) } ?? []
+                return next.starts(with: Array("fLaC".utf8)) ? .flac : .mp3
+            }
+            if case .frame = head.withUnsafeBytes({ MP3.header($0) }) { return .mp3 }
+            return .flac
+        }
+
+        /// The whole file listed by its demuxer, as playback lists it
+        func demuxed() throws -> any PacketSource {
+            let source = try head.withUnsafeBytes(PacketSources.make)
+            var offset: Int64 = 0
+            while offset < bytes {
+                let count = Int(min(Int64(256 << 10), bytes - offset))
+                let chunk = try read(at: offset, count: count)
+                try chunk.withUnsafeBytes { try source.parse($0) }
+                offset += Int64(count)
+            }
+            return source
+        }
 
         func header(at offset: Int64, count: Int = FLAC.maxBlockHeaderLength, _ parse: ElementWalker.HeaderReader = FLAC.header) throws -> ElementWalker.Header {
             let data = try read(at: offset, count: min(count, Int(bytes - offset)))
@@ -221,14 +263,25 @@ extension FileTags {
     /// The text of each lyrics tag in lyricsNames order, none when the file can not be read
     public static func lyrics(reading url: URL) -> [String] {
         (try? withFile(url) { file in
-            let fields = try file.isMP4 ? mp4Fields(movieBox(file), lyricsNames) : readFLAC(file, lyricsNames).fields
+            let fields: [String: [String]]
+            switch file.kind {
+            case .flac: fields = try readFLAC(file, lyricsNames).fields
+            case .mp4: fields = mp4Fields(try movieBox(file), lyricsNames)
+            case .mp3: fields = mp3Fields(file, lyricsNames)
+            }
             return lyricsNames.flatMap { fields[$0] ?? [] }
         }) ?? []
     }
 
     /// The front cover, else the first picture, nil without a JPEG or PNG one or for a file that won't read
     public static func picture(reading url: URL) -> Data? {
-        try? withFile(url) { file in file.isMP4 ? mp4Picture(file) : flacPicture(file) }
+        try? withFile(url) { file in
+            switch file.kind {
+            case .flac: flacPicture(file)
+            case .mp4: mp4Picture(file)
+            case .mp3: mp3Picture(file)
+            }
+        }
     }
 
     private static func flacPicture(_ file: TagFile) -> Data? {

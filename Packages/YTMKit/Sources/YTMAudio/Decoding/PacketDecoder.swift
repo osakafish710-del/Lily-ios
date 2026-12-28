@@ -3,7 +3,7 @@ import CoreAudio
 import Foundation
 
 /// Cuts the codec's padding at both ends, so gapless joins are exact. One decoder serves every codec AudioToolbox
-/// has, Opus, AAC, FLAC and ALAC alike, through its converter, as AVAudioConverter won't decode ALAC
+/// has, Opus, AAC, FLAC, ALAC and MP3 alike, through its converter, as AVAudioConverter won't decode ALAC
 final class PacketDecoder {
     enum Supply: Equatable {
         /// At least one.
@@ -101,6 +101,9 @@ final class PacketDecoder {
             Self.opusPreRoll
         } else if format.framesDecodeAlone {
             0
+        } else if format.description.mFormatID == kAudioFormatMPEGLayer3 {
+            // A frame's sound may lie in the bit reservoir of several frames before it, the more at low bitrates
+            8 * Int64(format.description.mFramesPerPacket)
         } else {
             2 * Int64(format.description.mFramesPerPacket)
         }

@@ -23,10 +23,13 @@ struct ArtworkPageView: View, Equatable {
     let moves: Bool
     let stillHidden: Bool
     let peeks: Bool
+    /// Wider than tall in the pager, where the music video fills the background instead of the artwork's place
+    var wide = false
     let open: (PanelTab) -> Void
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.track == rhs.track && lhs.moves == rhs.moves && lhs.stillHidden == rhs.stillHidden && lhs.peeks == rhs.peeks
+            && lhs.wide == rhs.wide
     }
 
     @Environment(AppModel.self) private var app
@@ -34,11 +37,25 @@ struct ArtworkPageView: View, Equatable {
     var body: some View {
         // An episode has chapters instead, and a song without lyrics gets its room back
         let showsPeek = peeks && !track.isEpisode && !app.player.lyrics.isMissing
+        // Study mode draws its own picture over this page, so the video layer lives there alone while it is up
+        let video = MusicVideoController.shared
+        let showsVideo = video.showsVideo(for: track) && !app.studyMode
         VStack(spacing: 0) {
-            LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
-                .accessibilityAction(named: "Up next") { open(.upNext) }
-                .padding(.vertical, 12)
-                .padding(.horizontal, NowPlayingScreen.padding)
+            Group {
+                if showsVideo, wide {
+                    // The backdrop carries the picture; the artwork's room stays so the controls keep their place
+                    Color.clear
+                } else if showsVideo {
+                    MusicVideoStage()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
+                }
+            }
+            .accessibilityAction(named: "Up next") { open(.upNext) }
+            .padding(.vertical, 12)
+            // The video runs the screen's whole width, the artwork keeps its margin
+            .padding(.horizontal, showsVideo && !wide ? 0 : NowPlayingScreen.padding)
             NowPlayingControls(track: track, showsPeek: showsPeek, open: open)
                 // Sized first, so the artwork takes only the room they leave
                 .layoutPriority(1)

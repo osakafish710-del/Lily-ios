@@ -14,6 +14,8 @@ struct KeepScreenOn: ViewModifier {
     private var awake: Bool {
         guard scenePhase == .active, !app.player.savingPower else { return false }
         if app.storyRunning { return true }
+        // Study mode's clock is the point of the screen, playing or paused
+        if app.studyMode, app.nowPlayingShown { return true }
         guard app.player.isPlaying, app.nowPlayingShown else { return false }
         return switch app.keepScreenOn {
         case .never: false

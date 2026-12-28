@@ -7497,6 +7497,198 @@
         }
       }
     },
+    "48 kHz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "48 kHz"
+          }
+        }
+      }
+    },
+    "96 kHz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "96 kHz"
+          }
+        }
+      }
+    },
+    "192 kHz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192 kHz"
+          }
+        }
+      }
+    },
     "A Cloudflare check" : {
       "localizations" : {
         "de" : {
@@ -8841,6 +9033,70 @@
         }
       }
     },
+    "Actual output rate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実際の出力レート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual output rate"
+          }
+        }
+      }
+    },
     "Add" : {
       "localizations" : {
         "de" : {
@@ -9253,66 +9509,66 @@
         }
       }
     },
-    "Add FLAC or M4A files from the Files app, and each plays in place of its song wherever it comes up." : {
+    "Add MP3, FLAC or M4A files from the Files app, and each plays in place of its song wherever it comes up." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge FLAC- oder M4A-Dateien aus der App „Dateien“ hinzu, und jede wird überall statt ihres Titels wiedergegeben."
+            "value" : "Füge MP3-, FLAC- oder M4A-Dateien aus der App „Dateien“ hinzu, und jede wird überall statt ihres Titels wiedergegeben."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agrega archivos FLAC o M4A desde la app Archivos y cada uno sonará en lugar de su canción dondequiera que aparezca."
+            "value" : "Agrega archivos MP3, FLAC o M4A desde la app Archivos y cada uno sonará en lugar de su canción dondequiera que aparezca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez des fichiers FLAC ou M4A depuis l’app Fichiers, et chacun sera lu à la place de son morceau partout où il apparaît."
+            "value" : "Ajoutez des fichiers MP3, FLAC ou M4A depuis l’app Fichiers, et chacun sera lu à la place de son morceau partout où il apparaît."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi file FLAC o M4A dall’app File, e ognuno verrà riprodotto al posto del suo brano ovunque compaia."
+            "value" : "Aggiungi file MP3, FLAC o M4A dall’app File, e ognuno verrà riprodotto al posto del suo brano ovunque compaia."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「ファイル」AppからFLACまたはM4Aファイルを追加すると、その曲がどこで流れても代わりにファイルが再生されます。"
+            "value" : "「ファイル」AppからMP3、FLACまたはM4Aファイルを追加すると、その曲がどこで流れても代わりにファイルが再生されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "파일 앱에서 FLAC 또는 M4A 파일을 추가하면 해당 노래가 어디에 나오든 그 파일이 대신 재생됩니다."
+            "value" : "파일 앱에서 MP3, FLAC 또는 M4A 파일을 추가하면 해당 노래가 어디에 나오든 그 파일이 대신 재생됩니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione arquivos FLAC ou M4A do app Arquivos, e cada um toca no lugar da música correspondente onde quer que ela apareça."
+            "value" : "Adicione arquivos MP3, FLAC ou M4A do app Arquivos, e cada um toca no lugar da música correspondente onde quer que ela apareça."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавьте файлы FLAC или M4A из приложения «Файлы», и каждый будет воспроизводиться вместо своей песни, где бы она ни встретилась."
+            "value" : "Добавьте файлы MP3, FLAC или M4A из приложения «Файлы», и каждый будет воспроизводиться вместо своей песни, где бы она ни встретилась."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dosyalar uygulamasından FLAC veya M4A dosyaları ekleyin; her biri, parçası nerede çıkarsa çıksın onun yerine çalınır."
+            "value" : "Dosyalar uygulamasından MP3, FLAC veya M4A dosyaları ekleyin; her biri, parçası nerede çıkarsa çıksın onun yerine çalınır."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从“文件” App 添加 FLAC 或 M4A 文件，无论对应的歌曲出现在哪里，都会改为播放该文件。"
+            "value" : "从“文件” App 添加 MP3、FLAC 或 M4A 文件，无论对应的歌曲出现在哪里，都会改为播放该文件。"
           }
         }
       }
@@ -12118,6 +12374,70 @@
         }
       }
     },
+    "Always" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siempre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toujours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常に"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항상"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всегда"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her zaman"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终"
+          }
+        }
+      }
+    },
     "Always something spinning." : {
       "localizations" : {
         "de" : {
@@ -13458,6 +13778,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "与设置相同"
+          }
+        }
+      }
+    },
+    "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出力にこのサンプルレートを要求します。内蔵スピーカーとBluetoothでは192 kHzにならないため、実際のレートは下の表示が正しくなります。フルレートには有線DACが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks the output for this sample rate. The built-in speaker and Bluetooth can't run at 192 kHz, so the actual rate below is what the hardware settled on; a wired DAC is needed for the full rate."
           }
         }
       }
@@ -15314,6 +15698,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "位深度"
+          }
+        }
+      }
+    },
+    "Bit-perfect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビットパーフェクト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bit-perfect"
+          }
+        }
+      }
+    },
+    "bit perfect DAC sample rate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビットパーフェクト DAC サンプルレート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bit perfect DAC sample rate"
           }
         }
       }
@@ -18642,6 +19154,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "客户端"
+          }
+        }
+      }
+    },
+    "clock focus dark screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "勉強 時計 集中 暗い画面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clock focus dark screen"
           }
         }
       }
@@ -21987,6 +22563,134 @@
         }
       }
     },
+    "Couldn't find a music video for this song." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Song wurde kein Musikvideo gefunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró un vídeo musical para esta canción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun clip n'a été trouvé pour ce titre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun video musicale trovato per questo brano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この曲のMVが見つかりませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 곡의 뮤직비디오를 찾지 못했습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi encontrado um vídeo musical para esta música."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Музыкальное видео для этой песни не найдено."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu şarkı için müzik videosu bulunamadı."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到这首歌的音乐视频。"
+          }
+        }
+      }
+    },
+    "Couldn't load the music video." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Musikvideo konnte nicht geladen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el vídeo musical."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le clip."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare il video musicale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVを読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뮤직비디오를 불러오지 못했습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o vídeo musical."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить музыкальное видео."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müzik videosu yüklenemedi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法加载音乐视频。"
+          }
+        }
+      }
+    },
     "Couldn't load lyrics: %@" : {
       "localizations" : {
         "de" : {
@@ -24532,6 +25236,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "翻唱与混音"
+          }
+        }
+      }
+    },
+    "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生画面を、時刻とジャケットだけの暗い画面で覆います。開いている間は画面が消えません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers Now Playing with a dark screen showing the time and artwork, and keeps the screen on while it's open."
           }
         }
       }
@@ -32081,6 +32849,70 @@
         }
       }
     },
+    "Finds each song's music video ahead of the button, so it starts sooner. The button works either way." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht das Musikvideo jedes Songs schon vor dem Knopf, damit es schneller startet. Der Knopf geht so oder so."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca el vídeo musical de cada canción antes de pulsar el botón, para que empiece antes. El botón funciona en cualquier caso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cherche le clip de chaque morceau avant le bouton, pour qu'il démarre plus vite. Le bouton marche dans tous les cas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca il video musicale di ogni brano prima del pulsante, così parte prima. Il pulsante funziona in ogni caso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVボタンを押す前に各曲のMVを探しておくので、表示が早くなります。ボタン自体はどちらでも使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버튼을 누르기 전에 각 곡의 뮤직비디오를 미리 찾아 두어 더 빨리 시작됩니다. 버튼 자체는 어느 쪽이든 동작합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procura o vídeo musical de cada música antes do botão, para começar mais cedo. O botão funciona de qualquer forma."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ищет музыкальное видео каждой песни заранее, до нажатия кнопки, чтобы оно запускалось быстрее. Кнопка работает в любом случае."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her şarkının müzik videosunu düğmeye basılmadan önce bulur, böylece daha çabuk başlar. Düğme her durumda çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提前为每首歌查找音乐视频，这样按下按钮后能更快开始。无论如何按钮都能用。"
+          }
+        }
+      }
+    },
     "Finish signing in to Discord." : {
       "localizations" : {
         "de" : {
@@ -32653,6 +33485,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 iOS 中设置的代理。"
+          }
+        }
+      }
+    },
+    "Font" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
           }
         }
       }
@@ -35603,6 +36499,70 @@
         }
       }
     },
+    "Hibiki" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hibiki"
+          }
+        }
+      }
+    },
     "Hidden from Speed dial" : {
       "localizations" : {
         "de" : {
@@ -38351,6 +39311,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加入时的昵称"
+          }
+        }
+      }
+    },
+    "Keep music video on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musikvideo eingeschaltet lassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener el vídeo musical activado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder le clip activé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni il video musicale attivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVをオンのままにする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뮤직비디오 켜진 상태 유지"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter o vídeo musical ligado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставлять музыкальное видео включённым"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müzik videosunu açık tut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持音乐视频开启"
           }
         }
       }
@@ -45988,6 +47012,70 @@
         }
       }
     },
+    "Moves the picture earlier or later against the song, if the two drift apart." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschiebt das Bild gegenüber dem Song nach vorn oder hinten, wenn beide auseinanderlaufen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mueve la imagen antes o después respecto a la canción, si las dos se desincronizan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avance ou recule l'image par rapport au morceau, si les deux se décalent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta l'immagine avanti o indietro rispetto al brano, se i due si sfasano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "映像と曲がずれているときに、映像を前後にずらします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상과 곡이 어긋날 때 영상을 앞뒤로 옮깁니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move a imagem para a frente ou para trás em relação à música, se as duas se dessincronizarem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдвигает картинку раньше или позже относительно песни, если они расходятся."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İkisi birbirinden kayarsa görüntüyü şarkıya göre ileri veya geri alır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果画面与歌曲错位，可将画面相对歌曲提前或延后。"
+          }
+        }
+      }
+    },
     "Music language" : {
       "localizations" : {
         "de" : {
@@ -46112,6 +47200,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音乐地区"
+          }
+        }
+      }
+    },
+    "Music video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musikvideo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeo musical"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clip musical"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video musicale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ミュージックビデオ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뮤직비디오"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeo musical"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Музыкальное видео"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müzik videosu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音乐视频"
+          }
+        }
+      }
+    },
+    "Music video timing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musikvideo-Timing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronía del vídeo musical"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisation du clip"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronia del video musicale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVのタイミング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뮤직비디오 타이밍"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronia do vídeo musical"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронизация музыкального видео"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müzik videosu zamanlaması"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音乐视频同步"
           }
         }
       }
@@ -56492,6 +57708,70 @@
         }
       }
     },
+    "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音量平準化・イコライザ・ステレオ効果・リバーブ・クロスフェード・Automixを切り、速度を1倍にして、曲本来のサンプルレートで再生します。オンの間はアップサンプリング設定は無視されます。内蔵スピーカーやBluetoothでは成立しないため、有線DACを使ってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays each track at its own sample rate with normalisation, the equaliser, stereo effects, reverb, crossfade and Automix off and the speed at 1×. Upsampling is ignored while this is on. It can't hold over the built-in speaker or Bluetooth; use a wired DAC."
+          }
+        }
+      }
+    },
     "Plays every track as it was mastered, leaving loud ones loud and quiet ones quiet." : {
       "localizations" : {
         "de" : {
@@ -57064,6 +58344,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放位置"
+          }
+        }
+      }
+    },
+    "Prefetch music videos" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musikvideos vorab laden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precargar vídeos musicales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précharger les clips"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precarica i video musicali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVを先読みする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뮤직비디오 미리 불러오기"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pré-carregar vídeos musicais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предзагрузка музыкальных видео"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müzik videolarını önceden yükle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预加载音乐视频"
           }
         }
       }
@@ -64911,6 +66255,70 @@
         }
       }
     },
+    "Rounded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸ゴシック"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded"
+          }
+        }
+      }
+    },
     "Run again" : {
       "localizations" : {
         "de" : {
@@ -65035,6 +66443,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "采样率"
+          }
+        }
+      }
+    },
+    "sample rate kHz DAC hi-res" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンプルレート kHz DAC ハイレゾ アップサンプリング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate kHz DAC hi-res"
+          }
+        }
+      }
+    },
+    "sample rate output kHz DAC" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンプルレート 出力 kHz DAC 実際の出力レート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sample rate output kHz DAC"
           }
         }
       }
@@ -67987,6 +69523,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自我推广"
+          }
+        }
+      }
+    },
+    "Serif" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明朝"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
           }
         }
       }
@@ -75607,6 +77207,70 @@
         }
       }
     },
+    "Standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
     "Start" : {
       "localizations" : {
         "de" : {
@@ -78319,6 +79983,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "流式播放"
+          }
+        }
+      }
+    },
+    "Study mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "勉強モード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study mode"
           }
         }
       }
@@ -82035,6 +83763,70 @@
         }
       }
     },
+    "The next song shows its music video too, where it has one. Off, the video ends with the song." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch der nächste Song zeigt sein Musikvideo, wenn er eines hat. Ausgeschaltet endet das Video mit dem Song."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La siguiente canción también muestra su vídeo musical, si tiene uno. Desactivado, el vídeo termina con la canción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le morceau suivant affiche aussi son clip, s'il en a un. Désactivé, le clip se termine avec le morceau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anche il brano successivo mostra il suo video musicale, se ne ha uno. Disattivato, il video finisce con il brano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の曲でも、MVがあればそのまま表示します。オフでは曲と一緒にMVも終わります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 곡도 뮤직비디오가 있으면 그대로 표시합니다. 끄면 곡과 함께 비디오도 끝납니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A próxima música também mostra o seu vídeo musical, se tiver um. Desligado, o vídeo termina com a música."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующая песня тоже покажет своё музыкальное видео, если оно есть. Если выключено, видео заканчивается вместе с песней."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki şarkı da varsa müzik videosunu gösterir. Kapalıyken video şarkıyla birlikte biter."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一首歌如果有音乐视频，也会继续显示。关闭时，视频会随歌曲一起结束。"
+          }
+        }
+      }
+    },
     "The player's address couldn't be made." : {
       "localizations" : {
         "de" : {
@@ -84015,6 +85807,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lily 启动时打开的标签页。"
+          }
+        }
+      }
+    },
+    "The typeface used across the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ全体で使う書体です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The typeface used across the app."
           }
         }
       }
@@ -88528,6 +90384,70 @@
         }
       }
     },
+    "typeface text rounded serif" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書体 文字 丸ゴシック 明朝 フォント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "typeface text rounded serif"
+          }
+        }
+      }
+    },
     "Unblock" : {
       "localizations" : {
         "de" : {
@@ -90350,6 +92270,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上传内容"
+          }
+        }
+      }
+    },
+    "Upsampling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップサンプリング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upsampling"
           }
         }
       }
@@ -98022,6 +100006,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "YouTube 未提供 App 可播放的音频。"
+          }
+        }
+      }
+    },
+    "YouTube offered no video the app can play." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube hat kein Video angeboten, das die App abspielen kann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube no ofreció ningún vídeo que la app pueda reproducir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube n'a proposé aucune vidéo que l'app peut lire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube non ha offerto alcun video che l'app possa riprodurre."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTubeから再生できる映像が提供されませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube에서 앱이 재생할 수 있는 영상을 제공하지 않았습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O YouTube não ofereceu nenhum vídeo que a app possa reproduzir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube не предложил видео, которое приложение может воспроизвести."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube, uygulamanın oynatabileceği bir video sunmadı."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube 未提供应用可播放的视频。"
           }
         }
       }

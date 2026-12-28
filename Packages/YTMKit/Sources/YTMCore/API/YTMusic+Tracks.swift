@@ -68,6 +68,22 @@ extension YTMusic {
         return matches
     }
 
+    /// The music video of a song, for showing its picture over the song's own audio: the track itself when it
+    /// already is the video, else the closest-length video among its other versions, as a live take or an edit
+    /// drifts furthest from the song. Nil for uploads and episodes, which have no separate video to find.
+    @concurrent
+    public func musicVideoVersion(of track: Track) async throws -> Track? {
+        if track.isVideo { return track }
+        guard !track.isUpload, !track.isEpisode else { return nil }
+        let videos = try await otherVersions(of: track).filter(\.isVideo)
+        guard let seconds = track.duration else { return videos.first }
+        return videos.min { lhs, rhs in
+            let left = lhs.duration.map { abs($0 - seconds) } ?? .max
+            let right = rhs.duration.map { abs($0 - seconds) } ?? .max
+            return left < right
+        }
+    }
+
     @concurrent
     public func suggestions(for query: String, onMiss: @Sendable () async throws -> Void = {}) async -> [String] {
         let prefix = SearchShelfKey.normalise(query)

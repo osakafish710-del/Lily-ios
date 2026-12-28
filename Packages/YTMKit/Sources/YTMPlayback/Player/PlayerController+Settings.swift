@@ -168,27 +168,56 @@ extension PlayerController {
     func apply(_ new: Settings) {
         let old = applied
         if let old, old == new { return }
+        // Bit-perfect forces crossfade, Automix and speed off in Settings itself, as the scheduler and
+        // each load read them from there, stashing what they were for its going off again. Only while
+        // `new` is still the settings in force, so a stale delivery never overwrites a newer change;
+        // that change's own apply forces or restores instead.
+        var new = new
+        if settings.value == new, let adjusted = Self.bitPerfectAdjusted(new) {
+            settings.value = adjusted
+            new = adjusted
+        }
         applied = new
+        let bitPerfect = new.bitPerfect
+        SoundUnit.bitPerfect = bitPerfect
         let muted = storySoundtrackMuteOverride ?? new.muted
         if audio.isMuted != muted { audio.isMuted = muted }
-        let level = Self.level(new.normalise)
+        // Bit-perfect leaves every track as mastered, with no effect in the path; the settings behind
+        // them are kept, so going off again hears them as they were
+        let level = bitPerfect ? nil : Self.level(new.normalise)
         if audio.normalise != level { audio.normalise = level }
-        let crossfeed = Self.crossfeed(new.crossfeed)
+        let crossfeed = bitPerfect ? 0 : Self.crossfeed(new.crossfeed)
         if audio.crossfeed != crossfeed { audio.crossfeed = crossfeed }
-        if audio.widen != new.widen { audio.widen = new.widen }
-        if audio.mono != new.mono { audio.mono = new.mono }
-        if audio.balance != new.balance { audio.balance = new.balance }
-        let reverb = Self.reverb(new.reverb)
+        let widen = !bitPerfect && new.widen
+        if audio.widen != widen { audio.widen = widen }
+        let mono = !bitPerfect && new.mono
+        if audio.mono != mono { audio.mono = mono }
+        let balance = bitPerfect ? 0 : new.balance
+        if audio.balance != balance { audio.balance = balance }
+        let reverb = bitPerfect ? nil : Self.reverb(new.reverb)
         if audio.reverb != reverb { audio.reverb = reverb }
         if audio.reverbMix != new.reverbMix { audio.reverbMix = new.reverbMix }
         if audio.pauseOnUnplug != new.pauseOnUnplug { audio.pauseOnUnplug = new.pauseOnUnplug }
         if !syncingJam, audio.skipSilence != new.skipSilence { audio.skipSilence = new.skipSilence }
         if audio.cacheLimitBytes != new.audioCacheBytes { audio.cacheLimitBytes = new.audioCacheBytes }
-        // Only a change, an item loading takes its own as it plays
+        // Only a change, an item loading takes its own as it plays. Bit-perfect's speed is forced in
+        // Settings above, so this also lands it at 1x; an episode's own speed is the one exception,
+        // as it is kept per show rather than in Settings.
         if old?.speed != new.speed { applySpeed() }
+        if bitPerfect, audio.speed != 1 {
+            audio.speed = 1
+            playbackSpeed = 1
+            if playback.started { publishPlayback() }
+        }
         if old?.equaliserEnabled != new.equaliserEnabled || old?.equaliserGains != new.equaliserGains
-            || old?.headphoneProfiles != new.headphoneProfiles {
-            audio.equaliser = new.equaliser(on: output?.uid)
+            || old?.headphoneProfiles != new.headphoneProfiles || old?.bitPerfect != new.bitPerfect {
+            // Off, headphone correction included, while bit-perfect; the gains are kept for its going off
+            audio.equaliser = bitPerfect ? (false, new.equaliserGains) : new.equaliser(on: output?.uid)
+        }
+        // The session is asked for the new rate at once while playing; paused or stopped, the next
+        // activation asks, rather than this taking the session from another app for a setting alone
+        if let old, isPlaying, old.upsampling != new.upsampling || old.bitPerfect != new.bitPerfect {
+            _ = activateAudioSession()
         }
         if old?.pauseAtZeroVolume != new.pauseAtZeroVolume { watchVolume(new.pauseAtZeroVolume) }
         if old?.automix != new.automix {
@@ -259,11 +288,44 @@ extension PlayerController {
         }
     }
 
+    /// Bit-perfect's forcing of crossfade, Automix and speed, and their restoration as it goes off;
+    /// nil where Settings already stands as it should. The stash is taken once, as bit-perfect first
+    /// forces them, so turning one back on under it is forced off again without overwriting what
+    /// going off will restore.
+    private static func bitPerfectAdjusted(_ settings: Settings) -> Settings? {
+        var adjusted = settings
+        if settings.bitPerfect {
+            guard settings.crossfade || settings.automix || settings.speed != 1 else { return nil }
+            if adjusted.crossfadeBeforeBitPerfect == nil, adjusted.automixBeforeBitPerfect == nil,
+               adjusted.speedBeforeBitPerfect == nil {
+                adjusted.crossfadeBeforeBitPerfect = settings.crossfade
+                adjusted.automixBeforeBitPerfect = settings.automix
+                adjusted.speedBeforeBitPerfect = settings.speed
+            }
+            adjusted.crossfade = false
+            adjusted.automix = false
+            adjusted.speed = 1
+        } else {
+            guard settings.crossfadeBeforeBitPerfect != nil || settings.automixBeforeBitPerfect != nil
+                || settings.speedBeforeBitPerfect != nil else { return nil }
+            if let crossfade = settings.crossfadeBeforeBitPerfect { adjusted.crossfade = crossfade }
+            if let automix = settings.automixBeforeBitPerfect { adjusted.automix = automix }
+            if let speed = settings.speedBeforeBitPerfect { adjusted.speed = speed }
+            adjusted.crossfadeBeforeBitPerfect = nil
+            adjusted.automixBeforeBitPerfect = nil
+            adjusted.speedBeforeBitPerfect = nil
+        }
+        return adjusted
+    }
+
     /// Reaches the engine only with a correction saved
     func outputChanged(to new: OutputDevice?) {
         guard new != output else { return }
         output = new
-        if let applied, !applied.headphoneProfiles.isEmpty { audio.equaliser = applied.equaliser(on: new?.uid) }
+        if let applied, !applied.headphoneProfiles.isEmpty {
+            // A new output's correction stays out of the path while bit-perfect
+            audio.equaliser = applied.bitPerfect ? (false, applied.equaliserGains) : applied.equaliser(on: new?.uid)
+        }
     }
 
     /// The engine's gain on top of the loudness correction: Quiet's 0.5 is 6 dB under Normal before the boost cap.

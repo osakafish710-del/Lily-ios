@@ -70,6 +70,10 @@ struct NowPlayingTopBar: View {
         // Its device list can't open from a menu, but a cast whose button was taken off can still be stopped
         case .cast: StopCastItem()
         case .lyrics: Button(action.name(for: track)) { open(.lyrics) }
+        case .musicVideo:
+            if !track.isEpisode {
+                Button(action.name) { MusicVideoController.shared.toggle(track: track, app: app) }
+            }
         case .upNext: Button(action.name) { open(.upNext) }
         case .saveToPlaylist: Button(action.name) { app.addToPlaylist(track) }
         case .pin: PinItem(card: Card(song: track))

@@ -66,7 +66,13 @@ public enum Accent: String, Codable, CaseIterable, Sendable {
 
 /// The player's actions in the order its buttons show
 public enum PlayerAction: String, Codable, CaseIterable, Sendable {
-    case sleepTimer, airPlay, cast, lyrics, upNext, saveToPlaylist, pin, bestPart, goToArtist, goToAlbum, copyLink, share, block
+    case sleepTimer, airPlay, cast, lyrics, musicVideo, upNext, saveToPlaylist, pin, bestPart, goToArtist, goToAlbum, copyLink, share, block
+}
+
+/// When a song's music video is resolved ahead of the MV button being pressed, as each is several MB of picture
+/// once it plays. The button itself always asks, whatever this says.
+public enum MusicVideoPrefetch: String, Codable, CaseIterable, Sendable {
+    case wifi, always, never
 }
 
 /// What swiping a song row does
@@ -157,6 +163,12 @@ public enum KeepAwake: String, Codable, Sendable {
     case never, player, lyrics, both
 }
 
+/// The system font's design, in the order Settings offers them: the standard sans, rounded, or a serif
+/// (Mincho for Japanese).
+public enum AppFontDesign: String, Codable, CaseIterable, Sendable {
+    case standard, rounded, serif
+}
+
 /// Smallest space first
 public enum Reverb: String, Codable, CaseIterable, Sendable {
     case off, room, hall, cathedral
@@ -182,6 +194,22 @@ public enum Crossfeed: String, Codable, CaseIterable, Sendable {
         case .light: String(localized: "crossfeed.light", defaultValue: "Light", comment: "Crossfeed strength")
         case .medium: String(localized: "crossfeed.medium", defaultValue: "Medium", comment: "Crossfeed strength")
         case .strong: String(localized: "crossfeed.strong", defaultValue: "Strong", comment: "Crossfeed strength")
+        }
+    }
+}
+
+/// The sample rate the output is asked for, lowest first, off leaving the choice to the system.
+/// The hardware may settle lower, as the built-in speaker and Bluetooth do at 192 kHz.
+public enum Upsampling: String, Codable, CaseIterable, Sendable {
+    case off, khz48, khz96, khz192
+
+    /// Nil for off, which asks for no particular rate
+    public var hertz: Double? {
+        switch self {
+        case .off: nil
+        case .khz48: 48_000
+        case .khz96: 96_000
+        case .khz192: 192_000
         }
     }
 }

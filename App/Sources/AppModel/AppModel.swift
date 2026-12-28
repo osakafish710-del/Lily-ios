@@ -154,6 +154,10 @@ final class AppModel {
     private(set) var swipes = (left: Settings().swipeLeft, right: Settings().swipeRight)
     /// Kept apart from Settings so Now Playing and KeepScreenOn don't watch unrelated edits
     private(set) var keepScreenOn = Settings().keepScreenOn
+    /// Likewise, read by Now Playing's study overlay and KeepScreenOn
+    private(set) var studyMode = Settings().studyMode
+    /// Likewise, as every scaled font reads it
+    private(set) var fontDesign = Settings().fontDesign
     private(set) var showsTimeRemaining = Settings().showsTimeRemaining
     private(set) var muted = Settings().muted
     private(set) var lyricsRomanisation = Settings().lyricsRomanisation
@@ -346,6 +350,8 @@ final class AppModel {
             let discordPreferences = DiscordPreferences(settings: next)
             if discordPreferences != self.discordPreferences { self.discordPreferences = discordPreferences }
             if next.keepScreenOn != keepScreenOn { keepScreenOn = next.keepScreenOn }
+            if next.studyMode != studyMode { studyMode = next.studyMode }
+            if next.fontDesign != fontDesign { fontDesign = next.fontDesign }
             if next.showsTimeRemaining != showsTimeRemaining { showsTimeRemaining = next.showsTimeRemaining }
             if next.muted != muted { muted = next.muted }
             if next.lyricsRomanisation != lyricsRomanisation { lyricsRomanisation = next.lyricsRomanisation }

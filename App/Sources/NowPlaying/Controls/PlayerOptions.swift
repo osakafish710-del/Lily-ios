@@ -8,6 +8,7 @@ extension PlayerAction {
         case .airPlay: "AirPlay"
         case .cast: String(localized: "Cast")
         case .lyrics: String(localized: PanelTab.lyricsTitle(episode: false))
+        case .musicVideo: String(localized: "Music video")
         case .upNext: String(localized: "Up next")
         case .saveToPlaylist: String(localized: "Save to playlist")
         case .pin: String(localized: "Pin to library")
@@ -57,6 +58,7 @@ struct PlayerOptions: View {
         case .airPlay: AirPlayButton()
         case .cast: CastButton()
         case .lyrics: plain(.lyrics, action) { open(.lyrics) }
+        case .musicVideo: MusicVideoButton(track: track)
         case .upNext: plain(.queue, action) { open(.upNext) }
         case .saveToPlaylist: plain(.saveToPlaylist, action) { app.addToPlaylist(track) }
         case .pin: PinActionButton(track: track)

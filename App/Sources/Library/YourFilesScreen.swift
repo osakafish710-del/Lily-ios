@@ -20,7 +20,7 @@ struct YourFilesScreen: View {
             if let page {
                 LocalSortedPage(page: page, route: .yourFiles, usesDefaultLabel: false)
             } else {
-                PageStatus(phase: .empty("Add FLAC or M4A files from the Files app, and each plays in place of its song wherever it comes up."), tint: Theme.routeTint(.yourFiles))
+                PageStatus(phase: .empty("Add MP3, FLAC or M4A files from the Files app, and each plays in place of its song wherever it comes up."), tint: Theme.routeTint(.yourFiles))
                     .navigationTitle("Your files")
             }
         }
@@ -56,7 +56,7 @@ struct YourFilesScreen: View {
         } message: {
             Text("Their songs stream again. The files stay in the Files app.")
         }
-        .fileImporter(isPresented: $picking, allowedContentTypes: [Self.flac, .mpeg4Audio], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $picking, allowedContentTypes: [Self.flac, .mpeg4Audio, .mp3], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls) where !urls.isEmpty:
                 app.openingFiles?.cancel()

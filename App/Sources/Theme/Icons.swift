@@ -6,7 +6,7 @@ nonisolated enum Icon: Int, CaseIterable, Sendable {
     case home, homeOutline, explore, library, search
     case play, pause, next, previous, replay, forward, shuffle, sparkle, `repeat`, repeatOne
     case volume, volumeLow, volumeOff
-    case close, queue, lyrics, radio, account, note, more, clock, history
+    case close, queue, lyrics, musicVideo, radio, account, note, more, clock, history
     case thumbUp, thumbUpFilled, thumbDown, thumbDownFilled, check, add, chevron
     case download, downloaded, pin, saveToPlaylist, inLibrary, airplay, cast, castConnected, bedtime, trendingUp, tune
     case album, link, share, block, folder, upload, chart, radar, sort, filter, delete
@@ -44,6 +44,8 @@ nonisolated enum Icon: Int, CaseIterable, Sendable {
         case .close: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
         case .queue: "M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"
         case .lyrics: "M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"
+        // A screen with a play mark, the music video over the song
+        case .musicVideo: "M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 0v12h14V5H5zm5 3.5v5l4.5-2.5L10 8.5z"
         case .radio: "M3.24 6.15C2.51 6.43 2 7.17 2 8v12c0 1.1.89 2 2 2h16c1.11 0 2-.9 2-2V8c0-1.11-.89-2-2-2H8.3l8.26-3.34L15.88 1 3.24 6.15zM7 20c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-8h-2v-2h-2v2H4V8h16v4z"
         case .account: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
         case .note: "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
