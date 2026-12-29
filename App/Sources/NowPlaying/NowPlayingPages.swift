@@ -42,24 +42,33 @@ struct ArtworkPageView: View, Equatable {
         let video = MusicVideoController.shared
         let showsVideo = video.showsVideo(for: track) && !app.studyMode
         Group {
-            if wide {
-                // Hibiki's landscape: the jacket large on the left, the controls on the right.
-                // With MV on, the picture fills the whole background and the controls sit over it.
+            if wide && showsVideo {
+                // With MV on, the picture fills the whole background and the controls sit over it,
+                // exactly as they already do.
                 HStack(spacing: 0) {
-                    Group {
-                        if showsVideo {
-                            Color.clear
-                        } else {
-                            LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
-                        }
-                    }
-                    .accessibilityAction(named: "Up next") { open(.upNext) }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(.vertical, 12)
-                    .padding(.leading, NowPlayingScreen.padding)
+                    Color.clear
+                        .accessibilityAction(named: "Up next") { open(.upNext) }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .padding(.vertical, 12)
+                        .padding(.leading, NowPlayingScreen.padding)
                     NowPlayingControls(track: track, showsPeek: false, open: open)
                         .frame(maxWidth: .infinity)
                         .layoutPriority(1)
+                }
+            } else if wide {
+                // Hibiki's landscape without MV: the jacket large on the left, the controls on the
+                // right. The split is fixed, as flexible widths let the controls (spacers, slider)
+                // claim the row and squeeze the jacket out of its half.
+                GeometryReader { space in
+                    HStack(spacing: 0) {
+                        LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
+                            .accessibilityAction(named: "Up next") { open(.upNext) }
+                            .padding(.vertical, 12)
+                            .padding(.leading, NowPlayingScreen.padding)
+                            .frame(width: space.size.width * 0.46, height: space.size.height)
+                        NowPlayingControls(track: track, showsPeek: false, spread: true, open: open)
+                            .frame(width: space.size.width * 0.54, height: space.size.height)
+                    }
                 }
             } else {
                 VStack(spacing: 0) {
@@ -89,6 +98,8 @@ struct ArtworkPageView: View, Equatable {
 struct NowPlayingControls: View {
     let track: Track
     let showsPeek: Bool
+    /// Landscape without MV, where the column is tall enough to spread its rows over the height
+    var spread = false
     let open: (PanelTab) -> Void
 
     var body: some View {
@@ -102,16 +113,20 @@ struct NowPlayingControls: View {
                 }
             }
             .padding(.bottom, 14)
+            if spread { Spacer(minLength: 0) }
             TrackTitle(track: track, compact: false)
             if showsPeek {
                 // By song, so the last one's line never shows over this one's lyrics
                 LyricPeek { open(.lyrics) }
                     .id(track.id)
             }
+            if spread { Spacer(minLength: 0) }
             Scrubber()
                 // The line's row already keeps it clear of the title
                 .padding(.top, showsPeek ? 4 : 12)
+            if spread { Spacer(minLength: 0) }
             TransportControls()
+            if spread { Spacer(minLength: 0) }
             PlayerOptions(track: track, open: open)
         }
         .padding(.horizontal, NowPlayingScreen.padding)
