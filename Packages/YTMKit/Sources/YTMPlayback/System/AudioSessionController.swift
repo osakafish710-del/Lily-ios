@@ -35,13 +35,12 @@ import UIKit
     private static let settleTime = Duration.milliseconds(1500)
     /// iOS's refusals of a session asked for from the background
     private nonisolated static let backgroundRefusals: [AVAudioSession.ErrorCode] = [.cannotInterruptOthers, .cannotStartPlaying]
-    private var observers: [NotificationCenter.ObservationToken] = []
     /// The media services reset and route changes have no typed messages, so they are observed by name.
     private var resetObserver: (any NSObjectProtocol)?
     private var routeObserver: (any NSObjectProtocol)?
     /// A route change while suspended may go unreported, so returning to the foreground asks for a fresh read
     private var foregroundObserver: (any NSObjectProtocol)?
-    /// iOS 26 has no typed session messages either, so interruptions come by name there.
+    /// No typed session messages on this SDK, so interruptions come by name.
     private var interruptionObserver: (any NSObjectProtocol)?
     /// Only while Pause at zero volume is on
     private var volumeObservation: NSKeyValueObservation?
@@ -52,37 +51,22 @@ import UIKit
     init(player: PlayerController) {
         let session = AVAudioSession.sharedInstance()
         let center = NotificationCenter.default
-        if #available(iOS 27, *) {
-            observers = [
-                center.addObserver(of: session, for: .didBecomeInactive) { [weak self, weak player] message in
-                    // Lily's own after listening is already noted, and would undo a play that followed it
-                    guard let self, case .systemInterruption = message.deactivationResult else { return }
+        interruptionObserver = center.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: session, queue: .main
+        ) { [weak self, weak player] notification in
+            let info = notification.userInfo
+            let type = (info?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
+            let options = AVAudioSession.InterruptionOptions(rawValue: info?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+            guard let self, let player else { return }
+            MainActor.assumeIsolated {
+                switch type {
+                case .began:
                     deactivate()
-                    if let player { interrupted(player) }
-                },
-                center.addObserver(of: session, for: .resumptionRecommendation) { [weak self, weak player] message in
-                    guard let self, let player else { return }
-                    resume(player, recommended: message.recommendation == .shouldResume)
-                },
-            ]
-        } else {
-            interruptionObserver = center.addObserver(
-                forName: AVAudioSession.interruptionNotification, object: session, queue: .main
-            ) { [weak self, weak player] notification in
-                let info = notification.userInfo
-                let type = (info?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
-                let options = AVAudioSession.InterruptionOptions(rawValue: info?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
-                guard let self, let player else { return }
-                MainActor.assumeIsolated {
-                    switch type {
-                    case .began:
-                        deactivate()
-                        interrupted(player)
-                    case .ended:
-                        resume(player, recommended: options.contains(.shouldResume))
-                    default:
-                        break
-                    }
+                    interrupted(player)
+                case .ended:
+                    resume(player, recommended: options.contains(.shouldResume))
+                default:
+                    break
                 }
             }
         }
@@ -141,7 +125,6 @@ import UIKit
         settling?.cancel()
         activating?.cancel()
         endBackgroundTime()
-        for observer in observers { NotificationCenter.default.removeObserver(observer) }
         for observer in [resetObserver, routeObserver, foregroundObserver, interruptionObserver].compactMap(\.self) {
             NotificationCenter.default.removeObserver(observer)
         }

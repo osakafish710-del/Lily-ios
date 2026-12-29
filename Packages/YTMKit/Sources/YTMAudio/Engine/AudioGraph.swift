@@ -70,27 +70,21 @@ final class AudioGraph {
         return true
     }
 
-    /// iOS 26 has only the raising form. It is safe with what arrives here, standard float stereo at a positive rate,
+    /// Only the raising form is available. It is safe with what arrives here, standard float stereo at a positive rate,
     /// but raises if anything other than a mixer input changes while the engine runs.
     private func connect(_ node: AVAudioNode, to next: AVAudioNode, format: AVAudioFormat?) -> Bool {
-        guard #available(iOS 27, *) else {
-            // After a device change the engine may already have been restarted; the seek that follows starts it again.
-            if engine.isRunning, !(next is AVAudioMixerNode) { engine.stop() }
-            engine.connect(node, to: next, fromBus: 0, toBus: 0, format: format)
-            return true
-        }
-        return (try? engine.connectNode(node, to: next, fromBus: 0, toBus: 0, format: format)) != nil
+        // After a device change the engine may already have been restarted; the seek that follows starts it again.
+        if engine.isRunning, !(next is AVAudioMixerNode) { engine.stop() }
+        engine.connect(node, to: next, fromBus: 0, toBus: 0, format: format)
+        return true
     }
 
-    /// False if the player refused. On iOS 26, play() raises unless the player is connected and the engine running;
+    /// False if the player refused. play() raises unless the player is connected and the engine running;
     /// the engine can stop between `start` and here when the system takes the output.
     func play() -> Bool {
-        guard #available(iOS 27, *) else {
-            guard engine.isRunning else { return false }
-            player.play()
-            return true
-        }
-        return (try? player.playAudio()) != nil
+        guard engine.isRunning else { return false }
+        player.play()
+        return true
     }
 
     func start() -> Bool {
@@ -259,7 +253,6 @@ final class AudioGraph {
     }
 
     private static func audioUnit(of node: AVAudioUnit) -> AUAudioUnit {
-        guard #available(iOS 27, macOS 27, *) else { return node.auAudioUnit }
-        return node.withAUAudioUnit { copy $0 }
+        node.auAudioUnit
     }
 }

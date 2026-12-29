@@ -143,7 +143,6 @@ struct LoopingVideo: UIViewRepresentable {
             player.isMuted = true
             player.allowsExternalPlayback = false
             player.preventsDisplaySleepDuringVideoPlayback = false
-            if #available(iOS 27, *) { player.setDisconnectedFromSystemAudio(true) }
             looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
             guard let layer = layer as? AVPlayerLayer else { return }
             layer.videoGravity = .resizeAspectFill

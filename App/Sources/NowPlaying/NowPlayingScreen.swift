@@ -2,8 +2,7 @@ import SwiftUI
 import YTMCore
 import YTMPlayback
 
-/// The two pages scroll natively, so a swipe follows the finger and can't be lost to the zoom's own close. iPhone
-/// Duo's inner display has room for both at once; stood half open, the artwork or lyrics take the upright half.
+/// The two pages scroll natively, so a swipe follows the finger and can't be lost to the zoom's own close.
 struct NowPlayingScreen: View {
     static let padding: CGFloat = 24
 
@@ -11,14 +10,9 @@ struct NowPlayingScreen: View {
         case artwork, panel
     }
 
-    private enum Layout {
-        case pager, sideBySide, stand
-    }
-
     private nonisolated struct Shape: Equatable {
         var isWide = false
-        var isStood = false
-        /// Until measured, a regular width may yet turn out side by side or stood.
+        /// Until measured, a regular width's shape isn't known yet, so tall motion waits.
         var measured = false
     }
 
@@ -40,15 +34,8 @@ struct NowPlayingScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             if let track = app.player.current {
-                if #available(iOS 27.1, *), layout == .stand {
-                    stand(track)
-                } else if #available(iOS 27.1, *), layout == .sideBySide {
-                    NowPlayingTopBar(track: track, open: select)
-                    sideBySide(track)
-                } else {
-                    NowPlayingTopBar(track: track, overClip: tallMotionShown || musicVideoBackdropShown, open: show)
-                    pager(track)
-                }
+                NowPlayingTopBar(track: track, overClip: tallMotionShown || musicVideoBackdropShown, open: show)
+                pager(track)
             } else if app.player.isLoadingJamSong {
                 NowPlayingTopBar(track: nil, open: show)
                 ProgressView()
@@ -62,15 +49,8 @@ struct NowPlayingScreen: View {
         // Nothing here is typed into, and a search left behind would still hold the keyboard's room
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .onGeometryChange(for: Shape.self) { proxy in
-            Shape(isWide: proxy.size.width > proxy.size.height, isStood: Fold.isStood(proxy), measured: true)
+            Shape(isWide: proxy.size.width > proxy.size.height, measured: true)
         } action: { shape = $0 }
-        // Each layout starts at the artwork, stood a tab left on lyrics would open them
-        .onChange(of: layout) {
-            page = .artwork
-            // A pager gone mid-swipe never says it stopped.
-            pagerScroll = PagerScroll()
-            if $1 == .stand { tab = .upNext }
-        }
         // The clip is dark or bright whatever the look, so the bar and status bar over it are light, as in Apple Music.
         .modifier(NowPlayingScheme(overClip: tallMotionShown || musicVideoBackdropShown))
         .background {
@@ -89,8 +69,8 @@ struct NowPlayingScreen: View {
             }
             .animation(MotionArtworkView.fade, value: tallClip?.id)
         }
-        // On the panel, or stood lyrics, a pull down goes back to the artwork rather than closing the screen.
-        .interactiveDismissDisabled((page == .panel && layout != .sideBySide) || (layout == .stand && lyricsShown))
+        // On the panel, a pull down goes back to the artwork rather than closing the screen.
+        .interactiveDismissDisabled(page == .panel)
         // Apart so opening or closing a sheet never redraws Now Playing
         .modifier(NowPlayingSheets())
         .onChange(of: app.player.jam == nil && app.player.current == nil) { _, empty in
@@ -107,9 +87,9 @@ struct NowPlayingScreen: View {
             app.player.showsLyrics = false
             app.player.setNowPlayingVisible(false)
         }
-        // Only the artwork page in pager layout shows tall motion, keeping lyrics, queue and Duo from fetching `.tall` clips
+        // Only the artwork page shows tall motion, keeping lyrics and queue from fetching `.tall` clips
         .onChange(of: showsTallMotion && page == .artwork && !isBackgrounded, initial: true) { app.player.setNowPlayingVisible($1) }
-        // Here, as folding swaps lyrics views in no set order, off once locked as the screen stays up
+        // Here, as lyrics views swap in no set order, off once locked as the screen stays up
         .onChange(of: (lyricsShown || peekShown) && !isBackgrounded, initial: true) { app.player.showsLyrics = $1 }
         .onChange(of: lyricsShown, initial: true) { app.lyricsShown = $1 }
         // The music video follows the song, ends with it, or is resolved ahead of its button, as set
@@ -123,7 +103,6 @@ struct NowPlayingScreen: View {
                 MusicVideoController.shared.resume(app: app)
             }
         }
-        .modifier(FoldToScrub(isSideBySide: layout == .sideBySide))
         // Hibiki's study mode covers the whole screen; sheets opened from under it still present over it.
         .overlay {
             if app.studyMode, let track = app.player.current {
@@ -134,13 +113,8 @@ struct NowPlayingScreen: View {
         .animation(Theme.normal, value: app.studyMode)
     }
 
-    private var layout: Layout {
-        if Fold.isSplit(sizeClass, isWide: shape.isWide) { return .sideBySide }
-        return sizeClass == .regular && shape.isStood ? .stand : .pager
-    }
-
     private var isPager: Bool {
-        layout == .pager && (shape.measured || sizeClass == .compact)
+        shape.measured || sizeClass == .compact
     }
 
     private var showsTallMotion: Bool {
@@ -157,18 +131,18 @@ struct NowPlayingScreen: View {
         tallClip != nil && page == .artwork && !pagerScroll.paging
     }
 
-    /// Landscape in the pager, the music video fills the background and the controls sit over it. Study mode
+    /// Landscape, the music video fills the background and the controls sit over it. Study mode
     /// draws its own picture, so the backdrop rests while it is up.
     private var musicVideoBackdropShown: Bool {
-        layout == .pager && shape.isWide && page == .artwork && !app.studyMode
+        shape.isWide && page == .artwork && !app.studyMode
             && app.player.current.map { MusicVideoController.shared.showsVideo(for: $0) } == true
     }
 
     private var lyricsShown: Bool {
-        tab == .lyrics && (layout != .pager || page == .panel)
+        tab == .lyrics && page == .panel
     }
 
-    /// Only the pager has the line under the title, the wider layouts have room for the lyrics themselves
+    /// The line under the title, peeking at the lyrics on the panel
     private var peeks: Bool {
         isPager && app.lyricPeek
     }
@@ -213,57 +187,6 @@ struct NowPlayingScreen: View {
         .scrollIndicators(.hidden)
     }
 
-    @available(iOS 27.1, *)
-    private func sideBySide(_ track: Track) -> some View {
-        ArrangementView {
-            ArtworkPageView(track: track, moves: true, stillHidden: false, peeks: false, open: select)
-                .equatable()
-        } secondary: {
-            SidePanel(tab: tab, isShown: true, select: select, close: nil)
-        }
-        .arrangementViewStyle(.split)
-        .modifier(OffPage(off: isBackgrounded))
-    }
-
-    /// Stood, the upright half is out of reach, so every control is on the flat one.
-    @available(iOS 27.1, *)
-    private func stand(_ track: Track) -> some View {
-        ArrangementView {
-            if lyricsShown {
-                LyricsPanel(showsOptions: true) { standSelect(.lyrics) }
-            } else {
-                LargeArtwork(track: track, moves: true)
-                    .padding(Self.padding)
-            }
-        } secondary: {
-            // Never on lyrics, even for the frame before a change of layout resets the tab.
-            if page == .panel, tab != .lyrics {
-                panelPage(track, select: standSelect)
-            } else {
-                VStack(spacing: 0) {
-                    NowPlayingTopBar(track: track, open: standSelect)
-                    Spacer(minLength: 0)
-                    NowPlayingControls(track: track, showsPeek: false, open: standSelect)
-                }
-            }
-        }
-        .arrangementViewStyle(.split)
-        .modifier(OffPage(off: isBackgrounded))
-    }
-
-    /// Lyrics swap in for the artwork above and back again, the queue and Related open below
-    private func standSelect(_ next: PanelTab) {
-        withAnimation(Theme.normal) {
-            if next == .lyrics {
-                tab = lyricsShown ? .upNext : .lyrics
-                page = .artwork
-            } else {
-                tab = next
-                page = .panel
-            }
-        }
-    }
-
     private func panelPage(_ track: Track, select: @escaping (PanelTab) -> Void) -> some View {
         VStack(spacing: 0) {
             CompactControls(track: track)
@@ -271,10 +194,6 @@ struct NowPlayingScreen: View {
                 withAnimation(Theme.normal) { page = .artwork }
             }
         }
-    }
-
-    private func select(_ next: PanelTab) {
-        withAnimation(Theme.normal) { tab = next }
     }
 
     private func show(_ next: PanelTab) {

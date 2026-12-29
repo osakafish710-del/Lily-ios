@@ -49,7 +49,6 @@ final class MusicVideoController {
         player.isMuted = true
         player.allowsExternalPlayback = false
         player.automaticallyWaitsToMinimizeStalling = false
-        if #available(iOS 27, *) { player.setDisconnectedFromSystemAudio(true) }
     }
 
     /// Whether the picture is ready to stand in for this song's artwork.

@@ -11,7 +11,6 @@ struct PageContent: View {
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
     @Environment(\.displayScale) private var displayScale
-    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var frame = Frame()
     @State private var position = ScrollPosition(edge: .top)
     @State private var sticky = StickyTitleState()
@@ -42,7 +41,7 @@ struct PageContent: View {
     /// YTMCore's title for an artist's albums
     private static let albumsTitle = String(localized: "Albums")
 
-    /// The scroll view's width, its top and bottom safe areas, and the column iPhone Duo keeps its tabs in down one side
+    /// The scroll view's width and its top, bottom and side safe areas
     private nonisolated struct Frame: Equatable {
         var width: CGFloat = 0
         var top: CGFloat = 0
@@ -88,40 +87,18 @@ struct PageContent: View {
         let source = tintSource(header, bannerWidth: bannerWidth)
         let activeSearch = route.searchesRows && !query.isEmpty
         let searched = activeSearch ? searchedSections : []
-        // Not a Group, so a change of layout doesn't restart the tasks below.
-        ZStack {
-            if #available(iOS 27.1, *), let split = splitHeader {
-                ArrangementView {
-                    // At the foot of its half, under the thumb, or mid-height on an iPad's taller one, unless too tall to fit
-                    ViewThatFits(in: .vertical) {
-                        headerView(split, source: source, bannerWidth: bannerWidth)
-                            .frame(maxHeight: .infinity, alignment: Fold.isPad ? .center : .bottom)
-                        ScrollView { headerView(split, source: source, bannerWidth: bannerWidth) }
-                    }
-                    // Only the tracks beside it are searched, so the header keeps its room under a keyboard
-                    .ignoresSafeArea(.keyboard, edges: .bottom)
-                } secondary: {
-                    scroller(header, source: source, bannerWidth: bannerWidth, searched: searched)
-                }
-                .arrangementViewStyle(.split)
-                .background(alignment: .top) { tint(header, source: source).modifier(PastEdges()) }
-            } else {
-                scroller(header, source: source, bannerWidth: bannerWidth, searched: searched)
-            }
-        }
+        scroller(header, source: source, bannerWidth: bannerWidth, searched: searched)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             SelectionBar(page: page, matches: matches, route: route, model: model, selection: selection)
         }
         .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isWide = $0 }
-        // The scroll view is a new one, at the top, either side of the change.
-        .onChange(of: splitHeader == nil) { sticky.shown = false }
         .background { theme.panel.modifier(PastEdges()).ignoresSafeArea() }
         .navigationTitle(page.header?.title ?? "")
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             if let header = page.header {
                 ToolbarItem(placement: .principal) {
-                    StickyTitle(title: header.title, canPlay: canPlay, isSplit: splitHeader != nil, state: sticky) {
+                    StickyTitle(title: header.title, canPlay: canPlay, isSplit: false, state: sticky) {
                         app.perform(.play, on: page, from: model)
                     }
                 }
@@ -167,12 +144,6 @@ struct PageContent: View {
         .environment(\.historyRows, route == .history ? model.map(HistoryRows.youtube) ?? HistoryRows.local : nil)
         .modifier(PlaylistDialogs(dialog: $dialog, name: $newName, description: $newDescription, title: page.header?.title ?? "", model: model))
         .modifier(UploadDialog(model: model))
-    }
-
-    /// An album's or playlist's header, beside its tracks rather than over them.
-    private var splitHeader: PageHeader? {
-        guard Fold.isSplit(sizeClass, isWide: isWide), let header = page.header, !header.banner, header.thumbnail != nil else { return nil }
-        return header
     }
 
     private func tint(_ header: PageHeader?, source: TintSource?) -> PageTint {
@@ -245,7 +216,6 @@ struct PageContent: View {
     }
 
     private func scroller(_ header: PageHeader?, source: TintSource?, bannerWidth: Int?, searched: [YTMCore.Section]) -> some View {
-        let isSplit = splitHeader != nil
         let width = frame.width - 2 * Metrics.pagePadding
         let playlists = route == .library ? page.sections.firstIndex { $0.title == Self.playlistsTitle } : nil
         // Only what the search found, the header and Library's chips out of the way
@@ -273,7 +243,7 @@ struct PageContent: View {
                             .environment(\.importsPlaylists, true)
                     }
                 }
-                if !isSplit, !searching, let header {
+                if !searching, let header {
                     headerView(header, source: source, bannerWidth: bannerWidth)
                 }
                 if route == .libraryPlaylists, !searching {
@@ -342,9 +312,7 @@ struct PageContent: View {
             .onChange(of: page.more != nil, initial: true) { stepDue = $1 }
             .padding(.bottom, Metrics.pageBottom)
             .background(alignment: .top) {
-                if !isSplit {
-                    tint(header, source: source).modifier(PastEdges())
-                }
+                tint(header, source: source).modifier(PastEdges())
             }
         }
         // Hardware rectangular clip standing in for the scroll view's clip, avoiding an offscreen mask pass
@@ -356,8 +324,7 @@ struct PageContent: View {
             page.letter(at: $0, sorts: app.librarySorts, listSort: app.listSort(on: route), on: route)
         })
         .onChange(of: model?.replacements) { position.scrollTo(edge: .top) }
-        .modifier(StickyEdge(state: sticky, isSplit: isSplit))
-        // Beside the header, the tracks' half alone.
+        .modifier(StickyEdge(state: sticky, isSplit: false))
         .onGeometryChange(for: Frame.self) { proxy in
             Frame(
                 width: proxy.size.width, top: proxy.safeAreaInsets.top, bottom: proxy.safeAreaInsets.bottom,

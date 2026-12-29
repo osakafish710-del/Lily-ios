@@ -156,11 +156,7 @@ actor PlaybackEngine {
         cacheLocation = cache
         cacheIndex = AudioCache.Index(directory: cache.directory)
         self.events = events
-        #if canImport(MusicUnderstanding)
-        if case .device = output, #available(iOS 27, macOS 27, *) {
-            musicReader = MusicReader()
-        }
-        #endif
+        // No system music reader on this SDK; `musicReader` stays nil and Automix uses its fallback.
     }
 
     func makeGraph() -> AudioGraph {

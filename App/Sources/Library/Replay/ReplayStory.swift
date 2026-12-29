@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 import YTMCore
 
 /// Editorial year-in-review story played one slide at a time from a precomputed `ReplayYearStory`
@@ -47,19 +46,16 @@ struct ReplayStory: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var page = 0
-    /// Held above the Duo split branch so folding or unfolding never replays slide entrances
+    /// Held so a rebuild never replays slide entrances
     @State private var revealedPage: Int?
-    @State private var isWide: Bool
     @State private var compactHeight = false
     @State private var gesture = GestureBox()
 
     init(launch: Launch) {
-        let windowSize = UIApplication.shared.activeWindow?.bounds.size ?? .zero
         story = launch.story
         artworkTiers = launch.artworkTiers
         paletteCache = launch.paletteCache
         fallbackAccent = launch.fallbackAccent
-        _isWide = State(initialValue: windowSize.width > windowSize.height)
     }
 
     var body: some View {
@@ -67,28 +63,15 @@ struct ReplayStory: View {
         let activeSlide = slides[page]
         let palette = paletteCache.palette(for: activeSlide, story: story, fallbackAccent: fallbackAccent)
         let chromeScheme: ColorScheme = palette.isLightChrome ? .light : .dark
-        let isSplit = app.hasHinge && Fold.isSplit(sizeClass, isWide: isWide)
-        let column = slideColumn(slides: slides, page: page, activeSlide: activeSlide, palette: palette, isSplit: isSplit)
+        let column = slideColumn(slides: slides, page: page, activeSlide: activeSlide, palette: palette)
 
         ZStack {
             StoryBackdrop(palette: palette, showTexture: activeSlide != .cover)
-            // Not a Group, so folding iPhone Duo never restarts playback or prefetch tasks above
-            ZStack {
-                if #available(iOS 27.1, *), isSplit {
-                    ArrangementView {
-                        column
-                    } secondary: {
-                        StoryFoldEcho(url: Self.featuredArtwork(for: activeSlide, in: story), palette: palette)
-                    }
-                    .arrangementViewStyle(.split)
-                } else {
-                    column
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .modifier(DismissDrag(box: gesture))
+            column
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .modifier(DismissDrag(box: gesture))
         }
-        // Kept above the split branch so folding Duo mid-export never cancels export or resets timers
+        // Kept in the background so a rebuild never cancels export or resets timers
         .background {
             StorySessionDriver(
                 session: session, story: story, artworkTiers: artworkTiers, safePage: page,
@@ -121,7 +104,6 @@ struct ReplayStory: View {
                 if activeSlide != .cover { AccessibilityNotification.ScreenChanged(nil).post() }
             }
         }
-        .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { if app.hasHinge { isWide = $0 } }
         // Siri or an account switch moves the app on behind the cover
         .onChange(of: app.tab) { dismiss() }
         .onChange(of: app.accountGeneration) { dismiss() }
@@ -135,7 +117,7 @@ struct ReplayStory: View {
     }
 
     private func slideColumn(
-        slides: [ReplayStorySlide], page: Int, activeSlide: ReplayStorySlide, palette: StorySlidePalette, isSplit: Bool
+        slides: [ReplayStorySlide], page: Int, activeSlide: ReplayStorySlide, palette: StorySlidePalette
     ) -> some View {
         let isCover = activeSlide == .cover
         let step = { (index: Int, haptic: Bool) in go(to: index, in: slides, haptic: haptic) }
@@ -160,7 +142,7 @@ struct ReplayStory: View {
         .allowsHitTesting(false)
 
         return ZStack {
-            if isSplit { stage.ignoresSafeArea(edges: isCover ? .vertical : []).clipped() } else { stage }
+            stage
             // Leaf gesture layer keeps touches and gesture state updates from invalidating slide bodies
             StoryStepLayer(page: page, session: session, gesture: gesture, go: step) { dismiss() }
                 // VoiceOver's double-tap would land here and step slides; it has the scroll action and controls instead
@@ -221,14 +203,6 @@ struct ReplayStory: View {
         withAnimation(StoryMotion.slideChange(instant: reduceMotion || app.player.savingPower)) { page = clamped }
         if starting || targetSlide == .persona { session.highlightHaptic += 1 } else if haptic { session.stepHaptic += 1 }
         if starting { AccessibilityNotification.ScreenChanged(nil).post() }
-    }
-
-    /// Featured artwork echoed on iPhone Duo's secondary pane, nil on data-only slides for quiet negative space
-    private static func featuredArtwork(for slide: ReplayStorySlide, in story: ReplayYearStory) -> String? {
-        switch slide {
-        case .totals, .rhythm, .consistency, .persona: nil
-        default: StorySlidePalette.anchorArtworkURL(for: slide, story: story)
-        }
     }
 }
 
@@ -363,26 +337,5 @@ private struct StorySlideHost: View {
                 revealed = true
                 onReveal()
             }
-    }
-}
-
-/// Atmospheric featured cover shown on iPhone Duo's secondary split pane, clipped clear of the hinge
-private struct StoryFoldEcho: View {
-    let url: String?
-    let palette: StorySlidePalette
-
-    var body: some View {
-        ZStack {
-            if let url {
-                StoryRadialGlow(color: palette.glowColour, radius: 170, opacity: 0.32, startRadius: 12)
-                StoryArtworkSlot(url: url, size: 220, cornerRadius: 20)
-            } else {
-                Color.clear
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .clipped()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }

@@ -65,42 +65,13 @@ struct PageSkeleton: View {
     let route: Route
 
     @Environment(AppModel.self) private var app
-    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var isWide = false
     /// Home listed chips before this showed; ones its page brings would pop in at full strength as this fades out.
     @State private var holdsChips = false
 
     var body: some View {
-        ZStack {
-            if #available(iOS 27.1, *), isSplit {
-                // `PageContent`'s halves, the header where it puts it in its own, the tracks beside it
-                ArrangementView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HeaderBones(art: true, wide: isWide)
-                    }
-                    .frame(maxHeight: .infinity, alignment: Fold.isPad ? .center : .bottom)
-                } secondary: {
-                    VStack(alignment: .leading, spacing: 0) {
-                        tracks
-                    }
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .clipped()
-                }
-                .arrangementViewStyle(.split)
-                .skeleton()
-            } else {
-                column
-            }
-        }
-        .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isWide = $0 }
-    }
-
-    /// Albums' and playlists', whose header has art, the real page puts beside its tracks.
-    private var isSplit: Bool {
-        switch route {
-        case .album, .playlist, .podcast: Fold.isSplit(sizeClass, isWide: isWide)
-        default: false
-        }
+        column
+            .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isWide = $0 }
     }
 
     @ViewBuilder private var tracks: some View {

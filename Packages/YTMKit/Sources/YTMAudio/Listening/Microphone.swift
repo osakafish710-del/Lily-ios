@@ -25,14 +25,8 @@ public enum Microphone {
         let (listening, end) = AsyncStream.makeStream(of: Void.self)
         sink.onTermination = { _ in end.finish() }
         do {
-            if #available(iOS 27, *) {
-                try input.installAudioTap(onBus: 0, bufferSize: frames, format: nil) { buffer, _ in
-                    buffer.withUnsafeAudioBufferList { ear.hear($0, frames: buffer.frameLength, rate: buffer.format.sampleRate) }
-                }
-            } else {
-                input.installTap(onBus: 0, bufferSize: frames, format: nil) { buffer, _ in
-                    ear.hear(buffer.audioBufferList, frames: Int(buffer.frameLength), rate: buffer.format.sampleRate)
-                }
+            input.installTap(onBus: 0, bufferSize: frames, format: nil) { buffer, _ in
+                ear.hear(buffer.audioBufferList, frames: Int(buffer.frameLength), rate: buffer.format.sampleRate)
             }
             engine.prepare()
             try engine.start()

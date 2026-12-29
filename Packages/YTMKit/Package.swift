@@ -1,4 +1,4 @@
-// swift-tools-version: 6.4
+// swift-tools-version: 6.3
 import PackageDescription
 
 let strict: [SwiftSetting] = [
@@ -8,7 +8,7 @@ let strict: [SwiftSetting] = [
 let package = Package(
     name: "YTMKit",
     defaultLocalization: "en",
-    platforms: [.iOS("26.0"), .macOS("27.0")],
+    platforms: [.iOS("26.0"), .macOS("26.0")],
     products: [
         .library(name: "YTMCore", targets: ["YTMCore"]),
         .library(name: "YTMAudio", targets: ["YTMAudio"]),
