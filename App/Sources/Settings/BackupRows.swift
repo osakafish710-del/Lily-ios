@@ -12,10 +12,10 @@ struct BackupRows: View {
     @State private var importing = false
     @State private var restoring: (settings: Settings, extra: BackupData?)?
     /// Ticked for this backup alone, none at first so it holds settings as before
-    @State private var sections: Set<BackupSection> = []
+    @State private var sections: Set<BackupSection> = [.locals, .files]
 
     var body: some View {
-        SettingRow(label: "Back up settings", detail: "Saves your settings, and anything you tick, to a file. Your sign-ins stay out of it.", keywords: "export") {
+        SettingRow(label: "Back up settings", detail: "Saves your settings, and anything you tick, to a file. Your sign-ins stay out of it, and so does your files' audio: pick those again on the other phone and their titles, jackets and lyrics land back on them.", keywords: "export") {
             Menu {
                 ForEach(BackupSection.allCases, id: \.self) { section in
                     Toggle(isOn: Binding(
@@ -107,6 +107,7 @@ extension BackupSection {
     fileprivate var title: LocalizedStringResource {
         switch self {
         case .locals: "Playlists on this phone"
+        case .files: "Your files' titles, jackets and lyrics"
         case .replay: "Replay stats"
         case .lyrics: "Lyrics picked by hand"
         case .versions: "Versions picked by hand"

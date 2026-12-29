@@ -136,7 +136,7 @@ extension PlayerController {
     /// Downloads are the user's own library work, independent of the playing queue
     func lyricsFetch(for song: Track, forDownload: Bool = false) -> (picked: LyricsPick, fetch: @Sendable () async throws -> LyricsFetchOutcome) {
         let song = withKnownDuration(song)
-        let (music, picked, saved, disk) = (music, lyricsPicks[song.id].untimed, downloads.lyrics, lyricsDiskCache)
+        let (music, picked, saved, disk, files) = (music, lyricsPicks[song.id].untimed, downloads.lyrics, lyricsDiskCache, downloads.files)
         let source = picked.source
         // A Jam suggestion mustn't read tags from a personal file with the same song ID
         let allowFile = forDownload || !isJamSelection(song.id)
@@ -145,7 +145,7 @@ extension PlayerController {
             if song.isEpisode {
                 return LyricsFetchOutcome(lyrics: nil, provisional: false, cacheToDisk: false)
             }
-            let own: Lyrics? = if let file { await YourFiles.lyrics(in: file) } else { nil }
+            let own: Lyrics? = if let file { await files.lyrics(for: song.id, in: file) } else { nil }
             if own?.isSynced == true {
                 return LyricsFetchOutcome(lyrics: own, provisional: false, cacheToDisk: false)
             }

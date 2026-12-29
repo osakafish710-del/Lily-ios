@@ -4,13 +4,32 @@ import YTMPlayback
 
 /// Opens a small list of the Cast devices on the network
 struct CastButton: View {
+    /// Hibiki's bottom row asks for its grey circle
+    var circle = false
+
     @Environment(AppModel.self) private var app
+    @Environment(\.theme) private var theme
     @State private var picking = false
 
     var body: some View {
         let casting = app.player.casting
-        IconButton(icon: casting?.connected == true ? .castConnected : .cast, size: 44, iconSize: 22, active: casting != nil) {
-            picking = true
+        Group {
+            if circle {
+                Button { picking = true } label: {
+                    IconView(
+                        icon: casting?.connected == true ? .castConnected : .cast, size: 24,
+                        colour: casting != nil ? theme.accent : .white
+                    )
+                    .frame(width: 52, height: 52)
+                    .background(Color.white.opacity(0.16), in: Circle())
+                    .contentShape(Circle())
+                }
+                .buttonStyle(PressScale(scale: 0.92))
+            } else {
+                IconButton(icon: casting?.connected == true ? .castConnected : .cast, size: 44, iconSize: 22, active: casting != nil) {
+                    picking = true
+                }
+            }
         }
         .accessibilityLabel("Cast")
         .accessibilityValue(casting?.device.name ?? String(localized: "Off"))

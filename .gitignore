@@ -10,3 +10,7 @@ DerivedData/
 xcuserdata/
 
 .DS_Store
+
+# Hibiki's bundled fonts and alternate icon, fetched/drawn at build time.
+App/Resources/Fonts/
+App/Resources/Assets.xcassets/Hibiki.appiconset/*.png

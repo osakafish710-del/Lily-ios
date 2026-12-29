@@ -31,7 +31,7 @@ struct MiniPlayer: View {
     var body: some View {
         if Self.shown(on: tab, in: app) {
             let hasTabs = !docked && TabBar.shown(on: tab, in: app)
-            let compact = hasTabs && app.navigation(for: tab).compact
+            let compact = false
             GeometryReader { space in
                 let firstTabCentre = hasTabs && !compact ? TabBar.firstTabCentre(in: space.size.width) : nil
                 bar(compact: compact, firstTabCentre: firstTabCentre)
@@ -145,10 +145,17 @@ struct MiniPlayer: View {
                 .contentShape(Rectangle())
                 .contentShape(.contextMenuPreview, Rectangle())
         } else {
+            // Hibiki's mini player: the purple bar from the mock, white words over it whatever the look
             content
+                .environment(\.theme, Theme(look: .black, accent: Theme.lily))
+                .background {
+                    LinearGradient(
+                        colors: [Color(rgb: RGB(hex: 0x7b5cd6)), Color(rgb: RGB(hex: 0x5b3df0))],
+                        startPoint: .leading, endPoint: .trailing
+                    )
+                }
                 .clipShape(Capsule())
                 .contentShape(Capsule())
-                .glassEffect(.regular.interactive(), in: Capsule())
                 .contentShape(.contextMenuPreview, Capsule())
         }
     }

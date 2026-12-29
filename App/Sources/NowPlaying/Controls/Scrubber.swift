@@ -7,6 +7,7 @@ struct Scrubber: View {
     var inScrollView = false
 
     @Environment(AppModel.self) private var app
+    @State private var showsFileInfo = false
 
     var body: some View {
         let player = app.player
@@ -27,8 +28,12 @@ struct Scrubber: View {
         let span = player.loop ?? player.loopStart.map { $0...$0 }
         let loop = length > 0 ? span.map { min($0.lowerBound / length, 1)...min($0.upperBound / length, 1) } : nil
         ScrubberPlayhead(
-            length: length, total: total, chapters: chapters, segments: segments, marks: marks, loop: loop, inScrollView: inScrollView
+            length: length, total: total, chapters: chapters, segments: segments, marks: marks, loop: loop,
+            inScrollView: inScrollView, showsFileInfo: $showsFileInfo
         )
+        .sheet(isPresented: $showsFileInfo) {
+            StatsForNerdsSheet().sheetTheme(app.theme)
+        }
         // Down to the top of the track, as its translucency would show an overlap
         .background(alignment: .top) {
             ReplayCurveView().frame(height: (BarSlider.touchHeight - BarSlider.barHeight) / 2)
@@ -45,6 +50,7 @@ private struct ScrubberPlayhead: View {
     let marks: [Double]
     let loop: ClosedRange<Double>?
     let inScrollView: Bool
+    @Binding var showsFileInfo: Bool
 
     @Environment(AppModel.self) private var app
     /// Where the bar is being dragged to, as a fraction of the song
@@ -76,6 +82,8 @@ private struct ScrubberPlayhead: View {
                     // 5 s a swipe whatever the length, the bar's off at 0
                     step: length > 0 ? 5 / length : 0.05,
                     inScrollView: inScrollView,
+                    barHeight: 2.5,
+                    knobAlways: true,
                     cancelled: { scrubbing = nil },
                     changed: { fraction in
                         if scrubbing == nil { scrubbedEntry = player.jam?.entryID }
@@ -88,8 +96,10 @@ private struct ScrubberPlayhead: View {
                 }
                 .disabled(length <= 0)
                 .accessibilityLabel("Position")
-                ScrubberTimeRow(playedSeconds: playedSeconds, totalSeconds: totalSeconds, total: total, chapter: chapter)
-                    .equatable()
+                ScrubberTimeRow(
+                    playedSeconds: playedSeconds, totalSeconds: totalSeconds, total: total, chapter: chapter,
+                    showsFileInfo: $showsFileInfo
+                )
             }
         }
     }
@@ -99,31 +109,50 @@ private struct ScrubberPlayhead: View {
     }
 }
 
-/// Equatable on whole seconds so the time labels redraw once a second instead of every scrubber tick
-private struct ScrubberTimeRow: View, Equatable {
+/// The times at either end and Hibiki's HD badge in the middle, opening the file's details. A chapter
+/// or skipped part's name takes the middle while it lasts.
+private struct ScrubberTimeRow: View {
     let playedSeconds: Int
     let totalSeconds: Int
     let total: String
     let chapter: String?
+    @Binding var showsFileInfo: Bool
 
+    @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
-
-    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.playedSeconds == rhs.playedSeconds && lhs.totalSeconds == rhs.totalSeconds
-            && lhs.total == rhs.total && lhs.chapter == rhs.chapter
-    }
 
     var body: some View {
         HStack {
             Text(Formatting.duration(playedSeconds)).monospacedDigit()
-            Text(chapter ?? "")
-                .lineLimit(1)
-                .frame(maxWidth: .infinity)
+                .accessibilityHidden(true)
+            if let chapter {
+                Text(chapter)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityHidden(true)
+            } else {
+                Spacer()
+                if app.player.stream != nil {
+                    Button { showsFileInfo = true } label: {
+                        Text(verbatim: "HD")
+                            .scaledFont(11, weight: .bold)
+                            .tracking(0.5)
+                            .foregroundStyle(theme.textSecondary)
+                            .padding(.horizontal, 8)
+                            .frame(height: 22)
+                            .overlay(Capsule().strokeBorder(theme.ink.opacity(0.35), lineWidth: 1))
+                            .contentShape(Capsule())
+                    }
+                    .buttonStyle(PressScale(scale: 0.92))
+                    .accessibilityLabel("File info")
+                }
+                Spacer()
+            }
             EndTimeLabel(remainingSeconds: totalSeconds - playedSeconds, total: total)
+                .accessibilityHidden(true)
         }
         .scaledFont(12)
         .foregroundStyle(theme.textSecondary)
-        .accessibilityHidden(true)
     }
 }
 

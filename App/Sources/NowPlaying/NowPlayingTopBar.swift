@@ -13,38 +13,60 @@ struct NowPlayingTopBar: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        let colour = overClip ? .white : theme.text
         HStack {
-            IconButton(icon: .close, size: 40, iconSize: 22, colour: colour) { dismiss() }
-                .accessibilityLabel("Close")
+            // Hibiki's close: a grey circle with a down chevron, top left
+            Button { dismiss() } label: {
+                IconView(icon: .chevronDown, size: 24, colour: .white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.white.opacity(0.16), in: Circle())
+                    .contentShape(Circle())
+            }
+            .buttonStyle(PressScale(scale: 0.92))
+            .accessibilityLabel("Close")
             Spacer()
-            jamButton(colour: colour)
-            if let track { menu(for: track, colour: colour) }
+            jamButton
         }
-        .padding(.horizontal, NowPlayingScreen.padding - 8)
+        .padding(.horizontal, NowPlayingScreen.padding - 4)
         .padding(.top, 12)
     }
 
-    private func jamButton(colour: Color) -> some View {
+    private var jamButton: some View {
         let jam = app.player.jam
         let waiting = jam?.pending.count ?? 0
-        return IconButton(icon: .group, size: 40, iconSize: 22, colour: jam == nil ? colour : theme.accent) { app.present(.jam) }
-            .accessibilityLabel("Jam")
-            .accessibilityValue(Text(verbatim: waiting > 0 ? String(waiting) : ""))
-            .overlay(alignment: .topTrailing) {
-                if waiting > 0 {
-                    Text(verbatim: String(waiting)).font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(theme.textInverse)
-                        .frame(minWidth: 17, minHeight: 17).background(theme.text, in: Circle())
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
+        return Button { app.present(.jam) } label: {
+            IconView(icon: .group, size: 22, colour: jam == nil ? .white : theme.accent)
+                .frame(width: 44, height: 44)
+                .background(Color.white.opacity(0.16), in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(PressScale(scale: 0.92))
+        .accessibilityLabel("Jam")
+        .accessibilityValue(Text(verbatim: waiting > 0 ? String(waiting) : ""))
+        .overlay(alignment: .topTrailing) {
+            if waiting > 0 {
+                Text(verbatim: String(waiting)).font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(theme.textInverse)
+                    .frame(minWidth: 17, minHeight: 17).background(theme.text, in: Circle())
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
+        }
     }
+}
 
-    private func menu(for track: Track, colour: Color) -> some View {
+/// The player's More menu, in the bottom row's last grey circle. Share, Cast and Save to playlist have
+/// circles of their own and Lyrics and MV their pills, so they leave the menu; the rest stays reachable.
+struct NowPlayingMoreMenu: View {
+    let track: Track
+    let open: (PanelTab) -> Void
+
+    @Environment(AppModel.self) private var app
+
+    private static let ownCircle: Set<PlayerAction> = [.share, .cast, .saveToPlaylist, .lyrics, .musicVideo]
+
+    var body: some View {
         Menu {
-            ForEach(PlayerAction.allCases.filter { !app.playerButtons.contains($0) }, id: \.self) { item($0, for: track) }
+            ForEach(PlayerAction.allCases.filter { !Self.ownCircle.contains($0) }, id: \.self) { item($0, for: track) }
             LoopItems()
             TrackDownloadItem(track: track)
             ListenedItem(episode: track)
@@ -56,7 +78,10 @@ struct NowPlayingTopBar: View {
                 EpisodeSpeedPicker()
             }
         } label: {
-            IconLabel(icon: .more, size: 40, iconSize: 22, colour: colour)
+            IconView(icon: .more, size: 24, colour: .white)
+                .frame(width: 52, height: 52)
+                .background(Color.white.opacity(0.16), in: Circle())
+                .contentShape(Circle())
         }
         .accessibilityLabel("More options")
     }

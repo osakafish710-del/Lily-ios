@@ -101097,7 +101097,2503 @@
           }
         }
       }
-    }
+    },
+      "M PLUS Rounded" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "M PLUS Rounded"
+            }
+          }
+        }
+      },
+      "Shippori Mincho" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Shippori Mincho"
+            }
+          }
+        }
+      },
+      "DotGothic16" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "DotGothic16"
+            }
+          }
+        }
+      },
+      "Rampart One" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rampart One"
+            }
+          }
+        }
+      },
+      "Kaisei Decol" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kaisei Decol"
+            }
+          }
+        }
+      },
+      "Yusei Magic" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yusei Magic"
+            }
+          }
+        }
+      },
+      "Zen Dots" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Zen Dots"
+            }
+          }
+        }
+      },
+      "MV" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "MV"
+            }
+          }
+        }
+      },
+      "Folder import limit" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Limit für Ordnerimport"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Límite de importación de carpetas"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Limite d'import de dossier"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Limite importazione cartella"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "フォルダ取り込み上限"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "폴더 가져오기 한도"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Limite de importação de pasta"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Лимит импорта папки"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Klasör içe aktarma sınırı"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "文件夹导入上限"
+            }
+          }
+        }
+      },
+      "How many songs one folder can bring in at once." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Wie viele Songs ein Ordner auf einmal mitbringen kann."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Cuántas canciones puede traer una carpeta de una vez."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Combien de chansons un dossier peut apporter en une fois."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Quante canzoni può portare una cartella in una volta."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "フォルダ1つで一度に取り込める曲数。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "폴더 하나로 한 번에 가져올 수 있는 곡 수입니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Quantas músicas uma pasta pode trazer de uma vez."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Сколько песен одна папка может принести за раз."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bir klasörün tek seferde kaç şarkı getirebileceği."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "一个文件夹一次可带入的歌曲数。"
+            }
+          }
+        }
+      },
+      "While a song plays, its video loads muted in the background so the MV button opens on the playing frame. On Wi-Fi only by default, as it uses data." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Während ein Song läuft, lädt sein Video stumm im Hintergrund, damit die MV-Taste auf dem laufenden Bild öffnet. Standardmäßig nur im WLAN, da es Daten verbraucht."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Mientras suena una canción, su video se carga en silencio en segundo plano para que el botón MV abra en el fotograma actual. Solo con Wi-Fi por defecto, ya que consume datos."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Pendant qu'une chanson joue, sa vidéo se charge en sourdine en arrière-plan pour que le bouton MV s'ouvre sur l'image en cours. Wi-Fi uniquement par défaut, car cela consomme des données."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Mentre una canzone suona, il suo video si carica muto in background così il pulsante MV si apre sul fotogramma corrente. Solo Wi-Fi per impostazione predefinita, perché consuma dati."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "曲の再生中に映像を裏でミュート読み込みし、MVボタンを押した瞬間に再生中の映像が出ます。通信量を使うので初期値はWi-Fiのみです。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "곡이 재생되는 동안 영상을 뒤에서 음소거로 불러와 MV 버튼을 누르는 순간 재생 중인 화면이 나옵니다. 데이터를 쓰므로 기본값은 Wi-Fi 전용입니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Enquanto uma música toca, o vídeo dela carrega mudo em segundo plano para o botão MV abrir no quadro atual. Só no Wi-Fi por padrão, pois usa dados."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Пока песня играет, её видео загружается без звука в фоне, чтобы кнопка MV открывалась на текущем кадре. По умолчанию только по Wi-Fi, так как тратит трафик."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bir şarkı çalarken videosu arka planda sessiz yüklenir, böylece MV düğmesi çalan karede açılır. Veri kullandığı için varsayılan olarak yalnızca Wi-Fi."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "歌曲播放时，其视频会在后台静音加载，按下 MV 按钮即可看到正在播放的画面。因会消耗流量，默认为仅 Wi-Fi。"
+            }
+          }
+        }
+      },
+      "Unlike" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Gefällt mir nicht mehr"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Ya no me gusta"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Je n'aime plus"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Non mi piace più"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "いいね解除"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "좋아요 취소"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Descurtir"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Убрать отметку"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Beğeniyi kaldır"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "取消喜欢"
+            }
+          }
+        }
+      },
+      "File info" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dateiinfo"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Información del archivo"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Infos du fichier"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Info file"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ファイル情報"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "파일 정보"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Informações do arquivo"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Сведения о файле"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dosya bilgisi"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "文件信息"
+            }
+          }
+        }
+      },
+      "Japan" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Japan"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Japón"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Japon"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Giappone"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "日本"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "일본"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Japão"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Япония"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Japonya"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "日本"
+            }
+          }
+        }
+      },
+      "Global" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Global"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Global"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Mondial"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Globale"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "グローバル"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "글로벌"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Global"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Глобальный"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Küresel"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "全球"
+            }
+          }
+        }
+      },
+      "Rising" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Aufsteiger"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "En ascenso"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "En hausse"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "In crescita"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "急上昇"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "급상승"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Em alta"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Растущие"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Yükselenler"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "飙升"
+            }
+          }
+        }
+      },
+      "Ranking" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rangliste"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Clasificación"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Classement"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Classifica"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ランキング"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "랭킹"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Ranking"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Рейтинг"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Sıralama"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "排行榜"
+            }
+          }
+        }
+      },
+      "Ranking is loading or unavailable right now." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Die Rangliste lädt oder ist gerade nicht verfügbar."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "La clasificación se está cargando o no está disponible ahora."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Le classement se charge ou n'est pas disponible pour le moment."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "La classifica si sta caricando o non è disponibile ora."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ランキングを読み込み中か、今は取得できません。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "랭킹을 불러오는 중이거나 지금은 가져올 수 없습니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "O ranking está carregando ou indisponível agora."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Рейтинг загружается или сейчас недоступен."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Sıralama yükleniyor veya şu anda kullanılamıyor."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "排行榜正在加载，或暂时无法获取。"
+            }
+          }
+        }
+      },
+      "Add folder" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Ordner hinzufügen"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Añadir carpeta"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Ajouter un dossier"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Aggiungi cartella"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "フォルダを追加"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "폴더 추가"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Adicionar pasta"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Добавить папку"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Klasör ekle"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "添加文件夹"
+            }
+          }
+        }
+      },
+      "Edit files" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dateien bearbeiten"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Editar archivos"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Modifier les fichiers"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Modifica file"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ファイルを編集"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "파일 편집"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Editar arquivos"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Изменить файлы"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dosyaları düzenle"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "编辑文件"
+            }
+          }
+        }
+      },
+      "Edit file" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Datei bearbeiten"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Editar archivo"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Modifier le fichier"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Modifica file"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ファイルを編集"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "파일 편집"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Editar arquivo"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Изменить файл"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dosyayı düzenle"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "编辑文件"
+            }
+          }
+        }
+      },
+      "Done" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Fertig"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Listo"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Terminé"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Fine"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "完了"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "완료"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Concluir"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Готово"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bitti"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "完成"
+            }
+          }
+        }
+      },
+      "Choose artwork" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Cover wählen"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Elegir carátula"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Choisir la pochette"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Scegli copertina"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ジャケットを選ぶ"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "재킷 선택"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Escolher capa"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Выбрать обложку"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kapak seç"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "选择封面"
+            }
+          }
+        }
+      },
+      "Remove artwork" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Cover entfernen"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Quitar carátula"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Retirer la pochette"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rimuovi copertina"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ジャケットを外す"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "재킷 제거"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Remover capa"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Убрать обложку"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kapağı kaldır"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "移除封面"
+            }
+          }
+        }
+      },
+      "Attach lyrics file (.lrc)" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Songtextdatei anhängen (.lrc)"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Adjuntar archivo de letras (.lrc)"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Joindre un fichier de paroles (.lrc)"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Allega file testi (.lrc)"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "歌詞ファイルを付ける（.lrc）"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "가사 파일 첨부 (.lrc)"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Anexar arquivo de letras (.lrc)"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Прикрепить файл текста (.lrc)"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Söz dosyası ekle (.lrc)"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "附加歌词文件 (.lrc)"
+            }
+          }
+        }
+      },
+      "Replace lyrics file (.lrc)" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Songtextdatei ersetzen (.lrc)"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Reemplazar archivo de letras (.lrc)"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Remplacer le fichier de paroles (.lrc)"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Sostituisci file testi (.lrc)"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "歌詞ファイルを替える（.lrc）"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "가사 파일 교체 (.lrc)"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Substituir arquivo de letras (.lrc)"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Заменить файл текста (.lrc)"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Söz dosyasını değiştir (.lrc)"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "替换歌词文件 (.lrc)"
+            }
+          }
+        }
+      },
+      "Remove lyrics file" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Songtextdatei entfernen"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Quitar archivo de letras"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Retirer le fichier de paroles"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rimuovi file testi"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "歌詞ファイルを外す"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "가사 파일 제거"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Remover arquivo de letras"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Убрать файл текста"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Söz dosyasını kaldır"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "移除歌词文件"
+            }
+          }
+        }
+      },
+      "Remove this file?" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Diese Datei entfernen?"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "¿Quitar este archivo?"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Retirer ce fichier ?"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Rimuovere questo file?"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "このファイルを外しますか？"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "이 파일을 제거할까요?"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Remover este arquivo?"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Убрать этот файл?"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bu dosya kaldırılsın mı?"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "要移除这个文件吗？"
+            }
+          }
+        }
+      },
+      "Its song streams again. The file stays in the Files app." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Sein Song wird wieder gestreamt. Die Datei bleibt in der Dateien-App."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Su canción vuelve a reproducirse en streaming. El archivo queda en Archivos."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Sa chanson repasse en streaming. Le fichier reste dans l'app Fichiers."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "La sua canzone torna in streaming. Il file resta nell'app File."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "曲はストリーミングに戻ります。ファイルはファイルアプリに残ります。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "곡은 다시 스트리밍으로 재생됩니다. 파일은 파일 앱에 남습니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "A música volta ao streaming. O arquivo fica no app Arquivos."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Песня снова будет стримиться. Файл останется в приложении «Файлы»."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Şarkısı yeniden akışla çalınır. Dosya Dosyalar uygulamasında kalır."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "歌曲将恢复流媒体播放。文件仍保留在“文件”App 中。"
+            }
+          }
+        }
+      },
+      "Lyrics file attached" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Songtextdatei angehängt"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Archivo de letras adjunto"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Fichier de paroles joint"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "File testi allegato"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "歌詞ファイル付き"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "가사 파일 첨부됨"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Arquivo de letras anexado"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Файл текста прикреплён"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Söz dosyası eklendi"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "已附加歌词文件"
+            }
+          }
+        }
+      },
+      "Couldn't read that picture." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dieses Bild konnte nicht gelesen werden."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "No se pudo leer esa imagen."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Impossible de lire cette image."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Impossibile leggere questa immagine."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "その画像を読み込めませんでした。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "그 사진을 읽을 수 없었습니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Não foi possível ler essa imagem."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Не удалось прочитать эту картинку."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bu resim okunamadı."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "无法读取这张图片。"
+            }
+          }
+        }
+      },
+      "Couldn't read that lyrics file." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Diese Songtextdatei konnte nicht gelesen werden."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "No se pudo leer ese archivo de letras."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Impossible de lire ce fichier de paroles."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Impossibile leggere questo file testi."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "その歌詞ファイルを読み込めませんでした。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "그 가사 파일을 읽을 수 없었습니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Não foi possível ler esse arquivo de letras."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Не удалось прочитать этот файл текста."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bu söz dosyası okunamadı."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "无法读取这个歌词文件。"
+            }
+          }
+        }
+      },
+      "Couldn't save the artwork." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Das Cover konnte nicht gespeichert werden."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "No se pudo guardar la carátula."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Impossible d'enregistrer la pochette."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Impossibile salvare la copertina."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ジャケットを保存できませんでした。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "재킷을 저장할 수 없었습니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Não foi possível salvar a capa."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Не удалось сохранить обложку."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Kapak kaydedilemedi."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "无法保存封面。"
+            }
+          }
+        }
+      },
+      "Your files' titles, jackets and lyrics" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Titel, Cover und Songtexte deiner Dateien"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Títulos, carátulas y letras de tus archivos"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Titres, pochettes et paroles de vos fichiers"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Titoli, copertine e testi dei tuoi file"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "端末内ファイルの曲名・ジャケット・歌詞"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "내 파일의 제목, 재킷, 가사"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Títulos, capas e letras dos seus arquivos"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Названия, обложки и тексты ваших файлов"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dosyalarınızın başlıkları, kapakları ve sözleri"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "你的文件的标题、封面和歌词"
+            }
+          }
+        }
+      },
+      "Saves your settings, and anything you tick, to a file. Your sign-ins stay out of it, and so does your files' audio: pick those again on the other phone and their titles, jackets and lyrics land back on them." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Speichert deine Einstellungen und alles Angehakte in einer Datei. Deine Anmeldungen bleiben draußen, ebenso das Audio deiner Dateien: Wähle sie auf dem anderen Handy erneut und ihre Titel, Cover und Songtexte landen wieder darauf."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Guarda tus ajustes y lo que marques en un archivo. Tus sesiones quedan fuera, y también el audio de tus archivos: elígelos de nuevo en el otro teléfono y sus títulos, carátulas y letras vuelven a ellos."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Enregistre vos réglages et ce que vous cochez dans un fichier. Vos connexions restent dehors, ainsi que l'audio de vos fichiers : choisissez-les à nouveau sur l'autre téléphone et leurs titres, pochettes et paroles y reviennent."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Salva le tue impostazioni e ciò che selezioni in un file. I tuoi accessi restano fuori, così come l'audio dei tuoi file: sceglili di nuovo sull'altro telefono e titoli, copertine e testi tornano su di essi."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "設定とチェックしたものを1つのファイルに保存します。サインイン情報と、端末内ファイルの音声自体は含みません。別のスマホで音声を選び直せば、曲名・ジャケット・歌詞が戻ります。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "설정과 체크한 항목을 파일 하나로 저장합니다. 로그인 정보와 파일의 오디오 자체는 포함되지 않습니다. 다른 폰에서 오디오를 다시 고르면 제목, 재킷, 가사가 돌아옵니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Salva suas configurações e o que você marcar em um arquivo. Seus logins ficam fora, assim como o áudio dos seus arquivos: escolha-os de novo no outro celular e os títulos, capas e letras voltam para eles."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Сохраняет ваши настройки и отмеченное в один файл. Входы в аккаунт не входят, как и само аудио ваших файлов: выберите их снова на другом телефоне, и названия, обложки и тексты вернутся на них."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Ayarlarınızı ve işaretlediklerinizi bir dosyaya kaydeder. Oturumlarınız ve dosyalarınızın sesi dahil değildir: diğer telefonda onları yeniden seçin, başlıkları, kapakları ve sözleri geri gelsin."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "将你的设置和勾选内容保存到一个文件。登录信息不包含，你的文件的音频本身也不包含：在另一台手机上重新选择音频，标题、封面和歌词就会回到它们身上。"
+            }
+          }
+        }
+      },
+      "Double-tap artwork to like" : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Cover doppeltippen zum Liken"
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Toca dos veces la carátula para dar me gusta"
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Toucher deux fois la pochette pour aimer"
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Tocca due volte la copertina per mettere mi piace"
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "ジャケット2回タップでいいね"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "재킷 두 번 탭해 좋아요"
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Toque duas vezes na capa para curtir"
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Двойное касание обложки — отметка"
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Beğenmek için kapağa çift dokun"
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "双击封面表示喜欢"
+            }
+          }
+        }
+      },
+      "Liking adds a song to your Liked music. The heart beside the title always shows." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Liken fügt einen Song zu deiner Lieblingsmusik hinzu. Das Herz neben dem Titel ist immer da."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Dar me gusta añade la canción a tu música favorita. El corazón junto al título siempre se muestra."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Aimer ajoute la chanson à votre musique aimée. Le cœur à côté du titre s'affiche toujours."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Mettere mi piace aggiunge la canzone alla tua musica preferita. Il cuore accanto al titolo si vede sempre."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "いいねすると「高く評価した音楽」に入ります。曲名横のハートは常に出ます。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "좋아요를 누르면 좋아하는 음악에 추가됩니다. 제목 옆 하트는 항상 표시됩니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Curtir adiciona a música às suas músicas curtidas. O coração ao lado do título sempre aparece."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Отметка добавляет песню в понравившуюся музыку. Сердце рядом с названием показывается всегда."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Beğenmek şarkıyı beğenilen müziğinize ekler. Başlığın yanındaki kalp her zaman görünür."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "喜欢会将歌曲加入你喜欢的音乐。标题旁的心形始终显示。"
+            }
+          }
+        }
+      },
+      "Plays each song's music video muted in the background, in step with the song, so the MV button shows it at once. That downloads the picture as you listen, so Wi-Fi only until you choose otherwise. The button works either way." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Spielt das Musikvideo jedes Songs stumm und synchron im Hintergrund, damit die MV-Taste es sofort zeigt. Das lädt das Bild beim Hören herunter, also nur im WLAN, bis du es anders wählst. Die Taste geht so oder so."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Reproduce el video de cada canción en silencio y en sincronía en segundo plano, para que el botón MV lo muestre al instante. Eso descarga la imagen mientras escuchas, así que solo con Wi-Fi hasta que elijas otra cosa. El botón funciona igual."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Joue le clip de chaque chanson en sourdine et en synchronisation en arrière-plan, pour que le bouton MV l'affiche aussitôt. Cela télécharge l'image pendant l'écoute, donc Wi-Fi uniquement sauf choix contraire. Le bouton fonctionne dans tous les cas."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Riproduce il video di ogni canzone muto e in sincrono in background, così il pulsante MV lo mostra subito. Scarica l'immagine mentre ascolti, quindi solo Wi-Fi finché non scegli altro. Il pulsante funziona comunque."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "曲に合わせて映像を裏でミュート再生するので、MVボタンを押した瞬間に出ます。聴いている間に映像をダウンロードするので、初期値はWi-Fiのみです。ボタン自体はどの設定でも使えます。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "곡에 맞춰 영상을 뒤에서 음소거로 재생하므로 MV 버튼을 누르는 순간 나옵니다. 듣는 동안 영상을 다운로드하므로 기본값은 Wi-Fi 전용입니다. 버튼 자체는 어느 설정에서도 됩니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Reproduz o vídeo de cada música mudo e em sincronia em segundo plano, para o botão MV mostrar na hora. Isso baixa a imagem enquanto você ouve, então só no Wi-Fi até escolher outra coisa. O botão funciona de qualquer forma."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Воспроизводит клип каждой песни без звука и в такт в фоне, чтобы кнопка MV показывала его сразу. Картинка скачивается во время прослушивания, поэтому по умолчанию только Wi-Fi. Кнопка работает в любом случае."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Her şarkının videosunu arka planda sessiz ve eşzamanlı oynatır, böylece MV düğmesi anında gösterir. Dinlerken görüntüyü indirir, bu yüzden başka türlü seçene kadar yalnızca Wi-Fi. Düğme her durumda çalışır."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "在后台静音同步播放每首歌的视频，按下 MV 按钮即可立即显示。聆听时会下载画面，因此默认为仅 Wi-Fi。按钮本身在任何设置下都能用。"
+            }
+          }
+        }
+      },
+      "The most songs one folder pick brings in. The rest wait for another pick." : {
+        "localizations" : {
+          "de" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Die meisten Songs, die eine Ordnerauswahl mitbringt. Der Rest wartet auf die nächste."
+            }
+          },
+          "es" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "El máximo de canciones que trae una selección de carpeta. El resto espera a otra."
+            }
+          },
+          "fr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Le maximum de chansons qu'un choix de dossier apporte. Le reste attend le suivant."
+            }
+          },
+          "it" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Il massimo di canzoni che una scelta di cartella porta. Il resto aspetta la prossima."
+            }
+          },
+          "ja" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "フォルダ1回で取り込む曲数の上限。残りは次回に回ります。"
+            }
+          },
+          "ko" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "폴더 한 번 선택으로 가져오는 최대 곡 수입니다. 나머지는 다음 선택으로 넘어갑니다."
+            }
+          },
+          "pt" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "O máximo de músicas que uma escolha de pasta traz. O resto espera a próxima."
+            }
+          },
+          "ru" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Максимум песен за один выбор папки. Остальные подождут следующего."
+            }
+          },
+          "tr" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "Bir klasör seçiminin getirdiği en fazla şarkı. Gerisi sonraki seçimi bekler."
+            }
+          },
+          "zh-Hans" : {
+            "stringUnit" : {
+              "state" : "translated",
+              "value" : "一次选择文件夹带入的歌曲上限。其余留待下次。"
+            }
+          }
+        }
+      }
   },
   "version" : "1.0"
 }

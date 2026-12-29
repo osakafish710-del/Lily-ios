@@ -2,12 +2,14 @@ import YTMCore
 
 /// What a settings backup can carry besides the settings
 public enum BackupSection: CaseIterable, Sendable {
-    case locals, replay, lyrics, versions, episodes
+    case locals, files, replay, lyrics, versions, episodes
 }
 
 /// The ticked sections as `SettingsBackup` carries them, each nil when left out, kept in the files' own shapes
 public struct BackupData: Codable, Sendable {
     var locals: LocalLibrary?
+    /// The user's files' songs and edits, never the audio itself
+    var files: [FileBackupEntry]?
     var replay: ReplayStats?
     var lyrics: LyricsPicks?
     var versions: VersionPicks?
@@ -19,6 +21,7 @@ public struct BackupData: Codable, Sendable {
         async let localsRead: LocalLibrary? = sections.contains(.locals) ? store.backup() : nil
         async let replayRead: ReplayStats? = sections.contains(.replay) ? player.replay.backup() : nil
         locals = await localsRead
+        if sections.contains(.files), player.files.loaded { files = player.files.backupEntries() }
         replay = await replayRead
         if sections.contains(.lyrics), player.lyricsPicksLoaded { lyrics = player.lyricsPicks }
         if sections.contains(.versions) { versions = player.versionPicks }
@@ -30,6 +33,7 @@ public struct BackupData: Codable, Sendable {
         BackupSection.allCases.filter {
             switch $0 {
             case .locals: locals != nil
+            case .files: files != nil
             case .replay: replay != nil
             case .lyrics: lyrics != nil
             case .versions: versions != nil
@@ -42,6 +46,7 @@ public struct BackupData: Codable, Sendable {
     @MainActor
     public func restore(player: PlayerController, locals store: LocalLibraryStore) {
         if let locals { store.restore(locals) }
+        if let files { player.files.restoreBackup(files) }
         if let lyrics {
             // Kept copies don't say which pick they came from, so those whose pick changes go
             let kept = player.downloads.lyrics

@@ -1,9 +1,6 @@
 import SwiftUI
 
 extension AppTab {
-    /// The tabs in the bar's capsule, Search having a circle of its own
-    static let pages: [AppTab] = [.home, .explore, .library, .history]
-
     var title: LocalizedStringResource {
         switch self {
         case .home: "Home"
@@ -25,8 +22,9 @@ extension AppTab {
     }
 }
 
-/// The app's own, as the system's minimises only on scrolling down, shrunk to the tab in view, or the one Search
-/// came from, and Search either side of the mini player while a page scrolls
+/// Hibiki's bottom bar: four icons and no words — home, search, library, settings. Explore and History keep
+/// their pages (an iPad's rail still lists them, and Start tab can open them) but leave the phone's bar.
+/// The bar never shrinks; the mini player sits above it whole.
 struct TabBar: View {
     static let height: CGFloat = 56
     static let compactSize: CGFloat = 48
@@ -36,27 +34,19 @@ struct TabBar: View {
     private static let railWidth: CGFloat = 88
     private static let railItem: CGFloat = 60
 
-    private static func pillWidth(in barWidth: CGFloat) -> CGFloat {
-        max(compactSize, barWidth - height - spacing)
-    }
-
     /// Measured from the leading edge shared with the mini player
     static func firstTabCentre(in barWidth: CGFloat) -> CGFloat {
-        let itemWidth = (pillWidth(in: barWidth) - 2 * pillInset) / CGFloat(AppTab.pages.count)
+        let itemWidth = (barWidth - 2 * pillInset) / 4
         return pillInset + itemWidth / 2
     }
 
     /// The tab in view, as each tab has its own bar
     let tab: AppTab
-    /// Down an iPad's leading edge, under the thumb that holds it, and never shrunk
+    /// Down an iPad's leading edge, under the thumb that holds it
     var rail = false
 
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Namespace private var glass
-    /// Concrete width for the floating bar so the tab pill interpolates cleanly instead of snapping to infinity
-    @State private var barWidth: CGFloat = 0
 
     var body: some View {
         if rail {
@@ -82,94 +72,45 @@ struct TabBar: View {
             .accessibilitySortPriority(-1)
             .ignoresSafeArea(.keyboard, edges: .bottom)
         } else if Self.shown(on: tab, in: app) {
-            let compact = app.navigation(for: tab).compact
-            let expandedWidth = barWidth > 0 ? Self.pillWidth(in: barWidth) : nil
-            let pillWidth = compact ? Self.compactSize : expandedWidth
-            let height = compact ? Self.compactSize : Self.height
-            GlassEffectContainer(spacing: Self.spacing) {
-                HStack(spacing: Self.spacing) {
-                    tabPill(expandedWidth: expandedWidth, width: pillWidth, height: height, compact: compact)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    iconButton(.search, size: height) { select(.search) }
-                        .glassEffect(.regular.interactive(), in: Circle())
-                        .glassEffectID("search", in: glass)
-                }
+            HStack(spacing: 0) {
+                item(.home)
+                item(.search)
+                item(.library)
+                settingsItem
             }
-            .buttonStyle(.plain)
+            .padding(Self.pillInset)
             .frame(height: Self.height)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { barWidth = $0 }
+            .glassEffect(.regular.interactive(), in: Capsule())
+            .buttonStyle(.plain)
             .padding(.horizontal, Self.margin)
             .dynamicTypeSize(...DynamicTypeSize.large)
         }
     }
 
-    /// One persistent capsule that morphs smoothly between the compact circle and the full 4-tab bar
-    private func tabPill(expandedWidth: CGFloat?, width: CGFloat?, height: CGFloat, compact: Bool) -> some View {
-        let page = tab == .search ? app.searchedFrom : tab
-        return ZStack(alignment: .leading) {
-            // Kept at its full expanded width inside the clip mask so labels never squish or truncate mid-morph
-            HStack(spacing: 0) {
-                ForEach(AppTab.pages, id: \.self) { item($0) }
-            }
-            .padding(Self.pillInset)
-            .frame(width: expandedWidth, height: Self.height)
-            .frame(maxWidth: expandedWidth == nil ? .infinity : nil)
-            .opacity(compact ? 0 : 1)
-            .scaleEffect(compact ? 0.92 : 1, anchor: .leading)
-            .allowsHitTesting(!compact)
-            .accessibilityHidden(compact)
-
-            // A tap mid-scroll stops it, so this opens the bar a moment sooner, on Search it goes back
-            iconButton(page, size: Self.compactSize) {
-                if page == tab {
-                    app.navigation(for: tab).setCompact(false, reduceMotion: reduceMotion)
-                } else {
-                    select(page)
-                }
-            }
-            .opacity(compact ? 1 : 0)
-            .scaleEffect(compact ? 1 : 0.72)
-            .allowsHitTesting(compact)
-            .accessibilityHidden(!compact)
-        }
-        .frame(width: width, height: height, alignment: .leading)
-        .clipShape(Capsule())
-        .contentShape(Capsule())
-        .glassEffect(.regular.interactive(), in: Capsule())
-        .glassEffectID("tabs", in: glass)
-    }
-
-    private func iconButton(_ page: AppTab, size: CGFloat, action: @escaping () -> Void) -> some View {
+    private func item(_ page: AppTab) -> some View {
         let selected = page == tab
-        return Button(action: action) {
-            IconView(icon: page.icon(selected: selected), colour: selected ? theme.accent : theme.text)
-                .frame(width: size, height: size)
-                .contentShape(Circle())
+        let colour = selected ? theme.accent : theme.textSecondary
+        let shape = RoundedRectangle(cornerRadius: rail ? 16 : Self.height / 2 - Self.pillInset)
+        return Button { select(page) } label: {
+            IconView(icon: page.icon(selected: selected), size: 26, colour: colour)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background {
+                    if selected { shape.fill(theme.ink.opacity(0.1)) }
+                }
+                .contentShape(shape)
         }
         .accessibilityLabel(Text(plain: page.title))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func item(_ page: AppTab) -> some View {
-        let selected = page == tab
-        let colour = selected ? theme.accent : theme.text
-        // Half the item's height in the bar, which makes a capsule
-        let shape = RoundedRectangle(cornerRadius: rail ? 16 : Self.height / 2 - Self.pillInset)
-        return Button { select(page) } label: {
-            VStack(spacing: 2) {
-                IconView(icon: page.icon(selected: selected), colour: colour)
-                Text(plain: page.title)
-                    .scaledFont(10, weight: .semibold)
-                    .foregroundStyle(colour)
-                    .lineLimit(1)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                if selected { shape.fill(theme.ink.opacity(0.1)) }
-            }
-            .contentShape(shape)
+    private var settingsItem: some View {
+        let shape = RoundedRectangle(cornerRadius: Self.height / 2 - Self.pillInset)
+        return Button { app.sheet = .settings } label: {
+            IconView(icon: .gear, size: 26, colour: theme.textSecondary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(shape)
         }
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityLabel("Settings")
     }
 
     /// A second tap goes back to the tab's first page, as the system's bar does

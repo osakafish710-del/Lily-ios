@@ -16,7 +16,7 @@ struct TransportControls: View {
             Spacer()
             SkipButton(forward: false, size: 56, iconSize: 34, feedback: .skip)
             Spacer()
-            PlayPauseButton(size: 68)
+            PlayPauseButton(size: 72, colour: Color.white.opacity(0.18), iconColour: .white)
             Spacer()
             SkipButton(forward: true, size: 56, iconSize: 34, feedback: .skip)
             Spacer()

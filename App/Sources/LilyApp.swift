@@ -10,6 +10,7 @@ struct LilyApp: App {
     /// Starts here rather than once the window shows, so Home's feed, which YouTube takes most of a second to build, is
     /// asked for while it is made.
     init() {
+        HibikiFonts.register()
         Task { [app] in await app.start() }
         CrashReports.start()
     }

@@ -350,6 +350,12 @@ public final class ImagePipeline: Sendable {
            let image = Self.decode(data, edge: edge, maxWidth: maxWidth) {
             return .image(image)
         }
+        // The user's own jacket for a file, kept on this phone and named by its file URL
+        if resolved.raw.hasPrefix("file://"), let url = URL(string: resolved.raw),
+           let data = try? Data(contentsOf: url),
+           let image = Self.decode(data, edge: edge, maxWidth: maxWidth) {
+            return .image(image)
+        }
         guard let exactURL = resolved.requestURL(edge: edge, maxWidth: maxWidth) else {
             return .miss(requestURL: nil, lookup: .miss, fallbackStale: nil, failedFreshDecode: false)
         }

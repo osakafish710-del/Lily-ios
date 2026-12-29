@@ -53,7 +53,7 @@ struct AppearanceSettings: View {
             )
             SettingRow(
                 label: "Prefetch music videos",
-                detail: "Finds each song's music video ahead of the button, so it starts sooner. The button works either way.",
+                detail: "Plays each song's music video muted in the background, in step with the song, so the MV button shows it at once. That downloads the picture as you listen, so Wi-Fi only until you choose otherwise. The button works either way.",
                 stacked: true
             ) {
                 ChoicePills(choices: Self.musicVideoPrefetchChoices, selection: $settings.value.musicVideoPrefetch)
@@ -77,15 +77,20 @@ struct AppearanceSettings: View {
                     .accessibilityValue(Text(plain: videoTiming))
                 }
             }
+            SettingRow(
+                label: "Folder import limit",
+                detail: "The most songs one folder pick brings in. The rest wait for another pick.",
+                stacked: true,
+                keywords: "files import maximum"
+            ) {
+                ChoicePills(choices: Self.folderLimitChoices, selection: $settings.value.folderImportLimit)
+            }
         }
         SettingSection(title: "Player") {
-            SettingRow(label: "Player buttons", detail: "Which actions sit on the player as buttons.") {
-                PillLink(title: "Choose", page: .playerButtons)
-            }
             if app.isSignedIn {
                 ToggleRow(
-                    label: "Like and dislike buttons",
-                    detail: "Shows them beside the song playing. Liking adds a song to your Liked music; disliking steers your recommendations away from it.",
+                    label: "Double-tap artwork to like",
+                    detail: "Liking adds a song to your Liked music. The heart beside the title always shows.",
                     isOn: $settings.value.ratingButtons
                 )
             }
@@ -110,15 +115,6 @@ struct AppearanceSettings: View {
         SettingSection(title: "Browsing") {
             SettingRow(label: "Start tab", detail: "The tab Lily opens on.", stacked: true) {
                 ChoicePills(choices: Self.startTabChoices, selection: $settings.value.startTab)
-            }
-            // The Duo keeps the system's tabs, which never collapse
-            if !app.hasHinge {
-                ToggleRow(
-                    label: "Collapse tab bar when scrolling",
-                    detail: "The tab bar and mini player shrink while a page scrolls.",
-                    keywords: "navigation bar minimise",
-                    isOn: $settings.value.collapsesBar
-                )
             }
             swipeRow("Swipe right on a song", detail: "Not from the screen's edge, which goes back.", $settings.value.swipeRight)
             swipeRow("Swipe left on a song", $settings.value.swipeLeft)
@@ -165,7 +161,12 @@ struct AppearanceSettings: View {
     }
 
     private static let lookChoices = SettingChoices<Look>([(.dark, "Dark"), (.light, "Light"), (.black, "Black"), (.system, "System")])
-    private static let fontChoices = SettingChoices<AppFontDesign>([(.standard, "Standard"), (.rounded, "Rounded"), (.serif, "Serif")])
+    private static let fontChoices = SettingChoices<AppFontDesign>([
+        (.standard, "Standard"), (.rounded, "Rounded"), (.serif, "Serif"),
+        (.mplusRounded, "M PLUS Rounded"), (.shipporiMincho, "Shippori Mincho"), (.dotGothic, "DotGothic16"),
+        (.rampart, "Rampart One"), (.kaiseiDecol, "Kaisei Decol"), (.yuseiMagic, "Yusei Magic"), (.zenDots, "Zen Dots"),
+    ])
+    private static let folderLimitChoices = SettingChoices<Int>([(100, "100"), (300, "300"), (1000, "1000")])
     private static let musicVideoPrefetchChoices = SettingChoices<MusicVideoPrefetch>([(.wifi, "Wi-Fi only"), (.always, "Always"), (.never, "Never")])
     private static let animatedArtChoices = SettingChoices<AnimatedArt>([(.on, "On"), (.wifi, "Wi-Fi only"), (.off, "Off")])
     private static let keepAwakeChoices = SettingChoices<KeepAwake>([(.never, "Never"), (.player, "Player"), (.lyrics, "Lyrics"), (.both, "Both")])

@@ -27,106 +27,42 @@ extension PlayerAction {
     }
 }
 
+/// Hibiki's bottom row: four grey circles — share, cast, playlist, more — spread across the player.
+/// The volume slider only joins them while casting, where the phone's buttons don't reach.
 struct PlayerOptions: View {
     let track: Track
     let open: (PanelTab) -> Void
 
     @Environment(AppModel.self) private var app
-    @State private var showsStats = false
 
     var body: some View {
         VStack(spacing: 4) {
-            VolumeControl()
-            HStack(spacing: 4) {
-                QualityBadgeButton(showsStats: $showsStats)
+            if app.player.casting != nil {
+                VolumeControl()
+            }
+            HStack {
+                circle(.shareBox, label: "Share") { app.share(track.link, title: track.title) }
                 Spacer()
-                ForEach(PlayerAction.allCases.filter(app.playerButtons.contains), id: \.self) { button($0) }
+                CastButton(circle: true)
+                Spacer()
+                circle(.playlist, label: "Save to playlist") { app.addToPlaylist(track) }
+                Spacer()
+                NowPlayingMoreMenu(track: track, open: open)
             }
-            // Even with no buttons, so the controls above stay put
-            .frame(minHeight: 44)
-            // On the row, so a song loading with no stream doesn't close it
-            .sheet(isPresented: $showsStats) {
-                StatsForNerdsSheet().sheetTheme(app.theme)
-            }
+            .padding(.top, 10)
+            .padding(.bottom, 4)
         }
     }
 
-    @ViewBuilder
-    private func button(_ action: PlayerAction) -> some View {
-        switch action {
-        case .sleepTimer: SleepTimerMenu()
-        case .airPlay: AirPlayButton()
-        case .cast: CastButton()
-        case .lyrics: plain(.lyrics, action) { open(.lyrics) }
-        case .musicVideo: MusicVideoButton(track: track)
-        case .upNext: plain(.queue, action) { open(.upNext) }
-        case .saveToPlaylist: plain(.saveToPlaylist, action) { app.addToPlaylist(track) }
-        case .pin: PinActionButton(track: track)
-        case .bestPart: BestPartButton()
-        case .goToArtist: plain(.account, action) { app.openArtist(of: track) }.disabled(track.firstArtistId == nil)
-        case .goToAlbum: plain(.album, action) { app.openAlbum(of: track) }.disabled(!track.mayHaveAlbum)
-        case .copyLink: plain(.link, action) { app.copyLink(track.link) }
-        case .share: plain(.share, action) { app.share(track.link, title: track.title) }
-        case .block: BlockActionButton(track: track)
+    private func circle(_ icon: Icon, label: LocalizedStringResource, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            IconView(icon: icon, size: 24, colour: .white)
+                .frame(width: 52, height: 52)
+                .background(Color.white.opacity(0.16), in: Circle())
+                .contentShape(Circle())
         }
-    }
-
-    private func plain(_ icon: Icon, _ action: PlayerAction, run: @escaping () -> Void) -> some View {
-        IconButton(icon: icon, size: 44, iconSize: 22, action: run)
-            .accessibilityLabel(action.name(for: track))
-    }
-}
-
-/// Isolated so stream arrivals never redraw volume or sibling buttons
-private struct QualityBadgeButton: View {
-    @Binding var showsStats: Bool
-
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        if let stream = app.player.stream {
-            Button { showsStats = true } label: {
-                // Whole badge when it fits the row's real width, otherwise just the filled text
-                ViewThatFits(in: .horizontal) {
-                    QualityBadge(stream: stream)
-                    QualityBadge(stream: stream, compact: true)
-                }
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(PressScale(scale: 0.95))
-            // Offered all the width the buttons leave, not half shared with the spacer
-            .layoutPriority(1)
-            .accessibilityHint("Shows stats for nerds")
-        }
-    }
-}
-
-private struct PinActionButton: View {
-    let track: Track
-
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        let card = Card(song: track)
-        IconButton(icon: .pin, size: 44, iconSize: 22, active: app.isPinned(card)) { app.togglePin(card) }
-            .disabled(!app.canPin)
-            .accessibilityLabel(app.pinTitle(card))
-    }
-}
-
-private struct BlockActionButton: View {
-    let track: Track
-
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        let artist = track.artists.first
-        IconButton(icon: .block, size: 44, iconSize: 22, active: artist.map(app.isBlocked) ?? false) {
-            if let artist { app.toggleBlock(artist) }
-        }
-        .disabled(artist == nil)
-        .accessibilityLabel(artist.map(app.blockTitle) ?? PlayerAction.block.name)
+        .buttonStyle(PressScale(scale: 0.92))
+        .accessibilityLabel(Text(plain: label))
     }
 }
 

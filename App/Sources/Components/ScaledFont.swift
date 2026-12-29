@@ -27,12 +27,21 @@ extension View {
 
 extension AppFontDesign {
     /// As SwiftUI names it, for the few places that size a font themselves rather than through `scaledFont`.
+    /// A bundled face keeps the standard design as its fallback for glyphs it lacks, Japanese under Zen Dots.
     var systemDesign: Font.Design {
         switch self {
-        case .standard: .default
         case .rounded: .rounded
-        case .serif: .serif
+        case .serif, .shipporiMincho, .kaiseiDecol: .serif
+        case .standard, .mplusRounded, .dotGothic, .rampart, .yuseiMagic, .zenDots: .default
         }
+    }
+
+    /// The font at `size`, in the bundled face where Settings picks one that arrived.
+    func font(size: CGFloat, weight: Font.Weight) -> Font {
+        if let name = HibikiFonts.name(for: self) {
+            return .custom(name, size: size).weight(weight)
+        }
+        return .system(size: size, weight: weight, design: systemDesign)
     }
 }
 
@@ -48,7 +57,7 @@ private struct ScaledFont: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.font(.system(size: size, weight: weight, design: app?.fontDesign.systemDesign ?? .default))
+        content.font((app?.fontDesign ?? .standard).font(size: size, weight: weight))
     }
 
     /// The system style of about `size`, so titles grow more gently than body text, as Apple's do.

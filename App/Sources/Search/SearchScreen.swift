@@ -33,7 +33,7 @@ struct SearchScreen: View {
                     .equatable()
             }
             if landing {
-                SearchLanding(searches: app.history.searches, pick: search)
+                SearchDiscoveryView()
             } else if app.isSearching {
                 SearchSuggestions(suggestions: suggestions, pick: search)
             }
@@ -169,36 +169,44 @@ private struct SearchResultsLayer: View, Equatable {
     }
 }
 
-/// Recent searches over the songs their results started, the page until something is typed
-private struct SearchLanding: View {
-    let searches: RecentSearches
-    let pick: (String) -> Void
-
+/// Hibiki's search landing, shown while the query is empty: genre tiles over the Japan / global / rising
+/// rankings, YouTube Music's own data. A part that couldn't load says so instead of inventing songs.
+private struct SearchDiscoveryView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
+    @State private var discovery: SearchDiscovery?
+    @State private var ranking = 0
+
+    private static let rankingTitles: [LocalizedStringResource] = ["Japan", "Global", "Rising"]
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
-                if !searches.queries.isEmpty {
-                    SectionHeader(title: String(localized: "Recent searches"), more: nil)
-                    ForEach(searches.queries, id: \.self) { query in
-                        HStack(spacing: 0) {
-                            SearchChoice(icon: .history, text: query, pick: pick)
-                            IconButton(icon: .close, size: 44, iconSize: 16) {
-                                // Animated, so the rows close up rather than snap
-                                withAnimation { app.history.removeSearch(query) }
+                if let discovery {
+                    if !discovery.genres.isEmpty {
+                        SectionHeader(title: String(localized: "Genres"), more: nil)
+                        LazyVGrid(
+                            columns: [GridItem(.flexible(), spacing: Metrics.chipGap), GridItem(.flexible(), spacing: Metrics.chipGap)],
+                            spacing: Metrics.chipGap
+                        ) {
+                            ForEach(Array(discovery.genres.prefix(8).enumerated()), id: \.offset) { _, card in
+                                GenreTile(card: card)
                             }
-                            .accessibilityLabel("Remove \u{201C}\(query)\u{201D}")
                         }
-                        .padding(.leading, Metrics.pagePadding + Metrics.rowPadding)
-                        .padding(.trailing, Metrics.pagePadding - 6)
+                        .padding(.horizontal, Metrics.pagePadding)
                     }
-                }
-                if !searches.played.isEmpty {
-                    // A radio follows each, as after a song's card, and song rows need no measured width
-                    let songs = TrackSection(title: String(localized: "Played from search"), tracks: searches.played, mode: .radio)
-                    SectionRows(section: .tracks(songs), width: 0)
+                    SectionHeader(title: String(localized: "Ranking"), more: nil)
+                    PillGroup(titles: Self.rankingTitles, selection: $ranking)
+                        .padding(.horizontal, Metrics.pagePadding)
+                        .padding(.bottom, 8)
+                    rankingRows(discovery)
+                } else {
+                    HStack {
+                        Spacer()
+                        ProgressView().accessibilityLabel("Loading")
+                        Spacer()
+                    }
+                    .padding(.top, 48)
                 }
             }
             .padding(.bottom, Metrics.pageBottom)
@@ -206,9 +214,38 @@ private struct SearchLanding: View {
         .tracksScroll()
         .background(theme.panel)
         .scrollDismissesKeyboard(.immediately)
-        .overlay {
-            // A drag still reaches the page under the prompt, so it can send the keyboard away
-            if searches.queries.isEmpty, searches.played.isEmpty { SearchPrompt().allowsHitTesting(false) }
+        .task {
+            if discovery == nil { discovery = await app.api.searchDiscovery() }
+        }
+    }
+
+    @ViewBuilder
+    private func rankingRows(_ discovery: SearchDiscovery) -> some View {
+        let tracks = switch ranking {
+        case 1: discovery.global
+        case 2: discovery.rising
+        default: discovery.japan
+        }
+        if tracks.isEmpty {
+            Text("Ranking is loading or unavailable right now.")
+                .scaledFont(15)
+                .foregroundStyle(theme.textSecondary)
+                .padding(.horizontal, Metrics.pagePadding)
+                .padding(.vertical, 16)
+        } else {
+            ForEach(Array(tracks.enumerated()), id: \.offset) { index, track in
+                HStack(spacing: 4) {
+                    Text(verbatim: String(index + 1))
+                        .scaledFont(17, weight: .bold)
+                        .foregroundStyle(theme.accent)
+                        .frame(width: 28)
+                    TrackRow(track: track, number: index + 1, numbered: false) {
+                        _ = app.player.play(tracks, startAt: index)
+                    }
+                }
+                .padding(.leading, Metrics.pagePadding - 4)
+                .padding(.trailing, Metrics.pagePadding)
+            }
         }
     }
 }
@@ -257,20 +294,5 @@ private struct SearchSuggestions: View {
         .scrollContentBackground(.hidden)
         .background(theme.panel)
         .scrollDismissesKeyboard(.immediately)
-    }
-}
-
-private struct SearchPrompt: View {
-    @Environment(\.theme) private var theme
-
-    var body: some View {
-        VStack(spacing: 16) {
-            IconView(icon: .search, size: 48, colour: theme.textDim)
-            Text("What do you want to play?")
-                .scaledFont(18, weight: .semibold)
-                .foregroundStyle(theme.textSecondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(theme.panel)
     }
 }

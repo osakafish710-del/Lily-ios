@@ -327,36 +327,47 @@ struct StreamResolver: Sendable {
         let snapshot = Self.state.withLock { $0 }
         let clients = Self.clients(cut: snapshot.cutOffClients, failed: snapshot.failedClients)
         var errors: [any Error] = []
-        for client in clients {
+        // The first clients race: a slow or refused answer from the head of the queue must not hold the
+        // picture up, as the MV button is pressed expecting it at once. The rest keep their order behind.
+        let racing = Array(clients.prefix(3))
+        if racing.count > 1 {
+            let raced = await withTaskGroup(of: Result<ResolvedVideo, any Error>.self) { group in
+                for client in racing {
+                    group.addTask { [self] in
+                        do {
+                            return .success(try await video(videoId: videoId, as: client, maxHeight: maxHeight, visitorData: visitorData))
+                        } catch {
+                            return .failure(error)
+                        }
+                    }
+                }
+                var failures: [any Error] = []
+                for await result in group {
+                    switch result {
+                    case .success(let video):
+                        group.cancelAll()
+                        return Result<ResolvedVideo, [any Error]>.success(video)
+                    case .failure(let error):
+                        failures.append(error)
+                    }
+                }
+                return .failure(failures)
+            }
+            switch raced {
+            case .success(let video):
+                return video
+            case .failure(let failures):
+                if failures.contains(where: { $0 is CancellationError }) { throw CancellationError() }
+                errors.append(contentsOf: failures)
+            }
+        }
+        for client in clients.dropFirst(racing.count > 1 ? racing.count : 0) {
             try Task.checkCancellation()
             do {
-                let json = try await player(videoId: videoId, as: client, visitorData: visitorData)
-                let response = try PlayerResponse(json: json)
-                // A plain URL googlevideo then refuses is no answer, so each height is proved with a
-                // range request before it is handed to the player, and the next client gets its turn.
-                for format in videoCandidates(response.videoFormats, maxHeight: maxHeight) {
-                    guard let url = format.url.flatMap(URL.init(string:)), HTTP.isStream(url) else { continue }
-                    let video = Self.video(format, url: url, userAgent: client.userAgent, client: client.name)
-                    if await Self.serves(video) {
-                        Logger.streams.info(
-                            "Music video \(videoId, privacy: .private) via \(client.name, privacy: .public): itag \(video.itag) \(video.width)x\(video.height)"
-                        )
-                        return video
-                    }
-                    Logger.streams.warning(
-                        "Music video via \(client.name, privacy: .public) itag \(format.itag) was refused by googlevideo"
-                    )
-                }
-                Logger.streams.warning(
-                    "Music video answer from \(client.name, privacy: .public) held \(response.videoFormats.count) playable pictures, none served"
-                )
-                errors.append(noVideo)
+                return try await video(videoId: videoId, as: client, maxHeight: maxHeight, visitorData: visitorData)
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
-                Logger.streams.warning(
-                    "Music video via \(client.name, privacy: .public) failed: \(Self.reason(error), privacy: .public)"
-                )
                 errors.append(error)
             }
         }
@@ -371,6 +382,56 @@ struct StreamResolver: Sendable {
             errors.append(error)
         }
         throw Self.failure(Self.aboutTheSong(errors))
+    }
+
+    /// One client's picture, its heights proved served in parallel and the tallest served one taken, as a
+    /// plain URL googlevideo refuses is no answer and proving them one by one costs a round trip each.
+    private func video(videoId: String, as client: ClientProfile, maxHeight: Int, visitorData: String) async throws -> ResolvedVideo {
+        do {
+            let json = try await player(videoId: videoId, as: client, visitorData: visitorData)
+            let response = try PlayerResponse(json: json)
+            let candidates = videoCandidates(response.videoFormats, maxHeight: maxHeight).compactMap { format -> ResolvedVideo? in
+                guard let url = format.url.flatMap(URL.init(string:)), HTTP.isStream(url) else { return nil }
+                return Self.video(format, url: url, userAgent: client.userAgent, client: client.name)
+            }
+            if let video = await Self.firstServed(candidates) {
+                Logger.streams.info(
+                    "Music video \(videoId, privacy: .private) via \(client.name, privacy: .public): itag \(video.itag) \(video.width)x\(video.height)"
+                )
+                return video
+            }
+            Logger.streams.warning(
+                "Music video answer from \(client.name, privacy: .public) held \(response.videoFormats.count) playable pictures, none served"
+            )
+            throw Self.noVideo
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            Logger.streams.warning(
+                "Music video via \(client.name, privacy: .public) failed: \(Self.reason(error), privacy: .public)"
+            )
+            throw error
+        }
+    }
+
+    /// The first candidate googlevideo actually serves, proved all at once in candidate order.
+    private static func firstServed(_ candidates: [ResolvedVideo]) async -> ResolvedVideo? {
+        guard !candidates.isEmpty else { return nil }
+        return await withTaskGroup(of: (Int, Bool).self) { group in
+            for (index, candidate) in candidates.enumerated() {
+                group.addTask { (index, await serves(candidate)) }
+            }
+            var served: [Int: Bool] = [:]
+            for await (index, ok) in group {
+                served[index] = ok
+                // Settled once every candidate ahead of the first served one has answered.
+                if let first = served.filter(\.value).keys.min(), (0..<first).allSatisfy({ served[$0] != nil }) {
+                    group.cancelAll()
+                    return candidates[first]
+                }
+            }
+            return served.filter(\.value).keys.min().map { candidates[$0] }
+        }
     }
 
     private func tokenVideo(videoId: String, maxHeight: Int, visitorData: String) async throws -> ResolvedVideo {

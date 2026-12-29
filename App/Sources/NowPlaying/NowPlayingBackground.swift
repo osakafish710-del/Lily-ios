@@ -64,19 +64,32 @@ private struct TallMotionVideo: View {
     }
 }
 
+/// Hibiki's player backdrop: the jacket itself, blurred wide and darkened under the controls, as the
+/// Amazon Music reference has it. No jacket, a plain dark ground.
 struct NowPlayingBackground: View {
     @Environment(AppModel.self) private var app
-    @Environment(\.theme) private var theme
 
     var body: some View {
-        Group {
-            if let mesh = app.artwork?.mesh {
-                ArtworkMesh(mesh: mesh)
-            } else {
-                theme.panel
+        ZStack {
+            Color.black
+            if let thumbnail = app.player.current?.thumbnail {
+                ArtworkImage(url: thumbnail, edge: 240, placeholder: false, pixelEdge: ImagePipeline.cardEdge)
+                    .scaleEffect(1.6)
+                    .blur(radius: 60)
+                    .opacity(0.85)
             }
+            LinearGradient(
+                stops: [
+                    .init(color: .black.opacity(0.25), location: 0),
+                    .init(color: .black.opacity(0.45), location: 0.55),
+                    .init(color: .black.opacity(0.78), location: 1),
+                ],
+                startPoint: .top, endPoint: .bottom
+            )
         }
-        .animation(.easeInOut(duration: 0.5), value: app.artwork)
+        .animation(.easeInOut(duration: 0.5), value: app.player.current?.thumbnail)
         .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

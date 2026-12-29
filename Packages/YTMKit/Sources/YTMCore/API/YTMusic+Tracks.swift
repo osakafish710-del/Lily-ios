@@ -43,7 +43,7 @@ extension YTMusic {
     /// Found by title and artists. Uploads, such as slowed or sped-up edits, have none.
     @concurrent
     public func songVersion(of video: Track) async throws -> Track? {
-        guard case .tracks(let found)? = try await search("\(video.title) \(video.artistNames)", .songs) else { return nil }
+        guard case .tracks(let found)? = try? await search("\(video.title) \(video.artistNames)", .songs) else { return nil }
         return found.tracks.first { !$0.isVideo && Self.isSongVersion(of: video, $0) }
     }
 
@@ -76,7 +76,17 @@ extension YTMusic {
     public func musicVideoVersion(of track: Track) async throws -> Track? {
         if track.isVideo { return track }
         guard !track.isUpload, !track.isEpisode else { return nil }
-        let videos = try await otherVersions(of: track).filter(\.isVideo)
+        // The videos search alone, as the songs search beside it only doubled the wait for the MV button.
+        guard case .tracks(let found)? = try? await search(
+            "\(LyricsMatch.bareTitle(LyricsMatch.songTitle(track))) \(track.artistNames)", .videos, retries: 0, bulk: false
+        ) else { return nil }
+        let title = LyricsMatch.songTitle(track)
+        let key = LyricsMatch.workKey(title)
+        let videos = found.tracks.filter { version in
+            guard version.isVideo, version.id != track.id, version.isBy(anyOf: track.artists) else { return false }
+            let name = LyricsMatch.songTitle(version)
+            return name == title || LyricsMatch.workKey(name) == key
+        }
         guard let seconds = track.duration else { return videos.first }
         return videos.min { lhs, rhs in
             let left = lhs.duration.map { abs($0 - seconds) } ?? .max

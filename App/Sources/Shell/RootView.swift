@@ -166,6 +166,10 @@ private struct FollowPlayer: ViewModifier {
         }
         content
             .onChange(of: story ? app.hasCurrent : app.player.current != nil, initial: true) { _, has in app.setHasCurrent(has) }
+            // Wherever the song changes, its music video follows or prepares muted behind it
+            .onChange(of: app.player.current?.id, initial: true) {
+                MusicVideoController.shared.trackChanged(to: app.player.current, app: app)
+            }
             .task(id: palette) {
                 if case .visible(let url, let fetch) = palette { await app.followArtwork(of: url, fetch: fetch) }
             }

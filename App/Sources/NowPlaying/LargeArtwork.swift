@@ -3,7 +3,7 @@ import YTMCore
 
 /// Decoded at the player's shared size, which is fetched ahead with the song.
 struct LargeArtwork: View {
-    static let radius: CGFloat = 8
+    static let radius: CGFloat = 14
 
     let track: Track
     /// With the square clip over it, beside the panel or stood, where the pager's tall one isn't.

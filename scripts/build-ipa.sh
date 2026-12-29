@@ -21,6 +21,18 @@ if [[ -n ${CI:-} && -n ${LASTFM_API_KEY:-} && -n ${LASTFM_API_SECRET:-} ]]; then
   trap 'exit 1' INT TERM
   printf 'LASTFM_API_KEY = %s\nLASTFM_API_SECRET = %s\n' "$LASTFM_API_KEY" "$LASTFM_API_SECRET" > "$root/Config/Secrets.xcconfig"
 fi
+# Hibiki's bundled fonts and alternate icon are binaries the push route can't
+# carry, so they are fetched and drawn here. Neither may fail the build: a
+# missing font falls back to the system face, a missing icon word to the
+# gradient alone, and the log says which happened.
+python3 "$root/scripts/hibiki-assets.py" || print -u2 "WARNING: hibiki assets step failed, fonts may be missing"
+hibiki_iconset="$root/App/Resources/Assets.xcassets/Hibiki.appiconset"
+if [[ -f "$out/hibiki-assets/Audiowide-Regular.ttf" ]] && swift "$root/scripts/hibiki-icon.swift" "$out/hibiki-assets/Audiowide-Regular.ttf" "$hibiki_iconset"; then
+  :
+else
+  print -u2 "WARNING: hibiki icon word could not be drawn, using the gradient alone"
+  python3 "$root/scripts/hibiki-icon-fallback.py" "$hibiki_iconset"
+fi
 # Post-processing strips the symbol table, which otherwise names every source
 # file and object file by its full path on the build machine.
 xcodebuild -project "$root/Lily.xcodeproj" -scheme Lily -configuration Release \

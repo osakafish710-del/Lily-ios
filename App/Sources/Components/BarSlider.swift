@@ -17,6 +17,10 @@ struct BarSlider: View {
     var step = 0.05
     /// Moved by a sideways drag alone, from where it was, so a scroll or tap on it changes nothing
     var inScrollView = false
+    /// The drawn line's thickness, Hibiki's player asking for a thinner one than the volume's
+    var barHeight: CGFloat = BarSlider.barHeight
+    /// The knob showing at rest too, as the reference player's does
+    var knobAlways = false
     /// A sideways drag the system took over, to be forgotten
     var cancelled: () -> Void = {}
     let changed: (Double) -> Void
@@ -57,7 +61,7 @@ struct BarSlider: View {
                 .shadow(color: dragging ? theme.shadow : .clear, radius: dragging ? 2 : 0)
                 .frame(width: Self.knob, height: Self.knob)
                 .offset(x: width * shown - Self.knob / 2)
-                .opacity(dragging ? 1 : 0)
+                .opacity(dragging || knobAlways ? 1 : 0)
                 .animation(Theme.fast, value: dragging)
         }
         .frame(maxWidth: .infinity, minHeight: Self.touchHeight)
@@ -141,7 +145,7 @@ struct BarSlider: View {
                     .offset(x: width * loop.lowerBound)
             }
         }
-        .frame(height: Self.barHeight)
+        .frame(height: barHeight)
     }
 
     private func fraction(at x: CGFloat) -> Double {

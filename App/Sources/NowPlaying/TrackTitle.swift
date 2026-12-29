@@ -27,9 +27,6 @@ struct TrackTitle: View {
                         .lineLimit(1)
                 }
                 .disabled(track.firstArtistId == nil)
-                if !compact {
-                    UpNextLine()
-                }
             }
             .buttonStyle(PressScale(scale: 0.98))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -40,47 +37,30 @@ struct TrackTitle: View {
     }
 }
 
-/// The song after this one, wrapping to the first with repeat-all.
-private struct UpNextLine: View {
-    @Environment(AppModel.self) private var app
-    @Environment(\.theme) private var theme
-
-    var body: some View {
-        let queue = app.player.queue
-        let mode = app.player.jam?.isHost == false ? RepeatMode.off : app.repeatMode
-        // With repeat-one, or one song on repeat-all, the next song is this one again.
-        let next = mode == .one || queue.count < 2 ? nil : queue.peekNext(repeat: mode)
-        // Always laid out, so the artwork above keeps its size as the line comes and goes.
-        (next.map { Text("Next: \($0.title)  \u{2022}  \($0.artistNames)") } ?? Text(verbatim: " "))
-            .scaledFont(13)
-            .foregroundStyle(theme.textSecondary)
-            .lineLimit(1)
-            .accessibilityHidden(next == nil)
-    }
-}
-
+/// Hibiki's thin heart beside the title: filled while the song is liked, a tap likes or unlikes it.
+/// Signed out it still shows, and a tap asks for sign-in through the usual rating path's toast.
 private struct RatingButtons: View {
     let track: Track
 
     @Environment(AppModel.self) private var app
-    @Environment(\.theme) private var theme
 
     var body: some View {
-        if app.isSignedIn, app.ratingButtons {
-            let rating = app.player.rating
-            button(rating == .dislike ? .thumbDownFilled : .thumbDown, on: rating == .dislike, label: "Dislike") {
-                app.rate(track, .dislike)
+        let liked = app.rating(of: track) == .like
+        Button {
+            if app.isSignedIn {
+                app.rate(track, liked ? .none : .like)
+            } else {
+                app.sheet = .signIn
             }
-            button(rating == .like ? .thumbUpFilled : .thumbUp, on: rating == .like, label: "Like") {
-                app.rate(track, .like)
-            }
+        } label: {
+            IconView(icon: liked ? .heartFilled : .heart, size: 28, colour: liked ? theme.accent : .white)
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
         }
-        TrackDownloadButton(track: track)
+        .buttonStyle(PressScale(scale: 0.9))
+        .accessibilityLabel(liked ? "Unlike" : "Like")
+        .accessibilityAddTraits(liked ? .isSelected : [])
     }
 
-    private func button(_ icon: Icon, on: Bool, label: LocalizedStringResource, action: @escaping () -> Void) -> some View {
-        IconButton(icon: icon, size: 40, iconSize: 22, colour: on ? theme.text : theme.textSecondary, feedback: .selection, action: action)
-            .accessibilityLabel(Text(plain: label))
-            .accessibilityAddTraits(on ? .isSelected : [])
-    }
+    @Environment(\.theme) private var theme
 }

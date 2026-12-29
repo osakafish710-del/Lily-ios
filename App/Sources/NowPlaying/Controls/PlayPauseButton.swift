@@ -3,6 +3,9 @@ import SwiftUI
 /// A view of its own, so play and pause redraw this alone.
 struct PlayPauseButton: View {
     let size: CGFloat
+    /// Hibiki's player asks for its grey circle; nil keeps the theme's own
+    var colour: Color?
+    var iconColour: Color?
 
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
@@ -18,8 +21,8 @@ struct PlayPauseButton: View {
                 Spinner(size: size * 0.78)
             } else {
                 PlayButton(
-                    size: size, playing: player.shownPlaying, colour: theme.isLight ? theme.accent : theme.text,
-                    iconColour: theme.textInverse, feedback: nil
+                    size: size, playing: player.shownPlaying, colour: colour ?? (theme.isLight ? theme.accent : theme.text),
+                    iconColour: iconColour ?? theme.textInverse, feedback: nil
                 ) {
                     taps += 1
                     player.togglePlayPause()

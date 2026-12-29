@@ -45,6 +45,7 @@ private nonisolated enum AppIcon: String, CaseIterable {
     case sunset = "Sunset"
     case ocean = "Ocean"
     case forest = "Forest"
+    case hibiki = "Hibiki"
 
     var title: LocalizedStringResource {
         switch self {
@@ -54,6 +55,7 @@ private nonisolated enum AppIcon: String, CaseIterable {
         case .sunset: "Sunset"
         case .ocean: "Ocean"
         case .forest: "Forest"
+        case .hibiki: "Hibiki"
         }
     }
 
@@ -66,6 +68,7 @@ private nonisolated enum AppIcon: String, CaseIterable {
         case .sunset: Self.backdrop(0xff9a5a, 0xe23d74)
         case .ocean: Self.backdrop(0x2fbbd4, 0x1b52c4)
         case .forest: Self.backdrop(0x35a06c, 0x0e5743)
+        case .hibiki: Self.backdrop(0x7850dc, 0x3c2896)
         }
     }
 
@@ -77,6 +80,7 @@ private nonisolated enum AppIcon: String, CaseIterable {
         case .sunset: Self.ink(0xfffaf2, 0xffe3c8)
         case .ocean: Self.ink(0xf4feff, 0xcde8ff)
         case .forest: Self.ink(0xf7ffec, 0xd0f0c2)
+        case .hibiki: Self.ink(0xffffff, 0xffffff)
         }
     }
 
@@ -101,8 +105,18 @@ private struct AppIconButton: View {
 
     var body: some View {
         Button(action: action) {
-            LilyMark()
-                .fill(icon.flower)
+            Group {
+                if icon == .hibiki {
+                    // The generated icon's word, as the app can't load the icon itself to show it
+                    Text(verbatim: "hibiki")
+                        .font(.system(size: 11, weight: .heavy))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                } else {
+                    LilyMark().fill(icon.flower)
+                }
+            }
                 .frame(width: Self.art, height: Self.art)
                 .background(icon.background, in: .rect(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(theme.divider, lineWidth: 1))

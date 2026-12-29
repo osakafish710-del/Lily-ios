@@ -9,12 +9,33 @@ public struct PickedAudio: Sendable {
     public let url: URL
     public let tags: FileTags
     public let song: Track
+    /// A `.lrc` picked beside the file, same name, kept as its lyrics
+    public let lrc: String?
 
-    public init(url: URL, tags: FileTags, song: Track) {
+    public init(url: URL, tags: FileTags, song: Track, lrc: String? = nil) {
         self.url = url
         self.tags = tags
         self.song = song
+        self.lrc = lrc
     }
+}
+
+/// One of the user's files as the edit screen shows it, its own title and jacket over the song's
+public struct YourFileEntry: Sendable, Identifiable {
+    public let id: String
+    public let track: Track
+    public let hasLyrics: Bool
+}
+
+/// What a backup carries of a file: its song and the user's own title, jacket and lyrics, never the
+/// audio itself, which stays in the Files app and is picked again on the other phone.
+public struct FileBackupEntry: Codable, Sendable {
+    public var id: String
+    public var track: Track
+    public var customTitle: String?
+    public var customArtist: String?
+    public var lrc: String?
+    public var artworkData: Data?
 }
 
 /// One of the user's files, saved in `files.json`
@@ -27,6 +48,13 @@ struct YourFile: Codable, Sendable {
     var added: Date
     /// Nil from versions that took FLAC alone
     var codec: AudioCodec?
+    /// The user's own title and artist over the song's, nil keeps the song's
+    var customTitle: String?
+    var customArtist: String?
+    /// The user's own jacket, a file name under Artwork beside the audio copies
+    var artwork: String?
+    /// A `.lrc` file's words, timed as written
+    var lrc: String?
 }
 
 /// The user's own FLAC, ALAC, AAC and MP3 files, each playing in place of its song's stream wherever the song comes up, per phone
@@ -108,7 +136,7 @@ struct YourFile: Codable, Sendable {
 
     private func buildPage() -> Page? {
         guard !files.isEmpty else { return nil }
-        let songs = files.values.sorted { $0.added > $1.added }.map(\.track)
+        let songs = files.values.sorted { $0.added > $1.added }.map { displayTrack($0) }
         let bytes = files.values.reduce(Int64(0)) { $0 + $1.bytes }
         let meta = "\(Formatting.songs(songs.count)) • \(Formatting.fileSize(bytes))"
         let section = TrackSection(title: String(localized: "Songs"), tracks: songs, mode: .section)
@@ -148,7 +176,19 @@ struct YourFile: Codable, Sendable {
             case kAudioFormatMPEGLayer3: .mp3
             default: .aac
             }
-            filesStorage[id] = YourFile(track: file.song.unrated, bytes: file.tags.bytes, seconds: seconds, loudness: loudness, added: .now, codec: codec)
+            let previous = filesStorage[id]
+            let pending = Self.pendingEdits()[id]
+            filesStorage[id] = YourFile(
+                track: file.song.unrated, bytes: file.tags.bytes, seconds: seconds, loudness: loudness, added: .now, codec: codec,
+                customTitle: previous?.customTitle ?? pending?.customTitle,
+                customArtist: previous?.customArtist ?? pending?.customArtist,
+                artwork: previous?.artwork,
+                lrc: file.lrc ?? previous?.lrc ?? pending?.lrc
+            )
+            if let pending, previous?.artwork == nil, let data = pending.artworkData {
+                writeArtwork(data, for: id)
+            }
+            if pending != nil { Self.dropPendingEdit(id) }
             failingStorage.remove(id)
             revision += 1
             fileSlots.notify(id)
@@ -250,6 +290,153 @@ struct YourFile: Codable, Sendable {
     @concurrent
     static func lyrics(in file: URL) async -> Lyrics? {
         Lyrics(embedded: FileTags.lyrics(reading: file))
+    }
+
+    /// A `.lrc` the user attached wins over the file's own tags, as they picked it for this song
+    func lyrics(for videoId: String, in file: URL) async -> Lyrics? {
+        if let lrc = filesStorage[videoId]?.lrc, let lyrics = Lyrics(embedded: [lrc]) {
+            return lyrics
+        }
+        return await Self.lyrics(in: file)
+    }
+
+    // MARK: - The user's own title, jacket and lyrics
+
+    /// Newest first, as the page lists them
+    public var entries: [YourFileEntry] {
+        _ = revision
+        return filesStorage.sorted { $0.value.added > $1.value.added }.map { id, file in
+            YourFileEntry(id: id, track: displayTrack(file), hasLyrics: file.lrc != nil)
+        }
+    }
+
+    private func displayTrack(_ file: YourFile) -> Track {
+        var track = file.track
+        if let customTitle = file.customTitle, !customTitle.isEmpty { track.title = customTitle }
+        if let customArtist = file.customArtist, !customArtist.isEmpty {
+            track.artists = [ArtistRef(id: track.artists.first?.id, name: customArtist)]
+        }
+        if let artwork = file.artwork {
+            track.thumbnail = artworkURL(artwork).absoluteString
+        }
+        return track
+    }
+
+    private func artworkURL(_ name: String) -> URL {
+        store.files.appending(path: "Artwork", directoryHint: .isDirectory).appending(path: name, directoryHint: .notDirectory)
+    }
+
+    public func update(_ videoId: String, title: String?, artist: String?) {
+        guard var file = filesStorage[videoId] else { return }
+        file.customTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
+        file.customArtist = artist?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if file.customTitle?.isEmpty == true { file.customTitle = nil }
+        if file.customArtist?.isEmpty == true { file.customArtist = nil }
+        filesStorage[videoId] = file
+        revision += 1
+        fileSlots.notify(videoId)
+        changed()
+    }
+
+    /// Nil takes the user's jacket off, the song's own showing again
+    public func setArtwork(_ videoId: String, data: Data?) {
+        guard filesStorage[videoId] != nil else { return }
+        if let data {
+            writeArtwork(data, for: videoId)
+        } else if var file = filesStorage[videoId] {
+            if let old = file.artwork { try? FileManager.default.removeItem(at: artworkURL(old)) }
+            file.artwork = nil
+            filesStorage[videoId] = file
+            revision += 1
+            fileSlots.notify(videoId)
+            changed()
+        }
+    }
+
+    private func writeArtwork(_ data: Data, for videoId: String) {
+        guard var file = filesStorage[videoId] else { return }
+        let name = "\(videoId)-\(Int(Date.now.timeIntervalSince1970)).jpg"
+        let url = artworkURL(name)
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: url, options: .atomic)
+        } catch {
+            toasts.yield(String(localized: "Couldn't save the artwork."))
+            return
+        }
+        if let old = file.artwork, old != name { try? FileManager.default.removeItem(at: artworkURL(old)) }
+        file.artwork = name
+        filesStorage[videoId] = file
+        revision += 1
+        fileSlots.notify(videoId)
+        changed()
+    }
+
+    public func lyricsText(_ videoId: String) -> String? {
+        filesStorage[videoId]?.lrc
+    }
+
+    public func setLyrics(_ videoId: String, text: String?) {
+        guard var file = filesStorage[videoId] else { return }
+        file.lrc = text
+        filesStorage[videoId] = file
+        revision += 1
+        fileSlots.notify(videoId)
+        changed()
+    }
+
+    // MARK: - Backup
+
+    /// Every file's song and edits, the audio itself left out
+    public func backupEntries() -> [FileBackupEntry] {
+        filesStorage.map { id, file in
+            FileBackupEntry(
+                id: id, track: file.track, customTitle: file.customTitle, customArtist: file.customArtist,
+                lrc: file.lrc,
+                artworkData: file.artwork.flatMap { try? Data(contentsOf: artworkURL($0)) }
+            )
+        }
+    }
+
+    /// Edits land on files this phone has; the rest wait as pending and land when their file is picked
+    /// again, so restoring before re-adding the audio loses nothing.
+    public func restoreBackup(_ entries: [FileBackupEntry]) {
+        var pending = Self.pendingEdits()
+        for entry in entries {
+            if var file = filesStorage[entry.id] {
+                file.customTitle = entry.customTitle
+                file.customArtist = entry.customArtist
+                file.lrc = entry.lrc
+                filesStorage[entry.id] = file
+                if let data = entry.artworkData { writeArtwork(data, for: entry.id) }
+            } else {
+                pending[entry.id] = entry
+            }
+        }
+        Self.savePendingEdits(pending)
+        revision += 1
+        changed()
+    }
+
+    private static let pendingKey = "hibikiPendingFileEdits"
+
+    private static func pendingEdits() -> [String: FileBackupEntry] {
+        guard let data = UserDefaults.standard.data(forKey: pendingKey) else { return [:] }
+        return (try? JSONDecoder().decode([String: FileBackupEntry].self, from: data)) ?? [:]
+    }
+
+    private static func savePendingEdits(_ pending: [String: FileBackupEntry]) {
+        if pending.isEmpty {
+            UserDefaults.standard.removeObject(forKey: pendingKey)
+        } else if let data = try? JSONEncoder().encode(pending) {
+            UserDefaults.standard.set(data, forKey: pendingKey)
+        }
+    }
+
+    private static func dropPendingEdit(_ videoId: String) {
+        var pending = pendingEdits()
+        pending[videoId] = nil
+        savePendingEdits(pending)
     }
 
     /// YouTube's for the songs, kept only for files still without any

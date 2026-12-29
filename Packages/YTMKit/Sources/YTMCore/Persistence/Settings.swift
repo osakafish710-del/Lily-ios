@@ -140,6 +140,8 @@ public struct Settings: Codable, Equatable, Sendable {
     public var musicVideoPrefetch: MusicVideoPrefetch = .wifi
     /// The music video moved later against the song, earlier below zero, in tenths of a second
     public var musicVideoOffsetTenths = 0
+    /// The most songs one folder pick brings in, the rest left for another pick
+    public var folderImportLimit = 300
     /// The signed-in account as last loaded, its name and picture shown at once on the next start.
     public var account: Account?
     /// Songs, albums, playlists and artists pinned to the top of Library, first pinned first.
@@ -308,6 +310,7 @@ public struct Settings: Codable, Equatable, Sendable {
         file.read(&musicVideoKeepsOn, .musicVideoKeepsOn)
         file.read(&musicVideoPrefetch, .musicVideoPrefetch)
         file.read(&musicVideoOffsetTenths, .musicVideoOffsetTenths) { (-50...50).contains($0) }
+        file.read(&folderImportLimit, .folderImportLimit) { [100, 300, 1000].contains($0) }
         file.read(&account, .account)
         if let pins: [Card] = file.readEach(.pinned) { pinned = pins }
         if let read: [PlaylistFolder] = file.readEach(.folders) { folders = read }

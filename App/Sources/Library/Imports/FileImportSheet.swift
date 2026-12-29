@@ -41,7 +41,7 @@ struct FileImportSheet: View {
         let files = picked.songs.indices.compactMap { index -> PickedAudio? in
             let song = picked.songs[index]
             guard let tags = song.tags, let match = matches.song(at: index, song.row), keep[match.id] == index else { return nil }
-            return PickedAudio(url: song.url, tags: tags, song: match)
+            return PickedAudio(url: song.url, tags: tags, song: match, lrc: song.lrc)
         }
         Task { [yours = app.player.files, access = picked.access] in
             await yours.add(files)

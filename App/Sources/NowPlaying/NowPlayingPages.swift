@@ -72,6 +72,15 @@ struct NowPlayingControls: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // Lyrics and MV as matching pills, left and right, as the reference has them
+            HStack {
+                PlayerPill(title: PanelTab.lyricsTitle(episode: track.isEpisode), active: false) { open(.lyrics) }
+                Spacer()
+                if !track.isEpisode {
+                    MusicVideoPill(track: track)
+                }
+            }
+            .padding(.bottom, 14)
             TrackTitle(track: track, compact: false)
             if showsPeek {
                 // By song, so the last one's line never shows over this one's lyrics
@@ -85,5 +94,47 @@ struct NowPlayingControls: View {
             PlayerOptions(track: track, open: open)
         }
         .padding(.horizontal, NowPlayingScreen.padding)
+    }
+}
+
+/// A grey pill over the blurred jacket, the lyrics and MV switches' shared shape
+struct PlayerPill: View {
+    let title: LocalizedStringResource
+    let active: Bool
+    var busy = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                if busy {
+                    ProgressView().controlSize(.small).tint(.white)
+                }
+                Text(plain: title)
+                    .scaledFont(14, weight: .semibold)
+                    .foregroundStyle(active ? .black : .white)
+            }
+            .padding(.horizontal, 18)
+            .frame(height: 36)
+            .background(active ? Color.white : Color.white.opacity(0.16), in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(PressScale(scale: 0.95))
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+}
+
+/// The MV pill, mirroring the lyrics pill across the title
+struct MusicVideoPill: View {
+    let track: Track
+
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let video = MusicVideoController.shared
+        PlayerPill(title: "MV", active: video.isOn, busy: video.isOn && video.phase == .loading) {
+            video.toggle(track: track, app: app)
+        }
+        .accessibilityLabel("Music video")
     }
 }

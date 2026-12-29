@@ -9,6 +9,12 @@ import os
 /// picture in step with it, so quality, EQ and gapless are untouched. One shared controller, as the button, the
 /// artwork page, the landscape backdrop and study mode all drive the same player, and only one of those layers is
 /// ever on screen at once.
+///
+/// The picture is prepared before it is asked for: while a song plays, its video already plays muted in the
+/// background in step with it (within the prefetch setting, Wi-Fi only until chosen otherwise, as the picture
+/// downloads as you listen), so pressing MV shows the frame that is already playing instead of starting a load.
+/// Turning MV off keeps that muted picture running for the same reason; leaving Now Playing does too. Only the
+/// app going behind rests it.
 @MainActor @Observable
 final class MusicVideoController {
     static let shared = MusicVideoController()
@@ -20,7 +26,8 @@ final class MusicVideoController {
     /// The mode itself, kept across songs while `musicVideoKeepsOn` allows and across leaving Now Playing.
     private(set) var isOn = false
     private(set) var phase = Phase.idle
-    /// The song the picture belongs to, so a late answer for the last song never shows over this one.
+    /// The song the picture belongs to, shown or merely prepared, so a late answer for the last song never
+    /// shows over this one.
     private(set) var trackId: String?
     private(set) var aspectRatio = 16.0 / 9.0
     /// The picture is behind the song for want of network, shown as a spinner over it.
@@ -30,11 +37,16 @@ final class MusicVideoController {
     @ObservationIgnored private weak var app: AppModel?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var loadTask: Task<Void, Never>?
-    @ObservationIgnored private var prefetchTask: Task<Void, Never>?
+    @ObservationIgnored private var nextTask: Task<Void, Never>?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var lastSeekCount = 0
     /// The song whose picture already failed once and was resolved afresh, so a second failure ends the mode.
     @ObservationIgnored private var retriedTrackId: String?
+    /// The song whose background preparation failed, not retried until it comes round again or MV is pressed.
+    @ObservationIgnored private var preloadFailedTrackId: String?
+    /// Whether the muted picture may keep running with MV off, as the prefetch setting and network say.
+    @ObservationIgnored private var preloadAllowed = false
+    @ObservationIgnored private var monitor: NWPathMonitor?
     /// Song ID to music video ID, kept between launches; a song with none is remembered for the session alone,
     /// as search may yet find one another day.
     @ObservationIgnored private var videoIds: [String: String] = MusicVideoController.keptVideoIds()
@@ -69,14 +81,34 @@ final class MusicVideoController {
         } else {
             isOn = true
             retriedTrackId = nil
-            load(track, explicit: true)
+            // Prepared in the background already: the frame is playing, so it shows this instant.
+            if trackId == track.id, player.currentItem != nil, phase == .ready {
+                syncOnce(forceSeek: false)
+                startSync()
+            } else if trackId == track.id, phase == .loading, loadTask != nil {
+                // The background preparation is under way; the button just waits on the same load.
+            } else {
+                load(track, explicit: true)
+            }
         }
     }
 
+    /// MV off: the picture leaves the screen but keeps playing muted where the prefetch setting allows, so
+    /// pressing MV again is instant too.
     func turnOff() {
         isOn = false
+        buffering = false
+        if preloadAllowed, trackId != nil, phase == .ready || phase == .loading {
+            startSync()
+        } else {
+            stopPicture()
+        }
+    }
+
+    private func stopPicture() {
         generation += 1
         loadTask?.cancel()
+        loadTask = nil
         syncTask?.cancel()
         player.pause()
         player.replaceCurrentItem(with: nil)
@@ -85,28 +117,34 @@ final class MusicVideoController {
         buffering = false
     }
 
-    /// A new song while Now Playing is up: the video follows it, the mode ends, or the picture is resolved ahead
-    /// of the button, as the settings say.
+    /// A new song, wherever it starts: the video follows it, the mode ends, or the picture is prepared muted
+    /// behind it, as the settings say. The next song's answers are resolved alongside, so its change is quick.
     func trackChanged(to track: Track?, app: AppModel) {
         attach(app)
         guard let track else {
-            if isOn { turnOff() }
+            isOn = false
+            stopPicture()
             return
         }
-        if track.id == trackId, phase == .loading || phase == .ready { return }
+        if track.id == trackId, phase == .loading || phase == .ready {
+            prepareNext(after: track, app: app)
+            return
+        }
+        preloadFailedTrackId = nil
         if isOn {
             if app.settings.value.musicVideoKeepsOn {
                 load(track, explicit: false)
             } else {
-                turnOff()
-                prefetch(track, app: app)
+                isOn = false
+                preload(track, app: app)
             }
         } else {
-            prefetch(track, app: app)
+            preload(track, app: app)
         }
+        prepareNext(after: track, app: app)
     }
 
-    /// Now Playing left the screen or the app went behind: the picture rests, the mode stays for the return.
+    /// The app went behind: the picture rests, the mode and the preparation stay for the return.
     func suspend() {
         syncTask?.cancel()
         player.pause()
@@ -114,17 +152,35 @@ final class MusicVideoController {
 
     func resume(app: AppModel) {
         attach(app)
-        guard isOn, let track = app.player.current else { return }
-        if phase == .ready, trackId == track.id {
+        guard let track = app.player.current else { return }
+        if isOn {
+            if phase == .ready, trackId == track.id {
+                startSync()
+            } else if phase != .loading {
+                load(track, explicit: false)
+            }
+        } else if trackId == track.id, phase == .ready {
             startSync()
         } else if phase != .loading {
-            load(track, explicit: false)
+            preload(track, app: app)
         }
     }
 
-    // MARK: - Resolving
+    // MARK: - Preparing and resolving
 
-    private func load(_ track: Track, explicit: Bool) {
+    /// Resolves the picture and starts it muted in step with the song, within the prefetch setting.
+    private func preload(_ track: Track, app: AppModel) {
+        let setting = app.settings.value.musicVideoPrefetch
+        guard setting != .never, !track.isEpisode, !track.isUpload else {
+            preloadAllowed = false
+            stopPicture()
+            return
+        }
+        guard preloadFailedTrackId != track.id else { return }
+        load(track, explicit: false, preparing: true)
+    }
+
+    private func load(_ track: Track, explicit: Bool, preparing: Bool = false) {
         generation += 1
         let generation = generation
         trackId = track.id
@@ -132,41 +188,62 @@ final class MusicVideoController {
         buffering = false
         syncTask?.cancel()
         player.pause()
+        player.replaceCurrentItem(with: nil)
         loadTask?.cancel()
         loadTask = Task { [weak self] in
-            await self?.resolve(track, explicit: explicit, generation: generation)
+            await self?.resolve(track, explicit: explicit, preparing: preparing, generation: generation)
         }
     }
 
-    private func resolve(_ track: Track, explicit: Bool, generation: Int) async {
+    private func resolve(_ track: Track, explicit: Bool, preparing: Bool, generation: Int) async {
         guard let app else { return }
+        if preparing {
+            let setting = app.settings.value.musicVideoPrefetch
+            let network = await Self.network()
+            guard generation == self.generation, trackId == track.id else { return }
+            preloadAllowed = network.satisfied && (setting == .always || !network.expensive)
+            guard preloadAllowed else {
+                phase = .idle
+                trackId = nil
+                return
+            }
+            watchNetwork(setting: setting)
+        } else {
+            preloadAllowed = true
+        }
         do {
             guard let videoId = try await videoId(for: track, app: app) else {
-                fail(explicit: explicit, message: "Couldn't find a music video for this song.", generation: generation)
+                fail(explicit: explicit, preparing: preparing, message: "Couldn't find a music video for this song.", generation: generation)
                 return
             }
             let video = try await stream(videoId: videoId, trackId: track.id, app: app)
-            guard generation == self.generation, isOn, trackId == track.id else { return }
+            guard generation == self.generation, trackId == track.id else { return }
             start(video)
         } catch is CancellationError {
             return
         } catch {
             Self.log.warning("Music video for \(track.id, privacy: .private) failed: \(String(describing: type(of: error)), privacy: .public)")
-            fail(explicit: explicit, message: "Couldn't load the music video.", generation: generation)
+            fail(explicit: explicit, preparing: preparing, message: "Couldn't load the music video.", generation: generation)
         }
     }
 
     /// A pressed button always hears why nothing showed and the mode ends; a song change under a kept-on mode
-    /// fails quietly, the artwork staying, and the next song tries again.
-    private func fail(explicit: Bool, message: LocalizedStringResource, generation: Int) {
+    /// fails quietly, the artwork staying, and a background preparation fails quietest of all, remembered so
+    /// it isn't retried every loop of the same song.
+    private func fail(explicit: Bool, preparing: Bool, message: LocalizedStringResource, generation: Int) {
         guard generation == self.generation else { return }
         phase = .failed
         buffering = false
         syncTask?.cancel()
         player.pause()
-        if explicit {
+        if preparing, !isOn {
+            preloadFailedTrackId = trackId
+            phase = .idle
+            trackId = nil
+        } else if explicit {
             app?.showToast(message)
-            turnOff()
+            isOn = false
+            stopPicture()
         }
     }
 
@@ -201,23 +278,51 @@ final class MusicVideoController {
         return video
     }
 
-    /// Resolves the ID and the picture's URL ahead of the button, within the prefetch setting. Nothing plays and
-    /// no picture data is fetched, only the two answers the button would otherwise wait on.
-    private func prefetch(_ track: Track, app: AppModel) {
+    /// The next song's video ID and picture URL resolved while this one plays, no picture data fetched, so
+    /// its change only waits on the player. Within the same prefetch setting as the muted preparation.
+    private func prepareNext(after track: Track, app: AppModel) {
         let setting = app.settings.value.musicVideoPrefetch
-        guard setting != .never, !track.isEpisode, track.id != trackId else { return }
-        prefetchTask?.cancel()
-        prefetchTask = Task { [weak self] in
+        guard setting != .never else { return }
+        let mode = app.player.jam?.isHost == false ? RepeatMode.off : app.repeatMode
+        guard let next = app.player.queue.peekNext(repeat: mode), next.id != track.id,
+              !next.isEpisode, !next.isUpload else { return }
+        nextTask?.cancel()
+        nextTask = Task { [weak self] in
             guard let self else { return }
             let network = await Self.network()
             guard network.satisfied, setting == .always || !network.expensive else { return }
             do {
-                guard let videoId = try await videoId(for: track, app: app) else { return }
-                _ = try await stream(videoId: videoId, trackId: track.id, app: app)
+                guard let videoId = try await videoId(for: next, app: app) else { return }
+                _ = try await stream(videoId: videoId, trackId: next.id, app: app)
             } catch {
-                Self.log.info("Music video prefetch for \(track.id, privacy: .private) failed quietly")
+                Self.log.info("Music video next-song preparation for \(next.id, privacy: .private) failed quietly")
             }
         }
+    }
+
+    /// Wi-Fi dropping mid-song must not quietly turn the muted picture into mobile data: it rests until
+    /// the network is unmetered again or MV is pressed, which asks on any network.
+    private func watchNetwork(setting: MusicVideoPrefetch) {
+        monitor?.cancel()
+        guard setting == .wifi else { return }
+        let monitor = NWPathMonitor()
+        self.monitor = monitor
+        monitor.pathUpdateHandler = { [weak self] path in
+            Task { @MainActor [weak self] in
+                guard let self, !self.isOn else { return }
+                if path.status != .satisfied || path.isExpensive {
+                    if self.preloadAllowed {
+                        self.preloadAllowed = false
+                        self.syncTask?.cancel()
+                        self.player.pause()
+                    }
+                } else if !self.preloadAllowed, self.phase == .ready {
+                    self.preloadAllowed = true
+                    self.startSync()
+                }
+            }
+        }
+        monitor.start(queue: .global(qos: .utility))
     }
 
     private static func network() async -> (satisfied: Bool, expensive: Bool) {
@@ -240,7 +345,7 @@ final class MusicVideoController {
         // The header option has no constant in the SDK; AVFoundation reads it by this name.
         let asset = AVURLAsset(url: video.url, options: ["AVURLAssetHTTPHeaderFieldsKey": video.headers])
         let item = AVPlayerItem(asset: asset)
-        item.preferredForwardBufferDuration = 12
+        item.preferredForwardBufferDuration = 20
         player.replaceCurrentItem(with: item)
         phase = .ready
         lastSeekCount = app?.player.lastSeek.count ?? 0
@@ -258,24 +363,30 @@ final class MusicVideoController {
         }
     }
 
-    /// The song is the clock: drift past a blink, a seek, a speed change or a pause all pull the picture back.
+    /// The song is the clock: drift past a blink, a seek, a speed change or a pause all pull the picture back,
+    /// shown or still preparing behind the artwork.
     private func syncOnce(forceSeek: Bool) {
-        guard isOn, phase == .ready, let app, let item = player.currentItem else { return }
+        guard phase == .ready, let app, let item = player.currentItem else { return }
         if item.status == .failed {
             Self.log.warning("Music video item failed with code \((item.error as NSError?)?.code ?? 0)")
             if let trackId { streams[trackId] = nil }
-            // One fresh resolve before giving up, as a refused or expired URL is the usual cause.
-            if let track = app.player.current, track.id == trackId, retriedTrackId != track.id {
+            // One fresh resolve before giving up, as a refused or expired URL is the usual cause. A picture
+            // only preparing gives up quietly instead, and the button resolves afresh when pressed.
+            if isOn, let track = app.player.current, track.id == trackId, retriedTrackId != track.id {
                 retriedTrackId = track.id
                 load(track, explicit: true)
                 return
             }
-            fail(explicit: false, message: "Couldn't load the music video.", generation: generation)
-            app.showToast("Couldn't load the music video.")
-            turnOff()
+            if isOn {
+                app.showToast("Couldn't load the music video.")
+                isOn = false
+            } else {
+                preloadFailedTrackId = trackId
+            }
+            stopPicture()
             return
         }
-        buffering = app.player.isPlaying && item.status == .readyToPlay && !item.isPlaybackLikelyToKeepUp
+        buffering = isOn && app.player.isPlaying && item.status == .readyToPlay && !item.isPlaybackLikelyToKeepUp
         let offset = Double(app.settings.value.musicVideoOffsetTenths) / 10
         let target = max(0, app.player.currentTime + offset)
         let length = item.duration.seconds
@@ -334,6 +445,9 @@ struct MusicVideoButton: View {
 
 /// The picture in the artwork's place, the whole width at its own aspect, black around it rather than stretched.
 struct MusicVideoStage: View {
+    /// Square corners where it runs the screen's whole width, rounded in study mode's smaller frame
+    var radius: CGFloat = 0
+
     var body: some View {
         let video = MusicVideoController.shared
         ZStack {
@@ -345,7 +459,7 @@ struct MusicVideoStage: View {
             }
         }
         .aspectRatio(CGFloat(video.aspectRatio), contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: LargeArtwork.radius))
+        .clipShape(RoundedRectangle(cornerRadius: radius))
         .accessibilityLabel("Music video")
     }
 }

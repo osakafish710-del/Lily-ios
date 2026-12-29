@@ -51,8 +51,9 @@ struct NowPlayingScreen: View {
         .onGeometryChange(for: Shape.self) { proxy in
             Shape(isWide: proxy.size.width > proxy.size.height, measured: true)
         } action: { shape = $0 }
-        // The clip is dark or bright whatever the look, so the bar and status bar over it are light, as in Apple Music.
-        .modifier(NowPlayingScheme(overClip: tallMotionShown || musicVideoBackdropShown))
+        // Over the blurred jacket the player is always dark, whatever the look elsewhere.
+        .environment(\.theme, Theme(look: .black, accent: Theme.lily))
+        .preferredColorScheme(.dark)
         .background {
             NowPlayingBackground()
             if musicVideoBackdropShown {
@@ -81,7 +82,7 @@ struct NowPlayingScreen: View {
             MusicVideoController.shared.resume(app: app)
         }
         .onDisappear {
-            MusicVideoController.shared.suspend()
+            // The muted picture keeps playing behind the artwork, so MV is instant on return too.
             app.nowPlayingShown = false
             app.lyricsShown = false
             app.player.showsLyrics = false
@@ -118,7 +119,8 @@ struct NowPlayingScreen: View {
     }
 
     private var showsTallMotion: Bool {
-        isPager && !reduceMotion
+        // Hibiki's player keeps the still jacket over its own blur; no tall clip stands in for it.
+        false
     }
 
     /// Only once measured on a regular width, or the pager guessed at first would start it only to fade it out
@@ -225,16 +227,6 @@ private struct PagerBounceOff: UIViewRepresentable {
             while let current = view, !(current is UIScrollView) { view = current.superview }
             (view as? UIScrollView)?.bounces = false
         }
-    }
-}
-
-private struct NowPlayingScheme: ViewModifier {
-    let overClip: Bool
-
-    @Environment(AppModel.self) private var app
-
-    func body(content: Content) -> some View {
-        content.preferredColorScheme(overClip ? .dark : app.theme.colorScheme)
     }
 }
 

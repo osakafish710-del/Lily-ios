@@ -48,7 +48,7 @@ struct StudyModeView: View {
                     .scaledFont(15, weight: .medium)
                     .foregroundStyle(Color.white.opacity(0.55))
                 Text(timeline.date, format: .dateTime.hour().minute())
-                    .font(.system(size: size, weight: .semibold, design: app.fontDesign.systemDesign))
+                    .font(app.fontDesign.font(size: size, weight: .semibold))
                     .monospacedDigit()
                     .foregroundStyle(Color.white.opacity(0.92))
                     .lineLimit(1)
@@ -61,7 +61,7 @@ struct StudyModeView: View {
         VStack(spacing: 18) {
             // The music video takes the artwork's place at its own aspect while its mode is on
             if MusicVideoController.shared.showsVideo(for: track) {
-                MusicVideoStage()
+                MusicVideoStage(radius: 12)
                     .frame(width: edge)
             } else {
                 ArtworkView(url: track.thumbnail, size: edge, radius: 12, pixelEdge: ImagePipeline.playerEdge)

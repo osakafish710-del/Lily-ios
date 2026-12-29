@@ -163,10 +163,26 @@ public enum KeepAwake: String, Codable, Sendable {
     case never, player, lyrics, both
 }
 
-/// The system font's design, in the order Settings offers them: the standard sans, rounded, or a serif
-/// (Mincho for Japanese).
+/// The app's typeface, in the order Settings offers them: the system designs first, then Hibiki's bundled
+/// Japanese faces (fetched at build time, OFL), the dot latin one falling back to the system font for Japanese.
 public enum AppFontDesign: String, Codable, CaseIterable, Sendable {
     case standard, rounded, serif
+    case mplusRounded, shipporiMincho, dotGothic, rampart, kaiseiDecol, yuseiMagic, zenDots
+
+    /// The bundled font file for this choice, nil for the system designs. The face's own name is read from
+    /// the file when it registers, so a renamed download still works.
+    public var bundledFile: String? {
+        switch self {
+        case .standard, .rounded, .serif: nil
+        case .mplusRounded: "hibiki_mplus_rounded.ttf"
+        case .shipporiMincho: "hibiki_shippori_mincho.ttf"
+        case .dotGothic: "hibiki_dotgothic.ttf"
+        case .rampart: "hibiki_rampart.ttf"
+        case .kaiseiDecol: "hibiki_kaisei_decol.ttf"
+        case .yuseiMagic: "hibiki_yusei_magic.ttf"
+        case .zenDots: "hibiki_zen_dots.ttf"
+        }
+    }
 }
 
 /// Smallest space first

@@ -165,7 +165,7 @@ struct SettingsIndexer: View {
     let index: SettingsSearchIndex
 
     /// Pages of settings only, the others list your data, or run tests or network loads on opening
-    private static let pages: [SettingsPage] = [.equaliser, .playerButtons, .discord]
+    private static let pages: [SettingsPage] = [.equaliser, .discord]
     private static let tabPlaces: [SettingPlace] = SettingsTabs.titles.indices.map {
         SettingPlace(target: .tab($0), name: String(localized: SettingsTabs.titles[$0]))
     }
