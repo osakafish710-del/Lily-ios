@@ -158,7 +158,7 @@ private struct YourFileEditForm: View {
     }
 
     static func lyricsText(at url: URL) -> String? {
-        guard let data = try? PickedFile.data(at: url, limit: 1_000_000), let data else { return nil }
+        guard let data = try? PickedFile.data(at: url, limit: 1_000_000) else { return nil }
         return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .shiftJIS)
     }
 }

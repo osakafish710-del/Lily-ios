@@ -72,7 +72,7 @@ struct YourFilesScreen: View {
             picked(result)
         }
         .fileImporter(isPresented: $pickingFolder, allowedContentTypes: [.folder]) { result in
-            picked(result)
+            picked(result.map { [$0] })
         }
         .sheet(isPresented: $editing) { YourFileEditSheet() }
     }
@@ -96,7 +96,7 @@ struct YourFilesScreen: View {
         app.sheet = .addFiles(PickedFiles(songs: songs, access: access))
     }
 
-    private static func isFolder(_ url: URL) -> Bool {
+    nonisolated private static func isFolder(_ url: URL) -> Bool {
         (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true
     }
 
@@ -129,21 +129,22 @@ struct YourFilesScreen: View {
         songs.sort { $0.path < $1.path }
         let dropped = max(0, songs.count - limit)
         let picked = Array(songs.prefix(limit))
+        let lyricsByKey = lyrics
         let read = await FileAccess.read(picked) { url, current, fetched in
-            let lrc = lyrics[Self.lyricsKey(url)].flatMap { Self.lyricsText(at: $0) }
+            let lrc = lyricsByKey[Self.lyricsKey(url)].flatMap { Self.lyricsText(at: $0) }
             return (url, fetched ? try? FileTags(reading: current) : nil, fetched, lrc)
         }
         return (access, read, dropped)
     }
 
-    private static func lyricsKey(_ url: URL) -> String {
+    nonisolated private static func lyricsKey(_ url: URL) -> String {
         url.deletingPathExtension().path.lowercased()
     }
 
-    private static func lyricsText(at url: URL) -> String? {
+    nonisolated private static func lyricsText(at url: URL) -> String? {
         guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? handle.close() }
-        guard let data = try? handle.read(upToCount: 1_000_000), let data else { return nil }
+        guard let data = try? handle.read(upToCount: 1_000_000) else { return nil }
         return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .shiftJIS)
     }
 }
