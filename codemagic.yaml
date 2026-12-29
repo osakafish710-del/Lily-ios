@@ -10,5 +10,10 @@ workflows:
     scripts:
       - name: Build IPA
         script: zsh scripts/build-ipa.sh
+      # iPhone Safari treats a bare .ipa artifact as an OTA install and the
+      # download fails at 0 KB. A zip downloads normally and Files can unzip it.
+      - name: Zip IPA for download
+        script: cd build && ditto -c -k --norsrc Lily.ipa Lily-ipa.zip
     artifacts:
+      - build/Lily-ipa.zip
       - build/Lily.ipa
