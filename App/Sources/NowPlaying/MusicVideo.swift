@@ -234,7 +234,8 @@ final class MusicVideoController {
 
     private func start(_ video: ResolvedVideo) {
         aspectRatio = video.aspectRatio
-        let asset = AVURLAsset(url: video.url, options: [AVURLAssetHTTPHeaderFieldsKey: video.headers])
+        // The header option has no constant in the SDK; AVFoundation reads it by this name.
+        let asset = AVURLAsset(url: video.url, options: ["AVURLAssetHTTPHeaderFieldsKey": video.headers])
         let item = AVPlayerItem(asset: asset)
         item.preferredForwardBufferDuration = 12
         player.replaceCurrentItem(with: item)
@@ -399,12 +400,11 @@ private struct MusicVideoLayerView: UIViewRepresentable {
 }
 
 /// The path handler may fire again before the monitor stops; only the first answer resumes.
-private final class MusicVideoOnce: @unchecked Sendable {
-    private let lock = NSLock()
-    private var claimed = false
+private nonisolated final class MusicVideoOnce: Sendable {
+    private let claimed = OSAllocatedUnfairLock(initialState: false)
 
     func claim() -> Bool {
-        lock.withLock {
+        claimed.withLock { claimed in
             defer { claimed = true }
             return !claimed
         }
