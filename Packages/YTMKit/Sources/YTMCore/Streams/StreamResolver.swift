@@ -304,9 +304,9 @@ struct StreamResolver: Sendable {
     static let noAudio = YTMError(.unplayable, String(localized: "YouTube offered no audio the app can play."))
     static let noVideo = YTMError(.unplayable, String(localized: "YouTube offered no video the app can play."))
 
-    /// The music video's picture from the plain-URL clients, in the order audio asks them, cut-off ones last.
-    /// Unlike audio there is no token or SABR path behind this: if no client hands out a plain video URL, that is
-    /// the answer, logged client by client so a real device can say which step refused.
+    /// The music video's picture from the plain-URL clients, in the order audio asks them, cut-off ones last,
+    /// each URL proved served before it is returned, with the token path behind them as for audio. Logged
+    /// client by client so a real device can say which step refused.
     func resolveVideo(videoId: String, maxHeight: Int) async throws -> ResolvedVideo {
         let visitor = try await innerTube.visitorData()
         do {
@@ -331,11 +331,26 @@ struct StreamResolver: Sendable {
             try Task.checkCancellation()
             do {
                 let json = try await player(videoId: videoId, as: client, visitorData: visitorData)
-                let video = try Self.video(in: json, from: client, maxHeight: maxHeight)
-                Logger.streams.info(
-                    "Music video \(videoId, privacy: .private) via \(client.name, privacy: .public): itag \(video.itag) \(video.width)x\(video.height)"
+                let response = try PlayerResponse(json: json)
+                // A plain URL googlevideo then refuses is no answer, so each height is proved with a
+                // range request before it is handed to the player, and the next client gets its turn.
+                for format in videoCandidates(response.videoFormats, maxHeight: maxHeight) {
+                    guard let url = format.url.flatMap(URL.init(string:)), HTTP.isStream(url) else { continue }
+                    let video = Self.video(format, url: url, userAgent: client.userAgent, client: client.name)
+                    if await Self.serves(video) {
+                        Logger.streams.info(
+                            "Music video \(videoId, privacy: .private) via \(client.name, privacy: .public): itag \(video.itag) \(video.width)x\(video.height)"
+                        )
+                        return video
+                    }
+                    Logger.streams.warning(
+                        "Music video via \(client.name, privacy: .public) itag \(format.itag) was refused by googlevideo"
+                    )
+                }
+                Logger.streams.warning(
+                    "Music video answer from \(client.name, privacy: .public) held \(response.videoFormats.count) playable pictures, none served"
                 )
-                return video
+                errors.append(noVideo)
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
@@ -345,30 +360,68 @@ struct StreamResolver: Sendable {
                 errors.append(error)
             }
         }
+        // Behind the plain clients, the token path the songs use: the web client signed out, its scrambled
+        // URLs unscrambled and a PO token added, for videos no plain client is served.
+        do {
+            return try await tokenVideo(videoId: videoId, maxHeight: maxHeight, visitorData: visitorData)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            Logger.streams.warning("Music video via token path failed: \(Self.reason(error), privacy: .public)")
+            errors.append(error)
+        }
         throw Self.failure(Self.aboutTheSong(errors))
     }
 
-    /// The best plain-URL picture in one answer. A client that answers with scrambled URLs only has none.
-    static func video(in json: JSON, from client: ClientProfile, maxHeight: Int) throws -> ResolvedVideo {
-        let response = try PlayerResponse(json: json)
-        guard let format = bestVideo(response.videoFormats, maxHeight: maxHeight),
-              let url = format.url.flatMap(URL.init(string:)), HTTP.isStream(url)
-        else {
-            Logger.streams.warning(
-                "Music video answer from \(client.name, privacy: .public) held \(response.videoFormats.count) playable pictures, none with a plain URL"
+    private func tokenVideo(videoId: String, maxHeight: Int, visitorData: String) async throws -> ResolvedVideo {
+        try await POTokens.shared.available(for: videoId)
+        async let token = POTokens.shared.token(for: videoId)
+        let player = try await PlayerScripts.shared.player(store: store)
+        let response = try PlayerResponse(json: await PremiumResolver(innerTube: innerTube, player: player).request(
+            videoId: videoId, as: .webRemix, authenticated: false, visitorData: visitorData
+        ))
+        for format in videoCandidates(response.videoFormats, maxHeight: maxHeight, scrambled: true) {
+            let unscrambled = try await PremiumResolver.unscramble(
+                url: format.url, cipher: format.signatureCipher, with: player
             )
-            throw noVideo
+            let url = try TokenStreams.adding(try await token, to: unscrambled)
+            let video = Self.video(format, url: url, userAgent: Browser.safari, client: TokenStreams.client)
+            if await Self.serves(video) {
+                Logger.streams.info(
+                    "Music video \(videoId, privacy: .private) via token path: itag \(video.itag) \(video.width)x\(video.height)"
+                )
+                return video
+            }
+            Logger.streams.warning("Music video via token path itag \(format.itag) was refused by googlevideo")
         }
-        return ResolvedVideo(
+        throw noVideo
+    }
+
+    /// Whether googlevideo actually serves this picture, proved the way the player will ask for it.
+    private static func serves(_ video: ResolvedVideo) async -> Bool {
+        var request = URLRequest(url: video.url, timeoutInterval: 10)
+        request.setValue("bytes=0-1023", forHTTPHeaderField: "Range")
+        for (field, value) in video.headers {
+            request.setValue(value, forHTTPHeaderField: field)
+        }
+        guard let (body, response) = try? await HTTP.boundedData(
+            for: request, session: HTTP.api, limit: 64 << 10, policy: .success
+        ) else { return false }
+        // A nil body is a 2xx answer longer than the limit, which still proves it serves.
+        return (200..<300).contains(response.statusCode) && body?.isEmpty != true
+    }
+
+    private static func video(_ format: VideoFormat, url: URL, userAgent: String, client: String) -> ResolvedVideo {
+        ResolvedVideo(
             url: url,
-            headers: ["User-Agent": client.userAgent],
+            headers: ["User-Agent": userAgent],
             itag: format.itag,
             width: format.width,
             height: format.height,
             fps: format.fps,
             bitrate: format.bitrate,
             duration: format.durationSeconds,
-            client: client.name
+            client: client
         )
     }
 }

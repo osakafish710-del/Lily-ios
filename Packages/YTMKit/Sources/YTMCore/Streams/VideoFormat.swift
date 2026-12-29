@@ -1,9 +1,8 @@
 import Foundation
 
 /// A music video's picture alone, resolved apart from the song's audio, which keeps playing through the usual
-/// engine while a muted player shows this in step with it. Only plain URLs are taken, as for the free audio path:
-/// whether the plain clients hand those out for video formats at all is unproven on a real answer, so a refusal
-/// here is logged with its reason and surfaced to the user rather than leaving the MV button silent.
+/// engine while a muted player shows this in step with it. Plain URLs first, proved served, then the token
+/// path, and a refusal is logged with its reason and surfaced rather than leaving the MV button silent.
 public struct ResolvedVideo: Hashable, Sendable {
     public var url: URL
     /// Headers the video request must send, as the client that asked.
@@ -44,6 +43,8 @@ public struct ResolvedVideo: Hashable, Sendable {
 struct VideoFormat: Sendable, Hashable {
     let itag: Int
     let url: String?
+    /// `s`, `sp` and `url`, when the URL is scrambled and needs the player script to unlock.
+    let signatureCipher: String?
     /// In bits per second.
     let bitrate: Int
     let width: Int
@@ -58,6 +59,7 @@ struct VideoFormat: Sendable, Hashable {
         else { return nil }
         self.itag = itag
         url = json["url"].string
+        signatureCipher = json["signatureCipher"].string
         bitrate = json["averageBitrate"].int ?? json["bitrate"].int ?? 0
         self.width = width
         self.height = height
@@ -69,10 +71,18 @@ struct VideoFormat: Sendable, Hashable {
 /// The tallest picture at or under `maxHeight` (720p and 1080p are itags 136/298 and 137/299), the lightest of
 /// that height so a 60 fps encode doesn't cost double the data for the same frame, else the shortest above the cap.
 func bestVideo(_ formats: [VideoFormat], maxHeight: Int) -> VideoFormat? {
-    let playable = formats.filter { $0.url != nil }
+    videoCandidates(formats, maxHeight: maxHeight).first
+}
+
+/// Every usable picture in the order to try them, tallest within the cap first and one per height, so a URL
+/// googlevideo refuses can fall back to the next height instead of failing the whole music video. Scrambled
+/// URLs count only where the caller can unscramble them.
+func videoCandidates(_ formats: [VideoFormat], maxHeight: Int, scrambled: Bool = false) -> [VideoFormat] {
+    let playable = formats.filter { $0.url != nil || (scrambled && $0.signatureCipher != nil) }
     let within = playable.filter { $0.height <= maxHeight }
-    if let tallest = within.map(\.height).max() {
-        return within.filter { $0.height == tallest }.min { ($0.bitrate, $0.itag) < ($1.bitrate, $1.itag) }
-    }
-    return playable.min { ($0.height, $0.bitrate, $0.itag) < ($1.height, $1.bitrate, $1.itag) }
+        .sorted { ($0.height, -$0.bitrate, -$0.itag) > ($1.height, -$1.bitrate, -$1.itag) }
+    let above = playable.filter { $0.height > maxHeight }
+        .sorted { ($0.height, $0.bitrate, $0.itag) < ($1.height, $1.bitrate, $1.itag) }
+    var seen: Set<Int> = []
+    return (within + above).filter { seen.insert($0.height).inserted }
 }

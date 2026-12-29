@@ -33,6 +33,8 @@ final class MusicVideoController {
     @ObservationIgnored private var prefetchTask: Task<Void, Never>?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var lastSeekCount = 0
+    /// The song whose picture already failed once and was resolved afresh, so a second failure ends the mode.
+    @ObservationIgnored private var retriedTrackId: String?
     /// Song ID to music video ID, kept between launches; a song with none is remembered for the session alone,
     /// as search may yet find one another day.
     @ObservationIgnored private var videoIds: [String: String] = MusicVideoController.keptVideoIds()
@@ -66,6 +68,7 @@ final class MusicVideoController {
             turnOff()
         } else {
             isOn = true
+            retriedTrackId = nil
             load(track, explicit: true)
         }
     }
@@ -261,6 +264,12 @@ final class MusicVideoController {
         if item.status == .failed {
             Self.log.warning("Music video item failed with code \((item.error as NSError?)?.code ?? 0)")
             if let trackId { streams[trackId] = nil }
+            // One fresh resolve before giving up, as a refused or expired URL is the usual cause.
+            if let track = app.player.current, track.id == trackId, retriedTrackId != track.id {
+                retriedTrackId = track.id
+                load(track, explicit: true)
+                return
+            }
             fail(explicit: false, message: "Couldn't load the music video.", generation: generation)
             app.showToast("Couldn't load the music video.")
             turnOff()

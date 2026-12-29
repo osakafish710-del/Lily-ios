@@ -112,11 +112,15 @@ struct PremiumResolver: Sendable {
     }
 
     static func unscramble(_ format: Format, with player: PlayerScript) async throws -> URL {
+        try await unscramble(url: format.url, cipher: format.signatureCipher, with: player)
+    }
+
+    static func unscramble(url: String?, cipher: String?, with player: PlayerScript) async throws -> URL {
         var signature: (value: String, parameter: String)?
         let address: String?
-        if let url = format.url {
+        if let url {
             address = url
-        } else if let cipher = format.signatureCipher {
+        } else if let cipher {
             let fields = formFields(cipher)
             guard let value = fields["s"] else { throw unreadable }
             address = fields["url"]

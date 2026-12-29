@@ -53,7 +53,8 @@ extension YTMusic {
         let title = LyricsMatch.songTitle(track)
         let query = "\(LyricsMatch.bareTitle(title)) \(track.artistNames)"
         async let videos = try? search(query, .videos, retries: 0, bulk: false)
-        let songs = try await search(query, .songs, bulk: false)
+        // One side failing still leaves the other's versions, as the music video only needs the videos.
+        let songs = try? await search(query, .songs, bulk: false)
         let key = LyricsMatch.workKey(title)
         var seen: Set<String> = [track.id]
         var matches: [Track] = []
