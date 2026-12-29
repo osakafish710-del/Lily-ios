@@ -163,7 +163,7 @@ struct StreamResolver: Sendable {
             }
         }
         if tokenInternalFailure, errors.allSatisfy({ ($0 as? YTMError)?.kind == .network }) {
-            errors.append(noAudio)
+            errors.append(Self.noAudio)
         }
         throw failure(aboutTheSong(errors))
     }
@@ -331,7 +331,7 @@ struct StreamResolver: Sendable {
         // picture up, as the MV button is pressed expecting it at once. The rest keep their order behind.
         let racing = Array(clients.prefix(3))
         if racing.count > 1 {
-            let raced = await withTaskGroup(of: Result<ResolvedVideo, any Error>.self) { group in
+            let raced: (video: ResolvedVideo?, failures: [any Error]) = await withTaskGroup(of: Result<ResolvedVideo, any Error>.self) { group in
                 for client in racing {
                     group.addTask { [self] in
                         do {
@@ -346,20 +346,18 @@ struct StreamResolver: Sendable {
                     switch result {
                     case .success(let video):
                         group.cancelAll()
-                        return Result<ResolvedVideo, [any Error]>.success(video)
+                        return (video, [])
                     case .failure(let error):
                         failures.append(error)
                     }
                 }
-                return .failure(failures)
+                return (nil, failures)
             }
-            switch raced {
-            case .success(let video):
+            if let video = raced.video {
                 return video
-            case .failure(let failures):
-                if failures.contains(where: { $0 is CancellationError }) { throw CancellationError() }
-                errors.append(contentsOf: failures)
             }
+            if raced.failures.contains(where: { $0 is CancellationError }) { throw CancellationError() }
+            errors.append(contentsOf: raced.failures)
         }
         for client in clients.dropFirst(racing.count > 1 ? racing.count : 0) {
             try Task.checkCancellation()
@@ -455,7 +453,7 @@ struct StreamResolver: Sendable {
             }
             Logger.streams.warning("Music video via token path itag \(format.itag) was refused by googlevideo")
         }
-        throw noVideo
+        throw Self.noVideo
     }
 
     /// Whether googlevideo actually serves this picture, proved the way the player will ask for it.
