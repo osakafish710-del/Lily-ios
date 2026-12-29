@@ -35,30 +35,51 @@ struct ArtworkPageView: View, Equatable {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        // An episode has chapters instead, and a song without lyrics gets its room back
-        let showsPeek = peeks && !track.isEpisode && !app.player.lyrics.isMissing
+        // An episode has chapters instead, and a song without lyrics gets its room back.
+        // Landscape has no height for the peek, so it rests there.
+        let showsPeek = peeks && !wide && !track.isEpisode && !app.player.lyrics.isMissing
         // Study mode draws its own picture over this page, so the video layer lives there alone while it is up
         let video = MusicVideoController.shared
         let showsVideo = video.showsVideo(for: track) && !app.studyMode
-        VStack(spacing: 0) {
-            Group {
-                if showsVideo, wide {
-                    // The backdrop carries the picture; the artwork's room stays so the controls keep their place
-                    Color.clear
-                } else if showsVideo {
-                    MusicVideoStage()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
+        Group {
+            if wide {
+                // Hibiki's landscape: the jacket large on the left, the controls on the right.
+                // With MV on, the picture fills the whole background and the controls sit over it.
+                HStack(spacing: 0) {
+                    Group {
+                        if showsVideo {
+                            Color.clear
+                        } else {
+                            LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
+                        }
+                    }
+                    .accessibilityAction(named: "Up next") { open(.upNext) }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.vertical, 12)
+                    .padding(.leading, NowPlayingScreen.padding)
+                    NowPlayingControls(track: track, showsPeek: false, open: open)
+                        .frame(maxWidth: .infinity)
+                        .layoutPriority(1)
+                }
+            } else {
+                VStack(spacing: 0) {
+                    Group {
+                        if showsVideo {
+                            MusicVideoStage()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        } else {
+                            LargeArtwork(track: track, moves: moves, stillHidden: stillHidden)
+                        }
+                    }
+                    .accessibilityAction(named: "Up next") { open(.upNext) }
+                    .padding(.vertical, 12)
+                    // The video runs the screen's whole width, the artwork keeps its margin
+                    .padding(.horizontal, showsVideo ? 0 : NowPlayingScreen.padding)
+                    NowPlayingControls(track: track, showsPeek: showsPeek, open: open)
+                        // Sized first, so the artwork takes only the room they leave
+                        .layoutPriority(1)
                 }
             }
-            .accessibilityAction(named: "Up next") { open(.upNext) }
-            .padding(.vertical, 12)
-            // The video runs the screen's whole width, the artwork keeps its margin
-            .padding(.horizontal, showsVideo && !wide ? 0 : NowPlayingScreen.padding)
-            NowPlayingControls(track: track, showsPeek: showsPeek, open: open)
-                // Sized first, so the artwork takes only the room they leave
-                .layoutPriority(1)
         }
         // Here, so the artwork grows as the row goes rather than jumping
         .animation(Theme.normal, value: showsPeek)
@@ -116,7 +137,7 @@ struct PlayerPill: View {
             }
             .padding(.horizontal, 18)
             .frame(height: 36)
-            .background(active ? Color.white : Color.white.opacity(0.16), in: Capsule())
+            .background(active ? Color.white : Color.black.opacity(0.32), in: Capsule())
             .contentShape(Capsule())
         }
         .buttonStyle(PressScale(scale: 0.95))

@@ -18,7 +18,7 @@ struct NowPlayingTopBar: View {
             Button { dismiss() } label: {
                 IconView(icon: .chevronDown, size: 24, colour: .white)
                     .frame(width: 44, height: 44)
-                    .background(Color.white.opacity(0.16), in: Circle())
+                    .background(Color.black.opacity(0.32), in: Circle())
                     .contentShape(Circle())
             }
             .buttonStyle(PressScale(scale: 0.92))
@@ -36,7 +36,7 @@ struct NowPlayingTopBar: View {
         return Button { app.present(.jam) } label: {
             IconView(icon: .group, size: 22, colour: jam == nil ? .white : theme.accent)
                 .frame(width: 44, height: 44)
-                .background(Color.white.opacity(0.16), in: Circle())
+                .background(Color.black.opacity(0.32), in: Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(PressScale(scale: 0.92))
@@ -66,6 +66,13 @@ struct NowPlayingMoreMenu: View {
 
     var body: some View {
         Menu {
+            // Study mode lives here too, not only in Settings, as the player is where it's wanted
+            Button {
+                app.settings.value.studyMode = true
+            } label: {
+                Label("Study mode", systemImage: "book")
+            }
+            Divider()
             ForEach(PlayerAction.allCases.filter { !Self.ownCircle.contains($0) }, id: \.self) { item($0, for: track) }
             LoopItems()
             TrackDownloadItem(track: track)
@@ -80,7 +87,7 @@ struct NowPlayingMoreMenu: View {
         } label: {
             IconView(icon: .more, size: 24, colour: .white)
                 .frame(width: 52, height: 52)
-                .background(Color.white.opacity(0.16), in: Circle())
+                .background(Color.black.opacity(0.32), in: Circle())
                 .contentShape(Circle())
         }
         .accessibilityLabel("More options")

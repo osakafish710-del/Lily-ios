@@ -21,7 +21,7 @@ struct CastButton: View {
                         colour: casting != nil ? theme.accent : .white
                     )
                     .frame(width: 52, height: 52)
-                    .background(Color.white.opacity(0.16), in: Circle())
+                    .background(Color.black.opacity(0.32), in: Circle())
                     .contentShape(Circle())
                 }
                 .buttonStyle(PressScale(scale: 0.92))

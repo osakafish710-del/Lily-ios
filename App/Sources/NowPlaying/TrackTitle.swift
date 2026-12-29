@@ -14,17 +14,26 @@ struct TrackTitle: View {
         HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: compact ? 2 : 4) {
                 Button { app.openAlbum(of: track) } label: {
-                    Text(track.title)
-                        .scaledFont(compact ? 16 : 22, weight: .bold)
-                        .foregroundStyle(theme.text)
-                        .lineLimit(1)
+                    if compact {
+                        Text(track.title)
+                            .scaledFont(16, weight: .bold)
+                            .foregroundStyle(theme.text)
+                            .lineLimit(1)
+                    } else {
+                        // Hibiki's title flows sideways when it's too long to fit, rather than cutting off
+                        MarqueeText(text: track.title, size: 22, weight: .bold, colour: theme.text)
+                    }
                 }
                 .disabled(!track.mayHaveAlbum)
                 Button { app.openArtist(of: track) } label: {
-                    Text(track.artistNames)
-                        .scaledFont(compact ? 13 : 16)
-                        .foregroundStyle(theme.textSecondary)
-                        .lineLimit(1)
+                    if compact {
+                        Text(track.artistNames)
+                            .scaledFont(13)
+                            .foregroundStyle(theme.textSecondary)
+                            .lineLimit(1)
+                    } else {
+                        MarqueeText(text: track.artistNames, size: 16, weight: .regular, colour: theme.textSecondary)
+                    }
                 }
                 .disabled(track.firstArtistId == nil)
             }
@@ -34,6 +43,62 @@ struct TrackTitle: View {
                 RatingButtons(track: track)
             }
         }
+    }
+}
+
+/// One line that scrolls sideways in a loop when it doesn't fit, and sits still when it does.
+/// The words are drawn twice with a gap, so the loop wraps without a jump.
+private struct MarqueeText: View {
+    let text: String
+    let size: CGFloat
+    let weight: Font.Weight
+    let colour: Color
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var textWidth: CGFloat = 0
+    @State private var roomWidth: CGFloat = 0
+    @State private var shifted = false
+
+    private var overflows: Bool { textWidth > roomWidth + 1 && roomWidth > 0 }
+
+    var body: some View {
+        GeometryReader { room in
+            HStack(spacing: 48) {
+                line
+                if overflows && !reduceMotion {
+                    line.accessibilityHidden(true)
+                }
+            }
+            .fixedSize(horizontal: true, vertical: false)
+            .offset(x: shifted && overflows && !reduceMotion ? -(textWidth + 48) : 0)
+            .frame(width: room.size.width, alignment: .leading)
+            .clipped()
+            .onGeometryChange(for: CGFloat.self) { _ in room.size.width } action: { roomWidth = $0 }
+        }
+        .frame(height: size * 1.35)
+        .accessibilityLabel(Text(verbatim: text))
+        .onChange(of: overflows, initial: true) { _, flows in
+            shifted = false
+            guard flows, !reduceMotion else { return }
+            // A beat at rest first, then a steady crawl, wrapping through the second copy
+            withAnimation(.linear(duration: Double(textWidth + 48) / 28).delay(1.2).repeatForever(autoreverses: false)) {
+                shifted = true
+            }
+        }
+        .id(text)
+    }
+
+    private var line: some View {
+        Text(verbatim: text)
+            .scaledFont(size, weight: weight)
+            .foregroundStyle(colour)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .background {
+                GeometryReader { measured in
+                    Color.clear.onGeometryChange(for: CGFloat.self) { _ in measured.size.width } action: { textWidth = $0 }
+                }
+            }
     }
 }
 
