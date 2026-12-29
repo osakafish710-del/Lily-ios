@@ -238,14 +238,14 @@ private enum ID3 {
             var index = 0
             while index + 1 < bytes.count {
                 if bytes[index] == 0, bytes[index + 1] == 0 {
-                    return (decode(Array(bytes[..<index]), encoding: encoding), Array(bytes[index + 2...]))
+                    return (decode(Array(bytes[..<index]), encoding: encoding), Array(bytes.dropFirst(index + 2)))
                 }
                 index += 2
             }
             return nil
         }
         guard let end = bytes.firstIndex(of: 0) else { return nil }
-        return (decode(Array(bytes[..<end]), encoding: encoding), Array(bytes[end + 1...]))
+        return (decode(Array(bytes[..<end]), encoding: encoding), Array(bytes.dropFirst(end + 1)))
     }
 
     /// ID3's four text encodings: ISO-8859-1, UTF-16 with a byte order mark, UTF-16BE and UTF-8
