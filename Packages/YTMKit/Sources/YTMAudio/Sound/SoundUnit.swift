@@ -148,7 +148,7 @@ package final class SoundUnit: AUAudioUnit {
         }
     }
 
-    override init(componentDescription: AudioComponentDescription, options: AudioComponentInstantiationOptions = []) throws {
+    package override init(componentDescription: AudioComponentDescription, options: AudioComponentInstantiationOptions = []) throws {
         guard let format = AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 2) else {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(kAudioUnitErr_FormatNotSupported))
         }
@@ -168,10 +168,10 @@ package final class SoundUnit: AUAudioUnit {
         }
     }
 
-    override var inputBusses: AUAudioUnitBusArray { inputArray }
-    override var outputBusses: AUAudioUnitBusArray { outputArray }
+    package override var inputBusses: AUAudioUnitBusArray { inputArray }
+    package override var outputBusses: AUAudioUnitBusArray { outputArray }
 
-    override func allocateRenderResources() throws {
+    package override func allocateRenderResources() throws {
         try super.allocateRenderResources()
         let render = storage.render
         let frames = Int(maximumFramesToRender)
@@ -185,7 +185,7 @@ package final class SoundUnit: AUAudioUnit {
         render.pointee.limiter.prepare(rate: output.format.sampleRate)
     }
 
-    override var internalRenderBlock: AUInternalRenderBlock {
+    package override var internalRenderBlock: AUInternalRenderBlock {
         let (storage, controls) = (storage, controls)
         return { actions, timestamp, frameCount, _, outputData, _, pullInput in
             guard let pullInput else { return kAudioUnitErr_NoConnection }
